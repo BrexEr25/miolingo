@@ -9,7 +9,7 @@ const CEFR = {
   C1: "Usas el idioma con flexibilidad en contextos académicos y profesionales, con textos largos y exigentes."
 };
 const LVCOL = { A1: "#ff4f5e", A2: "#f08a24", B1: "#d9a400", B2: "#0fa88f", C1: "#5b4bdb" };
-const ORDER = ["en", "zh", "hi", "ar", "fr", "bn", "pt", "ru", "ur", "de", "it", "pl", "ro", "nl", "el"];
+const ORDER = ["en", "zh", "hi", "ar", "fr", "bn", "pt", "ru", "ur", "de", "it", "pl", "ro", "nl", "el", "ja"];
 const CO = ML.courses;
 const KEY = "miolingo", VER = 1, REG = 20 * 60 * 1000, MAXH = 5;
 
@@ -403,7 +403,7 @@ function openNode(i) {
     const E = c.exam && c.exam[n.lv];
     const s = sheet(E
       ? "<h2>Examen de nivel " + n.lv + "</h2><p><b>" + esc(E.model) + "</b>.</p><ul>" + E.parts.map(p => "<li>" + esc(p.name) + "</li>").join("") + "</ul><p>Tiempo orientativo: " + E.time + " minutos. Se corrige al final, como un examen oficial, con tus fallos explicados. Aprobado: <b>" + passTxt(c, n.lv) + "</b>" + (E.minPart ? " y al menos un " + E.minPart + " % en cada parte" : "") + ", como en el examen oficial. Si suspendes, gastas una de tus oportunidades del día.</p><p class='muted'>Exámenes oficiales de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar examen</button>"
-      : "<h2>Prueba de nivel " + n.lv + "</h2><p>" + esc(CEFR[n.lv]) + "</p><p>Necesitas un <b>80 %</b> de aciertos. No gasta vidas. Si apruebas, te diré a qué examen oficial podrías presentarte.</p><p class='muted'>Exámenes de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar prueba</button>");
+      : "<h2>Prueba de nivel " + n.lv + "</h2><p>" + esc(CEFR[n.lv]) + "</p><p>Necesitas un <b>80 %</b> de aciertos. No gasta oportunidades. Si apruebas, te diré a qué examen oficial podrías presentarte.</p><p class='muted'>Exámenes de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar prueba</button>");
     s.querySelector("#go").onclick = () => { s.remove(); startCheck(c, n.lv); };
     return;
   }
@@ -827,7 +827,7 @@ function finish() {
         '<div class="bars">' + s.parts.map(p => "<div><small>" + esc(p.name.split("·")[0].trim()) + "</small><span><i style='width:" + Math.round(p.score / Math.max(1, p.max) * 100) + "%'></i></span>" + p.score + "/" + p.max + "</div>").join("") + "</div>" : "") +
       (pass
         ? (li >= 1 ? '<div class="card" style="text-align:start;width:100%"><h3>' + (pct >= 80 ? "Muy buen resultado. Podrías intentar" : "Podrías intentar") + '</h3><p style="color:var(--ink);font-weight:800">' + esc(c.exams[s.lv]) + "</p><p>Estimación orientativa: tienes base para preparar este examen. Antes de inscribirte, haz un examen modelo completo en la web oficial (con Writing y Speaking) y practica la expresión oral y escrita, por ejemplo en una academia.</p></div>"
-          : "<p>Has dominado lo básico. Siguiente objetivo: " + esc(c.exams.A2 || "") + "</p>") + (c.id !== "en" ? "<p class='muted'>Con el contenido actual del curso cubres lo esencial del A1; el nivel oficial completo requiere más unidades, que añadiremos pronto.</p>" : "")
+          : "<p>Has dominado lo básico. Siguiente objetivo: " + esc(c.exams.A2 || "") + "</p>")
         : "<p>Necesitas un " + need + " %" + (weak.length ? " y no bajar del " + s.E.minPart + " % en ninguna parte (" + esc(weak.map(p => p.name.split("·")[0].trim()).join(", ")) + ")" : "") + ". Tus fallos han pasado al Repaso. Te quedan " + triesLeft(c.id) + " oportunidades hoy.</p>") +
       (exam ? "<p class='muted'>" + esc(s.E.model) + ". Las preguntas son originales de MioLingo; el formato sigue el publicado por el organismo oficial.</p>" : "");
   }
