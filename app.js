@@ -197,10 +197,12 @@ function useTry(cid) { S.tries = S.tries || {}; S.tries[cid] = { d: today(), lef
 const nota = x => (Math.round(x * 10) / 10).toLocaleString("es-ES");
 /* Escala de nota según el examen oficial de cada idioma (c.grade). Por defecto: porcentaje, aprobado 60 %. */
 const gradeOf = c => c.grade || { max: 100, pass: 60, pct: true, src: "" };
-const passOf = (c, lv) => { const g = gradeOf(c); return typeof g.pass === "object" ? (g.pass[lv] ?? 60 * g.max / 100) : g.pass; };
-const passPct = (c, lv) => passOf(c, lv) / gradeOf(c).max * 100;
-function fmt(c, f) { const g = gradeOf(c); return g.pct ? Math.round(f * 100) + " %" : nota(f * g.max) + " / " + g.max; }
-const passTxt = (c, lv) => { const g = gradeOf(c), p = passOf(c, lv); return g.pct ? p + " %" : p + " / " + g.max; };
+/* g.maxBy permite una escala distinta por nivel (p. ej. HSK 2 sobre 200 y HSK 3–5 sobre 300). */
+const maxOf = (c, lv) => { const g = gradeOf(c); return (g.maxBy && lv && g.maxBy[lv]) || g.max; };
+const passOf = (c, lv) => { const g = gradeOf(c); return typeof g.pass === "object" ? (g.pass[lv] ?? 60 * maxOf(c, lv) / 100) : g.pass; };
+const passPct = (c, lv) => passOf(c, lv) / maxOf(c, lv) * 100;
+function fmt(c, f, lv) { const g = gradeOf(c), m = maxOf(c, lv); return g.pct ? Math.round(f * 100) + " %" : nota(f * m) + " / " + m; }
+const passTxt = (c, lv) => { const g = gradeOf(c), p = passOf(c, lv); return g.pct ? p + " %" : p + " / " + maxOf(c, lv); };
 function dayFix() {
   const t = today();
   if (S.day.d !== t) S.day = { d: t, xp: 0, lessons: 0, perfect: 0, listen: 0, review: 0, combo: 0, write: 0, got: [] };
@@ -367,7 +369,7 @@ function learnTab() {
     }
     const open = isOpen(c, ns, i), done = isDone(c, n), off = Math.round(Math.sin(k * 1.1) * 70);
     const col = LVCOL[n.lv], sh = "color-mix(in srgb," + col + " 70%,#000)";
-    const su = n.k === "u" && st.u[n.u.id], stars = su && su.f ? fmt(c, su.f) : su && su.n ? "★".repeat(su.s) + "☆".repeat(3 - su.s) : n.k === "c" && st.cert[n.lv] ? fmt(c, st.cert[n.lv] / 100) : "";
+    const su = n.k === "u" && st.u[n.u.id], stars = su && su.f ? fmt(c, su.f, n.lv) : su && su.n ? "★".repeat(su.s) + "☆".repeat(3 - su.s) : n.k === "c" && st.cert[n.lv] ? fmt(c, st.cert[n.lv] / 100, n.lv) : "";
     h += '<div class="node' + (open ? "" : " lock") + (i === nx ? " now" : "") + '" style="transform:translateX(' + off + 'px)">' + (i === nx ? '<span class="start">' + (done ? "" : "¡Empieza aquí!") + "</span>" : "") +
       '<button class="b" data-n="' + i + '" style="background:' + col + ";box-shadow:0 7px 0 " + sh + '" aria-label="' + esc(n.k === "u" ? n.u.t : (c.exam ? "Examen de nivel " : "Prueba de nivel ") + n.lv) + (open ? "" : " (bloqueado)") + '">' +
       (n.k === "c" ? IC.trophy : open ? (done ? IC.star : String(k + 1)) : IC.lock) + '</button><span class="stars">' + stars + "</span><small>" + esc(n.k === "u" ? n.u.t : (c.exam ? "Examen de nivel " : "Prueba de nivel ") + n.lv) + "</small></div>";
@@ -406,7 +408,7 @@ function openNode(i) {
     return;
   }
   const st = cs(c.id).u[n.u.id];
-  const s = sheet("<h2>" + esc(n.u.t) + "</h2><p class='muted'>Nivel " + n.lv + (st ? " · completada " + st.n + (st.n === 1 ? " vez" : " veces") : "") + "</p><div class='card tip'>" + n.u.tip + "</div><p class='muted' style='margin-top:12px'>" + Math.min(LESSON_N, n.u.ex.length) + " ejercicios · nota como en el examen oficial · apruebas con " + passTxt(c, n.lv) + (st && st.f ? " · tu mejor nota: " + fmt(c, st.f) : "") + " · oportunidades hoy: " + triesLeft(c.id) + "</p><p style='margin-top:8px'><button class='btn wide' id='go'>" + (st && st.n ? "Practicar otra vez" : "Empezar lección") + "</button></p>");
+  const s = sheet("<h2>" + esc(n.u.t) + "</h2><p class='muted'>Nivel " + n.lv + (st ? " · completada " + st.n + (st.n === 1 ? " vez" : " veces") : "") + "</p><div class='card tip'>" + n.u.tip + "</div><p class='muted' style='margin-top:12px'>" + Math.min(LESSON_N, n.u.ex.length) + " ejercicios · nota como en el examen oficial · apruebas con " + passTxt(c, n.lv) + (st && st.f ? " · tu mejor nota: " + fmt(c, st.f, n.lv) : "") + " · oportunidades hoy: " + triesLeft(c.id) + "</p><p style='margin-top:8px'><button class='btn wide' id='go'>" + (st && st.n ? "Practicar otra vez" : "Empezar lección") + "</button></p>");
   s.querySelector("#go").onclick = () => { s.remove(); startUnit(c, n.ui); };
 }
 
@@ -806,7 +808,7 @@ function finish() {
     else { useTry(c.id); failed = true; xp = 2; }
     const left = triesLeft(c.id);
     title = pass ? (perfect ? "¡Perfecto!" : f >= .9 ? "¡Excelente!" : f >= .75 ? "¡Muy bien!" : "¡Aprobado!") : "No aprobado";
-    extra = '<div class="big" style="font-size:72px;color:' + (pass ? "var(--good)" : "var(--bad)") + '">' + fmt(c, f) + '</div><p class="muted">' + s.score + " de " + s.max + " puntos" + (gradeOf(c).src ? " · escala " + esc(gradeOf(c).src) : "") + "</p>" +
+    extra = '<div class="big" style="font-size:72px;color:' + (pass ? "var(--good)" : "var(--bad)") + '">' + fmt(c, f, u.lv) + '</div><p class="muted">' + s.score + " de " + s.max + " puntos" + (gradeOf(c).src ? " · escala " + esc(gradeOf(c).src) : "") + "</p>" +
       (pass ? "<p>" + "★".repeat(stars) + "☆".repeat(3 - stars) +   " · Aprobado a partir de " + passTxt(c, u.lv) + ".</p>"
         : "<p>Necesitas " + passTxt(c, u.lv) + " para aprobar. Tus fallos han pasado al <b>Repaso</b>. " + (left ? "Te quedan <b>" + left + "</b> " + (left === 1 ? "oportunidad" : "oportunidades") + " hoy en " + esc(c.name.toLowerCase()) + "; al repetir saldrán ejercicios distintos." : "Has gastado tus oportunidades de hoy: repasa tus fallos, prueba otro idioma o vuelve mañana.") + "</p>");
   } else if (s.mode === "review") {
@@ -821,7 +823,7 @@ function finish() {
     else xp = 5;
     title = pass ? (exam ? "¡Examen " + s.lv + " aprobado!" : "¡Nivel " + s.lv + " superado!") : exam ? "Aún no lo has aprobado" : "Aún no: " + pct + " %";
     const li = LV.indexOf(s.lv);
-    extra = (exam ? '<div class="big" style="font-size:64px">' + fmt(c, s.score / Math.max(1, s.max)) + '</div><p>' + s.score + " de " + s.max + " puntos · aprobado a partir de " + passTxt(c, s.lv) + (s.E.minPart ? " y un " + s.E.minPart + " % en cada parte" : "") + " · tiempo: " + mmss(Date.now() - s.t0) + "</p>" +
+    extra = (exam ? '<div class="big" style="font-size:64px">' + fmt(c, s.score / Math.max(1, s.max), s.lv) + '</div><p>' + s.score + " de " + s.max + " puntos · aprobado a partir de " + passTxt(c, s.lv) + (s.E.minPart ? " y un " + s.E.minPart + " % en cada parte" : "") + " · tiempo: " + mmss(Date.now() - s.t0) + "</p>" +
         '<div class="bars">' + s.parts.map(p => "<div><small>" + esc(p.name.split("·")[0].trim()) + "</small><span><i style='width:" + Math.round(p.score / Math.max(1, p.max) * 100) + "%'></i></span>" + p.score + "/" + p.max + "</div>").join("") + "</div>" : "") +
       (pass
         ? (li >= 1 ? '<div class="card" style="text-align:start;width:100%"><h3>' + (pct >= 80 ? "Muy buen resultado. Podrías intentar" : "Podrías intentar") + '</h3><p style="color:var(--ink);font-weight:800">' + esc(c.exams[s.lv]) + "</p><p>Estimación orientativa: tienes base para preparar este examen. Antes de inscribirte, haz un examen modelo completo en la web oficial (con Writing y Speaking) y practica la expresión oral y escrita, por ejemplo en una academia.</p></div>"
