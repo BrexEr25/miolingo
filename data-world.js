@@ -7,23 +7,6 @@ window.ML = window.ML || { courses: {} };
   const C = ML.courses;
   const greet = "Saludos y presentarse";
 
-  C.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-RU", dir: "ltr", color: "#c2410c",
-    exams: { A1: "ТЭУ · TORFL Elemental", A2: "ТБУ · TORFL Básico", B1: "ТРКИ-1 (TORFL-1)", B2: "ТРКИ-2 (TORFL-2)", C1: "ТРКИ-3 (TORFL-3)" },
-    links: [["Sistema TORFL / ТРКИ (información)", "https://en.wikipedia.org/wiki/Test_of_Russian_as_a_Foreign_Language"]],
-    rom: { "Меня": "menya", "зовут": "zovut", "Пабло": "Pablo", "Я": "ya", "имя": "imya", "как": "kak", "Очень": "ochen'", "приятно": "priyatno", "спасибо": "spasibo", "привет": "privet", "да": "da" },
-    units: [{ id: "ru-a1-1", lv: "A1", t: greet,
-      tip: "<p>Alfabeto cirílico: 33 letras. Debajo de cada palabra verás cómo se lee.</p><p>Presentarse: <b>Меня зовут</b> Пабло (menya zovut Pablo) = «me llaman Pablo».</p><p>En presente el verbo «ser» no se dice: <b>Я студент</b> (ya student) = soy estudiante.</p><p><b>Привет</b> (privet) es informal; <b>Здравствуйте</b> (zdravstvuyte), formal.</p>",
-      ex: [
-        { t: "pairs", p: [["привет (privet)", "hola"], ["спасибо (spasibo)", "gracias"], ["пока (poka)", "adiós (informal)"], ["да (da)", "sí"], ["нет (net)", "no"]] },
-        { t: "mc", q: "¿Cómo se dice «Me llamo Ana»?", o: ["Меня зовут Анна. (Menya zovut Anna)", "Я зовут Анна. (Ya zovut Anna)", "Моё зовут Анна. (Moyo zovut Anna)"], e: "Меня зовут… = literalmente «a mí me llaman…»." },
-        { t: "mc", q: "«Как дела?» (Kak dela?) significa…", o: ["¿Qué tal?", "¿Cómo te llamas?", "¿De dónde eres?"], e: "Respuesta típica: Хорошо (khorosho) = bien." },
-        { t: "mc", q: "«Soy de España»:", o: ["Я из Испании. (Ya iz Ispanii)", "Я в Испания. (Ya v Ispaniya)", "Я Испания. (Ya Ispaniya)"], e: "из (iz) = de (procedencia) + caso genitivo: Испании." },
-        { t: "build", es: "Me llamo Pablo.", w: ["Меня", "зовут", "Пабло"], x: ["Я", "имя", "как"], e: "Меня зовут Пабло." },
-        { t: "listen", say: "Очень приятно", w: ["Очень", "приятно"], x: ["спасибо", "привет", "да"], e: "Очень приятно (ochen' priyatno) = encantado/a." },
-        { t: "mc", q: "«Soy estudiante»:", o: ["Я студент. (Ya student)", "Я есть студент. (Ya yest' student)", "Студент я есть."], e: "En presente no se dice el verbo «ser»." },
-        { t: "mc", q: "«Здравствуйте» (Zdravstvuyte) es…", o: ["Un saludo formal (hola, buenos días)", "Una despedida", "Una disculpa"], e: "Saludo formal o a varias personas." }
-      ] }] };
-
   C.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "zh-CN", dir: "ltr", color: "#d62839",
     exams: { A1: "HSK 1–2 (el HSK no equivale oficialmente al MCER)", A2: "HSK 3", B1: "HSK 4", B2: "HSK 5", C1: "HSK 6 · nuevo HSK 3.0: niveles 7–9" },
     links: [["Chinese Testing International (HSK)", "https://www.chinesetest.cn/"]],
