@@ -7,38 +7,6 @@ window.ML = window.ML || { courses: {} };
   const C = ML.courses;
   const greet = "Saludos y presentarse";
 
-  C.it = { id: "it", name: "Italiano", native: "Italiano", voice: "it-IT", dir: "ltr", color: "#12a37f",
-    exams: { A1: "CILS A1 · CELI Impatto · PLIDA A1", A2: "CILS A2 · CELI 1 · PLIDA A2", B1: "CILS Uno (B1) · CELI 2 · PLIDA B1", B2: "CILS Due (B2) · CELI 3 · PLIDA B2", C1: "CILS Tre (C1) · CELI 4 · PLIDA C1" },
-    links: [["CILS (Univ. de Siena)", "https://cils.unistrasi.it/"], ["CELI (Univ. de Perugia)", "https://www.cvcl.it/"]],
-    units: [{ id: "it-a1-1", lv: "A1", t: greet,
-      tip: "<p><b>essere</b>: io <b>sono</b>, tu <b>sei</b>, lui/lei <b>è</b>.</p><p>Presentarse: <b>Mi chiamo</b> Ana. · <b>Sono di</b> Madrid / <b>Sono spagnolo</b>. · <b>Piacere!</b></p><p>Ciudades con <b>a</b>: Abito <b>a</b> Madrid. Países con <b>in</b>: Abito <b>in</b> Spagna.</p><p><b>Buonasera</b> saluda por la tarde-noche; <b>buonanotte</b> es para despedirse antes de dormir.</p>",
-      ex: [
-        { t: "pairs", p: [["ciao", "hola / adiós"], ["grazie", "gracias"], ["arrivederci", "adiós"], ["sì", "sí"], ["per favore", "por favor"]] },
-        { t: "mc", q: "¿Cómo se dice «Me llamo Ana»?", o: ["Mi chiamo Ana.", "Io chiamo Ana.", "Mi chiamo è Ana."], e: "chiamarsi: mi chiamo." },
-        { t: "gap", s: "Io ___ spagnolo.", o: ["sono", "è", "sei"], e: "io sono, tu sei, lui è." },
-        { t: "gap", s: "Tu di dove ___?", o: ["sei", "sono", "siamo"], e: "Di dove sei? = ¿De dónde eres?" },
-        { t: "build", es: "Vivo en Madrid.", w: ["Abito", "a", "Madrid"], x: ["in", "sono", "al"], al: ["Vivo a Madrid"], e: "Con ciudades: a Madrid." },
-        { t: "listen", say: "Piacere, io sono Luca.", w: ["Piacere", "io", "sono", "Luca"], x: ["sei", "è", "mi"], e: "Piacere = encantado." },
-        { t: "mc", q: "«Come stai?» significa…", o: ["¿Cómo estás?", "¿Dónde estás?", "¿Quién eres?"], e: "Formal: Come sta?" },
-        { t: "write", es: "Buenas noches (para despedirse antes de dormir).", ac: ["Buonanotte", "Buona notte"], e: "Buonanotte. (Para saludar por la noche: buonasera)." }
-      ] }] };
-
-  C.pt = { id: "pt", name: "Portugués", native: "Português", voice: "pt-PT", voice2: "pt-BR", dir: "ltr", color: "#1a9e5c",
-    exams: { A1: "ACESSO (CAPLE, Portugal)", A2: "CIPLE (CAPLE)", B1: "DEPLE (CAPLE) · Celpe-Bras Intermediário (Brasil)", B2: "DIPLE (CAPLE) · Celpe-Bras Intermediário Superior", C1: "DAPLE (CAPLE) · Celpe-Bras Avançado" },
-    links: [["CAPLE (Univ. de Lisboa)", "https://caple.letras.ulisboa.pt/"], ["Celpe-Bras", "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/celpe-bras"]],
-    units: [{ id: "pt-a1-1", lv: "A1", t: greet,
-      tip: "<p>Como en español, hay <b>ser</b> (eu <b>sou</b>) y <b>estar</b> (eu <b>estou</b>).</p><p>Presentarse: <b>O meu nome é</b> Ana (en Brasil también «Meu nome é»). · <b>Muito prazer!</b></p><p><b>Obrigado</b> lo dice un hombre; <b>obrigada</b>, una mujer.</p>",
-      ex: [
-        { t: "pairs", p: [["olá", "hola"], ["bom dia", "buenos días"], ["até logo", "hasta luego"], ["sim", "sí"], ["boa noite", "buenas noches"]] },
-        { t: "mc", q: "¿Cómo se dice «Me llamo Ana»?", o: ["O meu nome é Ana.", "Eu nome é Ana.", "Meu chamo Ana."], e: "O meu nome é… (en Brasil: Meu nome é… o Eu me chamo…)." },
-        { t: "gap", s: "Eu ___ espanhol.", o: ["sou", "estou", "é"], e: "Nacionalidad → ser: eu sou." },
-        { t: "gap", s: "Ela ___ cansada hoje.", o: ["está", "é", "estou"], e: "Estado pasajero → estar: ela está." },
-        { t: "mc", q: "¿Quién dice «obrigado»?", o: ["Un hombre (una mujer dice «obrigada»)", "Solo la gente de Brasil", "Solo se usa por escrito"], e: "Concuerda con quien da las gracias." },
-        { t: "build", es: "Mucho gusto.", w: ["Muito", "prazer"], x: ["gosto", "bom", "obrigado"], e: "Muito prazer = mucho gusto." },
-        { t: "listen", say: "Bom dia, tudo bem?", w: ["Bom", "dia", "tudo", "bem"], x: ["boa", "noite", "mal"], e: "Tudo bem? = ¿Qué tal?" },
-        { t: "write", es: "Buenas noches.", ac: ["Boa noite"], e: "noite es femenino: boa noite." }
-      ] }] };
-
   C.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-RU", dir: "ltr", color: "#c2410c",
     exams: { A1: "ТЭУ · TORFL Elemental", A2: "ТБУ · TORFL Básico", B1: "ТРКИ-1 (TORFL-1)", B2: "ТРКИ-2 (TORFL-2)", C1: "ТРКИ-3 (TORFL-3)" },
     links: [["Sistema TORFL / ТРКИ (información)", "https://en.wikipedia.org/wiki/Test_of_Russian_as_a_Foreign_Language"]],

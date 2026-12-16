@@ -1,6 +1,6 @@
 /* Service worker: funciona sin conexión. Sube CACHE al publicar cambios. */
-const CACHE = "miolingo-v4";
-const FILES = ["./", "index.html", "app.js", "data-en.js", "data-en-exams.js", "data-world.js", "data-fr.js", "data-de.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
+const CACHE = "miolingo-v5";
+const FILES = ["./", "index.html", "app.js", "data-en.js", "data-en-exams.js", "data-world.js", "data-fr.js", "data-de.js", "data-it.js", "data-pt.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
