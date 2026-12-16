@@ -37,6 +37,7 @@ const IC = {
   target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   medal: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h4l2 5-3 2Zm6 0h4l-3 7-3-2Z"/><circle cx="12" cy="15" r="6"/></svg>',
   user: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1-5 4.5-7 9-7s8 2 9 7Z"/></svg>',
+  tick: '<svg viewBox="0 0 24 24"><path fill="#ffb000" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5Z"/><path fill="#fff" d="m12 8 1.2 2.5 2.8.3-2 1.9.5 2.8L12 14.2 9.5 15.5l.5-2.8-2-1.9 2.8-.3Z"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v10H5V11a1 1 0 0 1 1-1Zm2 0h6V7a3 3 0 0 0-6 0Z"/></svg>'
 };
 function fox(mood) {
@@ -60,7 +61,7 @@ function fox(mood) {
 /* ───────── guardado (versión + copia de seguridad) ───────── */
 const fresh = () => ({ version: VER, langs: [], cur: null, c: {}, xp: 0, streak: 0, best: 0, last: "", hearts: MAXH, hT: 0, goal: 30,
   day: { d: "", xp: 0, lessons: 0, perfect: 0, listen: 0, review: 0, combo: 0, write: 0, got: [] }, wk: { w: "", xp: 0 },
-  ach: [], lessonsN: 0, perfectN: 0, acc: "en-GB", snd: true, fb: "now", skin: "sol", mode: "auto" });
+  ach: [], lessonsN: 0, perfectN: 0, acc: "en-GB", snd: true, fb: "now", skin: "sol", mode: "auto", tries: {} });
 const MIG = {}; /* MIG[1] = d => {...; return d} cuando cambie el formato */
 let canSave = true, saveMsg = "";
 function valid(d) {
@@ -178,7 +179,8 @@ function nextNode(c) { const ns = nodes(c), op = cs(c.id).open; for (let i = 0; 
 function certLevel(c) { const st = cs(c.id); let k = -1; for (let i = 0; i < LV.length; i++) { if (st.cert[LV[i]]) k = i; else break; } return k; }
 function estLevel(c) { const st = cs(c.id); return Math.max(certLevel(c), st.test ? st.test.p : -1); }
 function resolve(ref) {
-  const [cid, a, b, i] = ref.split("|"); const c = CO[cid]; if (!c) return null;
+  const [cid, a, b, i, k] = ref.split("|"); const c = CO[cid]; if (!c) return null;
+  if (a === "E") { const it = c.exam && c.exam[b] && c.exam[b].parts[+i] && c.exam[b].parts[+i].items[+k]; return it ? { ex: it, ref } : null; }
   if (a === "T") return c.test && c.test[b] && c.test[b][+i] ? { ex: c.test[b][+i], ref } : null;
   const u = c.units[+a]; return u && u.ex[+b] ? { ex: u.ex[+b], ref } : null;
 }
@@ -189,6 +191,16 @@ function regen() {
   const n = Math.floor((Date.now() - S.hT) / REG);
   if (n > 0) { S.hearts = Math.min(MAXH, S.hearts + n); S.hT += n * REG; }
 }
+const TRIES = 3;
+function triesLeft(cid) { S.tries = S.tries || {}; const t = S.tries[cid]; return t && t.d === today() ? t.left : TRIES; }
+function useTry(cid) { S.tries = S.tries || {}; S.tries[cid] = { d: today(), left: Math.max(0, triesLeft(cid) - 1) }; }
+const nota = x => (Math.round(x * 10) / 10).toLocaleString("es-ES");
+/* Escala de nota según el examen oficial de cada idioma (c.grade). Por defecto: porcentaje, aprobado 60 %. */
+const gradeOf = c => c.grade || { max: 100, pass: 60, pct: true, src: "" };
+const passOf = (c, lv) => { const g = gradeOf(c); return typeof g.pass === "object" ? (g.pass[lv] ?? 60 * g.max / 100) : g.pass; };
+const passPct = (c, lv) => passOf(c, lv) / gradeOf(c).max * 100;
+function fmt(c, f) { const g = gradeOf(c); return g.pct ? Math.round(f * 100) + " %" : nota(f * g.max) + " / " + g.max; }
+const passTxt = (c, lv) => { const g = gradeOf(c), p = passOf(c, lv); return g.pct ? p + " %" : p + " / " + g.max; };
 function dayFix() {
   const t = today();
   if (S.day.d !== t) S.day = { d: t, xp: 0, lessons: 0, perfect: 0, listen: 0, review: 0, combo: 0, write: 0, got: [] };
@@ -261,7 +273,7 @@ function topbar() {
   const st = S.last === today() || S.last === yday() ? S.streak : 0;
   return '<header class="top"><div class="wrap"><span class="logo">MioLingo</span>' +
     (c ? '<button class="langbtn" id="lang" aria-label="Cambiar de idioma">' + dot(c) + "<span>" + esc(c.name) + "</span></button>" : "") +
-    '<span class="stat" title="Racha de días">' + IC.fire + st + '</span><span class="stat" title="Vidas">' + IC.heart + S.hearts + "</span></div></header>";
+    '<span class="stat" title="Racha de días">' + IC.fire + st + '</span>' + (c ? '<span class="stat" title="Oportunidades de hoy en ' + esc(c.name.toLowerCase()) + '">' + IC.tick + triesLeft(c.id) + "</span>" : "") + "</div></header>";
 }
 function navbar() {
   const b = (id, ic, t) => '<button data-tab="' + id + '"' + (tab === id ? ' aria-current="page"' : "") + ">" + ic + t + "</button>";
@@ -340,6 +352,9 @@ function learnTab() {
     (st.mist.length ? '<button class="btn alt" id="rev">Repasar errores (' + st.mist.length + ")</button>" : "") +
     '</div></div><div class="bob">' + fox(S.day.xp >= S.goal ? "happy" : "") + "</div></div></section>";
   h += '<main class="tab"><div class="wrap">';
+  const tl = triesLeft(c.id);
+  h += '<div class="cards"><div class="card"><h3>Oportunidades de hoy: ' + tl + " / " + TRIES + "</h3><p>Cada lección se puntúa como el examen oficial (" + esc(gradeOf(c).src || "porcentaje") + ") y el aprobado se ajusta a cada nivel. Cada suspenso gasta una oportunidad; mañana se renuevan.</p></div>" +
+    '<div class="card"><h3>Repaso</h3><p>' + (st.mist.length ? st.mist.length + " fallos guardados. Sin nota y sin gastar oportunidades." : "Aquí irán los ejercicios que falles. También puedes repasar lo aprendido.") + '</p><button class="btn alt" id="rev2">' + (st.mist.length ? "Repasar mis fallos" : "Repasar lo aprendido") + "</button></div></div>";
   if (!canSave) h += '<p class="note">Tu navegador no permite guardar el progreso aquí.</p>';
   let curLv = null, k = 0;
   ns.forEach((n, i) => {
@@ -352,7 +367,7 @@ function learnTab() {
     }
     const open = isOpen(c, ns, i), done = isDone(c, n), off = Math.round(Math.sin(k * 1.1) * 70);
     const col = LVCOL[n.lv], sh = "color-mix(in srgb," + col + " 70%,#000)";
-    const stars = n.k === "u" && st.u[n.u.id] ? "★".repeat(st.u[n.u.id].s) + "☆".repeat(3 - st.u[n.u.id].s) : "";
+    const su = n.k === "u" && st.u[n.u.id], stars = su && su.f ? fmt(c, su.f) : su && su.n ? "★".repeat(su.s) + "☆".repeat(3 - su.s) : n.k === "c" && st.cert[n.lv] ? fmt(c, st.cert[n.lv] / 100) : "";
     h += '<div class="node' + (open ? "" : " lock") + (i === nx ? " now" : "") + '" style="transform:translateX(' + off + 'px)">' + (i === nx ? '<span class="start">' + (done ? "" : "¡Empieza aquí!") + "</span>" : "") +
       '<button class="b" data-n="' + i + '" style="background:' + col + ";box-shadow:0 7px 0 " + sh + '" aria-label="' + esc(n.k === "u" ? n.u.t : (c.exam ? "Examen de nivel " : "Prueba de nivel ") + n.lv) + (open ? "" : " (bloqueado)") + '">' +
       (n.k === "c" ? IC.trophy : open ? (done ? IC.star : String(k + 1)) : IC.lock) + '</button><span class="stars">' + stars + "</span><small>" + esc(n.k === "u" ? n.u.t : (c.exam ? "Examen de nivel " : "Prueba de nivel ") + n.lv) + "</small></div>";
@@ -368,6 +383,7 @@ function bindHome(app) {
   $("#lang") && ($("#lang").onclick = langSheet);
   $("#cont") && ($("#cont").onclick = () => openNode(nextNode(course())));
   $("#rev") && ($("#rev").onclick = () => startReview());
+  $("#rev2") && ($("#rev2").onclick = () => cs(S.cur).mist.length ? startReview() : startPractice());
   app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => openNode(+b.dataset.n));
   app.querySelectorAll("[data-act]").forEach(b => b.onclick = () => ACT[b.dataset.act](b));
 }
@@ -384,13 +400,13 @@ function openNode(i) {
   if (n.k === "c") {
     const E = c.exam && c.exam[n.lv];
     const s = sheet(E
-      ? "<h2>Examen de nivel " + n.lv + "</h2><p><b>" + esc(E.model) + "</b>.</p><ul>" + E.parts.map(p => "<li>" + esc(p.name) + "</li>").join("") + "</ul><p>Tiempo orientativo: " + E.time + " minutos. Se corrige al final, como un examen oficial, con tus fallos explicados. Aprobado orientativo: <b>60 %</b>. No gasta vidas.</p><p class='muted'>Exámenes oficiales de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar examen</button>"
+      ? "<h2>Examen de nivel " + n.lv + "</h2><p><b>" + esc(E.model) + "</b>.</p><ul>" + E.parts.map(p => "<li>" + esc(p.name) + "</li>").join("") + "</ul><p>Tiempo orientativo: " + E.time + " minutos. Se corrige al final, como un examen oficial, con tus fallos explicados. Aprobado: <b>" + passTxt(c, n.lv) + "</b>" + (E.minPart ? " y al menos un " + E.minPart + " % en cada parte" : "") + ", como en el examen oficial. Si suspendes, gastas una de tus oportunidades del día.</p><p class='muted'>Exámenes oficiales de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar examen</button>"
       : "<h2>Prueba de nivel " + n.lv + "</h2><p>" + esc(CEFR[n.lv]) + "</p><p>Necesitas un <b>80 %</b> de aciertos. No gasta vidas. Si apruebas, te diré a qué examen oficial podrías presentarte.</p><p class='muted'>Exámenes de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar prueba</button>");
     s.querySelector("#go").onclick = () => { s.remove(); startCheck(c, n.lv); };
     return;
   }
   const st = cs(c.id).u[n.u.id];
-  const s = sheet("<h2>" + esc(n.u.t) + "</h2><p class='muted'>Nivel " + n.lv + (st ? " · completada " + st.n + (st.n === 1 ? " vez" : " veces") : "") + "</p><div class='card tip'>" + n.u.tip + "</div><p style='margin-top:16px'><button class='btn wide' id='go'>" + (st ? "Practicar otra vez" : "Empezar lección") + "</button></p>");
+  const s = sheet("<h2>" + esc(n.u.t) + "</h2><p class='muted'>Nivel " + n.lv + (st ? " · completada " + st.n + (st.n === 1 ? " vez" : " veces") : "") + "</p><div class='card tip'>" + n.u.tip + "</div><p class='muted' style='margin-top:12px'>" + Math.min(LESSON_N, n.u.ex.length) + " ejercicios · nota como en el examen oficial · apruebas con " + passTxt(c, n.lv) + (st && st.f ? " · tu mejor nota: " + fmt(c, st.f) : "") + " · oportunidades hoy: " + triesLeft(c.id) + "</p><p style='margin-top:8px'><button class='btn wide' id='go'>" + (st && st.n ? "Practicar otra vez" : "Empezar lección") + "</button></p>");
   s.querySelector("#go").onclick = () => { s.remove(); startUnit(c, n.ui); };
 }
 
@@ -456,10 +472,14 @@ const ACT = {
 };
 
 /* ───────── sesiones: lección, repaso, prueba de nivel, test ───────── */
+const LESSON_N = 8;
 function startUnit(c, ui) {
-  if (S.hearts <= 0) return noHearts();
-  const u = c.units[ui];
-  const q = shuf(u.ex.map((ex, i) => ({ ex, ref: c.id + "|" + ui + "|" + i }))).slice(0, 10);
+  if (triesLeft(c.id) <= 0) return noTries();
+  const u = c.units[ui], last = (cs(c.id).u[u.id] || {}).last || [];
+  const all = u.ex.map((ex, i) => ({ ex, ref: c.id + "|" + ui + "|" + i }));
+  /* primero los ejercicios que no salieron en el último intento */
+  const fresh = shuf(all.filter(x => !last.includes(x.ref))), seen = shuf(all.filter(x => last.includes(x.ref)));
+  const q = shuf(fresh.concat(seen).slice(0, Math.min(LESSON_N, all.length)));
   sess = newSess({ mode: "unit", c, ui, q });
   go();
 }
@@ -472,6 +492,7 @@ function startReview() {
   go();
 }
 function startCheck(c, lv) {
+  if (triesLeft(c.id) <= 0) return noTries();
   if (c.exam && c.exam[lv]) return startExam(c, lv);
   const pool = [];
   c.units.forEach((u, ui) => { if (u.lv === lv) u.ex.forEach((ex, i) => { if (ex.t !== "pairs") pool.push({ ex, ref: c.id + "|" + ui + "|" + i }); }); });
@@ -489,7 +510,7 @@ function startExam(c, lv) {
   go();
 }
 function startTest(c, startIdx) {
-  sess = newSess({ mode: "test", c, li: Math.max(0, startIdx), res: {}, passed: [], q: [], blockGood: 0 });
+  sess = newSess({ mode: "test", c, li: Math.max(0, Math.min(startIdx, (c.levels || LV).length - 1)), res: {}, passed: [], q: [], blockGood: 0 });
   loadBlock();
   go();
 }
@@ -504,6 +525,14 @@ function quit() {
   confirmQuit = false; clearInterval(timerI); sess = null; view = "home"; render();
 }
 let confirmQuit = false, timerI = 0;
+function noTries() {
+  const c = course(), has = cs(c.id).mist.length, others = S.langs.filter(l => l !== c.id && triesLeft(l) > 0);
+  const s = sheet("<h2>Sin oportunidades por hoy</h2><div style='width:110px'>" + fox("sad") + "</div><p>Has gastado tus " + TRIES + " oportunidades de hoy en " + esc(c.name.toLowerCase()) + ". Mañana tendrás otras " + TRIES + ".</p><p>Mientras tanto puedes hacer un <b>repaso</b> (no tiene nota ni gasta oportunidades)" + (others.length ? " o practicar otro idioma" : "") + ".</p>" +
+    "<button class='btn wide' id='rv'>" + (has ? "Repasar mis fallos (" + has + ")" : "Repasar lo aprendido") + "</button>" +
+    (others.length ? "<p><button class='btn alt wide' id='ol'>Cambiar a " + esc(CO[others[0]].name.toLowerCase()) + "</button></p>" : "") + "<p><button class='btn alt wide' data-close>Cerrar</button></p>");
+  s.querySelector("#rv").onclick = () => { s.remove(); has ? startReview() : startPractice(); };
+  const ol = s.querySelector("#ol"); if (ol) ol.onclick = () => { s.remove(); S.cur = others[0]; save(); render(); };
+}
 function noHearts() {
   regen();
   const mins = Math.ceil((REG - (Date.now() - S.hT)) / 60000);
@@ -529,8 +558,8 @@ function renderLesson(app) {
   const s = sess, c = s.c;
   if (!s.q[s.i]) return finish();
   const it = s.q[s.i], ex = it.ex;
-  const pct = s.mode === "test" ? Math.round((Object.keys(s.res).length * 5 + s.i) / 25 * 100) : s.mode === "exam" || S.fb === "end" ? Math.round(s.i / s.q.length * 100) : Math.round(s.good / s.n * 100);
-  const right = s.mode === "unit" ? '<span class="stat">' + IC.heart + S.hearts + "</span>" : s.mode === "test" ? '<span class="pill">' + LV[s.li] + "</span>" : s.mode === "exam" ? '<span class="pill" id="tmr">' + mmss(Date.now() - s.t0) + "</span>" : "";
+  const pct = s.mode === "test" ? Math.round((Object.keys(s.res).length * 5 + s.i) / 25 * 100) : Math.round(s.i / s.q.length * 100);
+  const right = s.mode === "unit" || s.mode === "check" ? '<span class="pill">' + (s.i + 1) + " / " + s.q.length + "</span>" : s.mode === "test" ? '<span class="pill">' + LV[s.li] + "</span>" : s.mode === "exam" ? '<span class="pill" id="tmr">' + mmss(Date.now() - s.t0) + "</span>" : "";
   app.innerHTML = '<div class="les"><div class="wrap lhead"><button class="x" id="quit" aria-label="Salir">' + IC.x + '</button><div class="prog" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' + right +
     '<span class="combo" id="combo">' + (!quiet() && s.combo >= 3 ? s.combo + " seguidas" : "") + '</span></div>' +
     (s.mode === "exam" ? '<div class="wrap"><p class="part">' + esc(s.E.parts[it.pi].name) + "</p></div>" : "") +
@@ -685,7 +714,7 @@ function check() {
     return;
   }
   s.score += r.score; s.max += r.max;
-  if (!r.ok) s.log.push({ ex, r });
+  if (!r.ok) { s.log.push({ ex, r }); if (s.mode !== "review" && !st.mist.includes(it.ref)) { st.mist.push(it.ref); if (st.mist.length > 80) st.mist.shift(); } }
   if (s.mode === "exam") {
     const p = s.parts[it.pi]; p.score += r.score; p.max += r.max;
     if (r.ok) s.good++; else s.errs++;
@@ -701,12 +730,9 @@ function check() {
   } else {
     s.errs++; s.combo = 0;
     if (!st.mist.includes(it.ref)) { st.mist.push(it.ref); if (st.mist.length > 60) st.mist.shift(); }
-    if (s.mode === "unit") { if (S.hearts >= MAXH) S.hT = Date.now(); S.hearts = Math.max(0, S.hearts - 1); }
-    if (s.mode !== "check" && S.fb !== "end") s.q.push(it);
   }
   save();
   if (S.fb === "end") {
-    if (s.mode === "unit" && S.hearts <= 0) { s.i = s.q.length; finish(true); return; }
     s.i++; render(); return;
   }
   beep(r.ok);
@@ -723,12 +749,10 @@ function check() {
     (r.sayIt ? '<p style="margin-top:8px">' + spk(r.sayIt, 1) + "</p>" : "") +
     '</div></div><button class="btn wide ' + (r.ok ? "teal" : "red") + '" id="next">Continuar</button>';
   bindSay(fo, s.c);
-  if (s.mode === "unit" && !r.ok) { const hs = document.querySelector(".lhead .stat"); if (hs) hs.innerHTML = IC.heart + S.hearts; }
-  const pr = document.querySelector(".prog i"); if (pr) pr.style.width = Math.round(s.good / s.n * 100) + "%";
+  const pr = document.querySelector(".prog i"); if (pr) pr.style.width = Math.round((s.i + 1) / s.q.length * 100) + "%";
   const nb = $("#next"); nb.focus();
   nb.onclick = () => {
     s.i++;
-    if (s.mode === "unit" && S.hearts <= 0) { sess = null; view = "home"; render(); noHearts(); return; }
     if (s.i >= s.q.length) finish(); else render();
   };
 }
@@ -767,49 +791,56 @@ function reviewList(log) {
     (r.detail ? r.detail.filter(d => !d.ok).map(d => "<p><b>" + d.n + ".</b> <span class='bad'>" + esc(d.your) + "</span> → <span class='good'>" + esc(d.right) + "</span>" + (d.e ? "<br><small>" + esc(d.e) + "</small>" : "") + "</p>").join("")
       : "<p><span class='bad'>" + esc(r.your || "—") + "</span> → <span class='good'>" + esc(r.sol || "") + "</span></p>" + (ex.e ? "<p><small>" + esc(ex.e) + "</small></p>" : "")) + "</div>").join("") + "</div>";
 }
-function finish(outOfHearts) {
+function finish() {
   clearInterval(timerI);
   const s = sess, c = s.c, st = cs(c.id);
   let xp = 0, title = "", extra = "";
   dayFix();
-  if (s.mode === "unit" && outOfHearts) {
-    title = "Te has quedado sin vidas"; extra = "<p>Repasa estos fallos y vuelve a intentarlo.</p>";
-  } else if (s.mode === "unit") {
-    const u = c.units[s.ui], perfect = s.errs === 0, stars = perfect ? 3 : s.errs <= 2 ? 2 : 1;
-    xp = 10 + (perfect ? 5 : 0) + Math.min(5, Math.floor(s.maxCombo / 4));
-    const prev = st.u[u.id] || { n: 0, s: 0 }; st.u[u.id] = { n: prev.n + 1, s: Math.max(prev.s, stars) };
-    S.lessonsN++; S.day.lessons++; if (perfect) { S.perfectN++; S.day.perfect++; }
-    title = perfect ? "¡Lección perfecta!" : "¡Lección completada!";
-    extra = "<p>" + "★".repeat(stars) + "☆".repeat(3 - stars) + "</p>";
+  let failed = false;
+  if (s.mode === "unit") {
+    const u = c.units[s.ui], f = s.score / Math.max(1, s.max), pass = f * 100 >= passPct(c, u.lv), perfect = s.errs === 0;
+    const stars = f >= .9 ? 3 : f >= .75 ? 2 : 1;
+    const prev = st.u[u.id] || { n: 0, s: 0, f: 0 };
+    st.u[u.id] = { n: prev.n + (pass ? 1 : 0), s: pass ? Math.max(prev.s, stars) : prev.s, f: Math.max(prev.f || 0, f), last: s.q.map(x => x.ref) };
+    if (pass) { xp = 10 + (perfect ? 5 : 0) + Math.min(5, Math.floor(s.maxCombo / 4)); S.lessonsN++; S.day.lessons++; if (perfect) { S.perfectN++; S.day.perfect++; } }
+    else { useTry(c.id); failed = true; xp = 2; }
+    const left = triesLeft(c.id);
+    title = pass ? (perfect ? "¡Perfecto!" : f >= .9 ? "¡Excelente!" : f >= .75 ? "¡Muy bien!" : "¡Aprobado!") : "No aprobado";
+    extra = '<div class="big" style="font-size:72px;color:' + (pass ? "var(--good)" : "var(--bad)") + '">' + fmt(c, f) + '</div><p class="muted">' + s.score + " de " + s.max + " puntos" + (gradeOf(c).src ? " · escala " + esc(gradeOf(c).src) : "") + "</p>" +
+      (pass ? "<p>" + "★".repeat(stars) + "☆".repeat(3 - stars) +   " · Aprobado a partir de " + passTxt(c, u.lv) + ".</p>"
+        : "<p>Necesitas " + passTxt(c, u.lv) + " para aprobar. Tus fallos han pasado al <b>Repaso</b>. " + (left ? "Te quedan <b>" + left + "</b> " + (left === 1 ? "oportunidad" : "oportunidades") + " hoy en " + esc(c.name.toLowerCase()) + "; al repetir saldrán ejercicios distintos." : "Has gastado tus oportunidades de hoy: repasa tus fallos, prueba otro idioma o vuelve mañana.") + "</p>");
   } else if (s.mode === "review") {
-    xp = 5; S.day.review++; if (S.hearts < MAXH) { S.hearts++; extra = "<p>Has recuperado una vida.</p>"; }
-    title = "¡Repaso hecho!";
+    xp = 5; S.day.review++;
+    title = "¡Repaso hecho!"; extra = "<p>" + s.good + " de " + s.q.length + " bien. Los que aciertes salen del repaso.</p>";
   } else if (s.mode === "check" || s.mode === "exam") {
-    const exam = s.mode === "exam", pct = Math.round(s.score / Math.max(1, s.max) * 100), need = exam ? 60 : 80, pass = pct >= need;
+    const exam = s.mode === "exam", pct = Math.round(s.score / Math.max(1, s.max) * 100), need = exam ? (s.E.pass || passPct(c, s.lv)) : 80;
+    const weak = exam && s.E.minPart ? s.parts.filter(p => p.max && p.score / p.max * 100 < s.E.minPart) : [];
+    const pass = pct >= need && !weak.length;
+    if (!pass) { useTry(c.id); failed = true; }
     if (pass) { st.cert[s.lv] = Math.max(st.cert[s.lv] || 0, pct); st.open = Math.max(st.open, LV.indexOf(s.lv)); xp = exam ? 30 : 20; }
     else xp = 5;
     title = pass ? (exam ? "¡Examen " + s.lv + " aprobado!" : "¡Nivel " + s.lv + " superado!") : exam ? "Aún no lo has aprobado" : "Aún no: " + pct + " %";
     const li = LV.indexOf(s.lv);
-    extra = (exam ? '<div class="big" style="font-size:64px">' + pct + ' %</div><p>' + s.score + " de " + s.max + " puntos · aprobado orientativo a partir del 60 % · tiempo: " + mmss(Date.now() - s.t0) + "</p>" +
+    extra = (exam ? '<div class="big" style="font-size:64px">' + fmt(c, s.score / Math.max(1, s.max)) + '</div><p>' + s.score + " de " + s.max + " puntos · aprobado a partir de " + passTxt(c, s.lv) + (s.E.minPart ? " y un " + s.E.minPart + " % en cada parte" : "") + " · tiempo: " + mmss(Date.now() - s.t0) + "</p>" +
         '<div class="bars">' + s.parts.map(p => "<div><small>" + esc(p.name.split("·")[0].trim()) + "</small><span><i style='width:" + Math.round(p.score / Math.max(1, p.max) * 100) + "%'></i></span>" + p.score + "/" + p.max + "</div>").join("") + "</div>" : "") +
       (pass
         ? (li >= 1 ? '<div class="card" style="text-align:start;width:100%"><h3>' + (pct >= 80 ? "Muy buen resultado. Podrías intentar" : "Podrías intentar") + '</h3><p style="color:var(--ink);font-weight:800">' + esc(c.exams[s.lv]) + "</p><p>Estimación orientativa: tienes base para preparar este examen. Antes de inscribirte, haz un examen modelo completo en la web oficial (con Writing y Speaking) y practica la expresión oral y escrita, por ejemplo en una academia.</p></div>"
           : "<p>Has dominado lo básico. Siguiente objetivo: " + esc(c.exams.A2 || "") + "</p>") + (c.id !== "en" ? "<p class='muted'>Con el contenido actual del curso cubres lo esencial del A1; el nivel oficial completo requiere más unidades, que añadiremos pronto.</p>" : "")
-        : "<p>Necesitas un " + need + " %. Repasa tus errores y vuelve a intentarlo.</p>") +
+        : "<p>Necesitas un " + need + " %" + (weak.length ? " y no bajar del " + s.E.minPart + " % en ninguna parte (" + esc(weak.map(p => p.name.split("·")[0].trim()).join(", ")) + ")" : "") + ". Tus fallos han pasado al Repaso. Te quedan " + triesLeft(c.id) + " oportunidades hoy.</p>") +
       (exam ? "<p class='muted'>" + esc(s.E.model) + ". Las preguntas son originales de MioLingo; el formato sigue el publicado por el organismo oficial.</p>" : "");
   }
   addXP(xp);
   const qd = claimQuests(), nA = checkAch();
   save();
-  const good = s.mode === "unit" && outOfHearts ? false : !title.startsWith("Aún");
+  const good = !failed;
   sess = null; view = "res";
   $("#app").innerHTML = '<main class="wrap center"><div style="width:150px" class="bob">' + fox(good ? "happy" : "sad") + "</div><h1 style='font-size:clamp(32px,7vw,46px)'>" + title + "</h1>" + extra +
     (s.mode !== "exam" ? '<div class="kpis"><div class="kpi"><b>+' + xp + '</b><span>XP</span></div><div class="kpi"><b>' + Math.round(s.good / Math.max(1, s.good + s.errs) * 100) + '%</b><span>precisión</span></div><div class="kpi"><b>' + s.maxCombo + "</b><span>mejor serie</span></div></div>" : "<p><b>+" + xp + " XP</b></p>") +
     (qd.length ? "<p><b>Retos cumplidos:</b> " + esc(qd.join(" · ")) + " (+10 XP cada uno)</p>" : "") +
     (nA.length ? "<p><b>Nuevo logro:</b> " + esc(nA.join(" · ")) + "</p>" : "") +
-    (S.fb === "end" || s.mode === "exam" || outOfHearts ? reviewList(s.log) : "") +
+    (S.fb === "end" || s.mode === "exam" || failed ? reviewList(s.log) : "") +
     '<button class="btn wide" id="ok">Continuar</button></main>';
-  $("#ok").onclick = () => { view = "home"; tab = "learn"; render(); scrollTo(0, 0); if (outOfHearts) noHearts(); };
+  $("#ok").onclick = () => { view = "home"; tab = "learn"; render(); scrollTo(0, 0); };
   scrollTo(0, 0);
 }
 
@@ -819,7 +850,7 @@ function start() {
   if (S.cur && !CO[S.cur]) S.cur = S.langs[0] || null;
   view = S.langs.length ? "home" : "pick";
   render();
-  setInterval(() => { if (view === "home") { const h = S.hearts; regen(); if (S.hearts !== h) { save(); render(); } } }, 30000);
+
 }
 document.addEventListener("keydown", e => { if (e.key === "Enter" && view === "les" && !e.target.matches("textarea,button")) { const n = $("#next") || $("#chk"); if (n && !n.disabled) n.click(); } });
 if ("serviceWorker" in navigator && location.protocol === "https:" && !location.hostname.endsWith("claude.ai") && !location.hostname.includes("claudeusercontent")) {

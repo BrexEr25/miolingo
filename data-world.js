@@ -7,22 +7,6 @@ window.ML = window.ML || { courses: {} };
   const C = ML.courses;
   const greet = "Saludos y presentarse";
 
-  C.fr = { id: "fr", name: "Francés", native: "Français", voice: "fr-FR", dir: "ltr", color: "#3d5af1",
-    exams: { A1: "DELF A1", A2: "DELF A2", B1: "DELF B1", B2: "DELF B2 (el más pedido por universidades)", C1: "DALF C1 · también TCF y TEF (pruebas de nivel)" },
-    links: [["France Éducation international (DELF/DALF)", "https://www.france-education-international.fr/"]],
-    units: [{ id: "fr-a1-1", lv: "A1", t: greet,
-      tip: "<p><b>être</b> (ser/estar): je <b>suis</b>, tu <b>es</b>, il/elle <b>est</b>.</p><p>Presentarse: <b>Je m'appelle</b> Ana. · <b>Je viens d'</b>Espagne. · <b>Enchanté(e)</b>.</p><p><b>Bonjour</b> sirve todo el día hasta la tarde; por la noche, <b>bonsoir</b>.</p>",
-      ex: [
-        { t: "pairs", p: [["bonjour", "buenos días"], ["merci", "gracias"], ["au revoir", "adiós"], ["oui", "sí"], ["s'il vous plaît", "por favor"]] },
-        { t: "mc", q: "¿Cómo se dice «Me llamo Ana»?", o: ["Je m'appelle Ana.", "Je suis appelle Ana.", "Mon appelle Ana."], e: "s'appeler: je m'appelle." },
-        { t: "gap", s: "Je ___ espagnol.", o: ["suis", "es", "est"], e: "être: je suis, tu es, il est." },
-        { t: "gap", s: "Tu ___ d'où ?", o: ["es", "suis", "est"], e: "Tu es d'où ? = ¿De dónde eres? (informal)." },
-        { t: "build", es: "Vengo de España.", w: ["Je", "viens", "d'Espagne"], x: ["suis", "de", "la"], e: "venir: je viens. «de» + vocal → d'." },
-        { t: "listen", say: "Comment ça va ?", w: ["Comment", "ça", "va"], x: ["vas", "est", "tu"], e: "Comment ça va ? = ¿Qué tal?" },
-        { t: "mc", q: "«Enchanté» significa…", o: ["Encantado (de conocerte)", "Hasta luego", "Lo siento"], e: "Una mujer lo escribe «enchantée» (se pronuncia igual)." },
-        { t: "write", es: "Gracias, adiós.", ac: ["Merci, au revoir"], e: "Merci, au revoir." }
-      ] }] };
-
   C.de = { id: "de", name: "Alemán", native: "Deutsch", voice: "de-DE", dir: "ltr", color: "#e0a800",
     exams: { A1: "Goethe-Zertifikat A1 (Start Deutsch 1)", A2: "Goethe-Zertifikat A2 · telc Deutsch A2", B1: "Goethe-Zertifikat B1 · telc B1 · ÖSD B1", B2: "Goethe-Zertifikat B2 · telc B2 · TestDaF (TDN 3–4)", C1: "Goethe-Zertifikat C1 · TestDaF (TDN 4–5) · telc C1 Hochschule" },
     links: [["Goethe-Institut", "https://www.goethe.de/"]],

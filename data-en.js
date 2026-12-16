@@ -4,6 +4,9 @@ window.ML = window.ML || { courses: {} };
 ML.courses.en = {
   id: "en", name: "Inglés", native: "English", voice: "en-GB", voice2: "en-US", dir: "ltr", color: "#ff4f5e",
   levels: ["A1", "A2", "B1", "B2", "C1"],
+  /* Aprobado por nivel según las tablas oficiales de conversión de Cambridge English (Reading/Listening):
+     A2 Key ≈ 20/30 (≈67–72 %), B1 Preliminary ≈ 23/32 (≈72 %), B2 First ≈ 24/42 y 18/28 (≈57–64 %), C1 Advanced ≈ 32/50 (≈64 %). */
+  grade: { max: 100, pct: true, src: "porcentaje, como los tests de práctica de Cambridge", pass: { A1: 60, A2: 70, B1: 70, B2: 60, C1: 60 } },
   exams: {
     A1: "Aún no hay un examen oficial de adultos que merezca la pena a este nivel. Tu objetivo: A2 Key.",
     A2: "Cambridge A2 Key (KET) · Trinity ISE Foundation · certificado A2 de una Escuela Oficial de Idiomas (EOI).",

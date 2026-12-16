@@ -3,8 +3,8 @@
    - A2 Key y B1 Preliminary: handbooks y «2020 update» (cambridgeenglish.org).
    - B2 First y C1 Advanced: «Reading and Use of English» (multiple-choice cloze, open cloze,
      word formation, key word transformation, multiple choice).
-   Aprobado orientativo: 60 %. En las tablas oficiales de conversión de B2 First, el nivel B2 (160)
-   corresponde a unos 24/42 en Reading y 18/28 en Use of English (≈57–64 %).
+   Aprobado por nivel: ver «grade» en data-en.js (A2 y B1 ≈ 70 %; B2 y C1 ≈ 60 %), según las tablas
+   oficiales «Converting practice test scores to Cambridge English Scale scores».
    Formato: en cada hueco o pregunta, la PRIMERA opción es la correcta. */
 ML.courses.en.exam = {
   A1: { time: 15, model: "Formato tipo examen A1 (avisos, gramática básica y comprensión oral)", parts: [
