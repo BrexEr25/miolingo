@@ -77,7 +77,7 @@ function repair(d) {
   if (d.cur && !CO[d.cur]) d.cur = d.langs[0] || null;
   for (const k in f.day) if (d.day[k] === undefined) d.day[k] = f.day[k];
   d.hearts = Math.max(0, Math.min(MAXH, d.hearts | 0));
-  for (const l in d.c) { if (!CO[l]) { delete d.c[l]; continue; } const c = d.c[l]; c.u = c.u || {}; c.cert = c.cert || {}; c.mist = Array.isArray(c.mist) ? c.mist : []; if (typeof c.open !== "number") c.open = -1; }
+  for (const l in d.c) { if (!CO[l]) { delete d.c[l]; continue; } const c = d.c[l]; c.u = c.u || {}; c.cert = c.cert || {}; c.mist = Array.isArray(c.mist) ? c.mist : []; if (!c.mini || typeof c.mini !== "object") c.mini = {}; if (typeof c.open !== "number") c.open = -1; }
   return d;
 }
 function parse(raw) {
@@ -158,18 +158,61 @@ function match(user, answers, lang) {
 
 /* ───────── modelo de curso ───────── */
 const course = () => CO[S.cur];
-const cs = id => (S.c[id] = S.c[id] || { u: {}, cert: {}, test: null, open: -1, mist: [] });
+const cs = id => (S.c[id] = S.c[id] || { u: {}, cert: {}, test: null, open: -1, mist: [], mini: {} });
 function levelsOf(c) { return LV.filter(l => c.units.some(u => u.lv === l)); }
 function nodes(c) {
   const out = [];
   levelsOf(c).forEach(lv => {
-    const li = LV.indexOf(lv);
-    c.units.forEach((u, ui) => { if (u.lv === lv) out.push({ k: "u", u, ui, lv, li }); });
+    const li = LV.indexOf(lv), us = [];
+    c.units.forEach((u, ui) => { if (u.lv === lv) us.push({ k: "u", u, ui, lv, li }); });
+    us.filter(n => n.u.intro).concat(us.filter(n => !n.u.intro)).forEach(n => out.push(n));
+    miniCats(c, lv).forEach(cat => out.push({ k: "m", lv, li, cat }));
     out.push({ k: "c", lv, li });
   });
   return out;
 }
-function isDone(c, n) { const st = cs(c.id); return n.k === "u" ? !!(st.u[n.u.id] && st.u[n.u.id].n > 0) : !!st.cert[n.lv]; }
+/* ── Mini pruebas: una por cada destreza del examen oficial (audición, lectura, gramática), antes del examen final ── */
+const CATN = { L: "comprensión oral", R: "comprensión lectora", G: "gramática y vocabulario" };
+const catName = (c, k) => k === "G" && c.id === "en" ? "Use of English" : CATN[k];
+function catOf(ex) { return ex.t === "lmc" || ex.t === "listen" ? "L" : ex.t === "read" || (ex.t === "mc" && ex.s && !ex.img) ? "R" : ex.t === "pairs" || ex.t === "write" ? "" : "G"; }
+function partCat(p) { const k = p.items.map(catOf); return k.includes("L") ? "L" : k.includes("R") || /lect|read|écrit|text|lesen|lettur|leitura|чтен|czyt|citi|lezen|ανάγν|阅读|読解|पढ़|پڑھ|পড়া|قراء/i.test(p.name) ? "R" : "G"; }
+function miniCats(c, lv) { const E = c.exam && c.exam[lv]; if (!E) return []; const o = []; E.parts.forEach(p => { const k = partCat(p); if (!o.includes(k)) o.push(k); }); return o; }
+function miniPool(c, lv, cat) {
+  const li = LV.indexOf(lv), pool = [];
+  const add = (l, intro) => c.units.forEach((u, ui) => { if (u.lv === l && !!u.intro === !!intro) u.ex.forEach((ex, i) => { if (catOf(ex) === cat) pool.push({ ex, ref: c.id + "|" + ui + "|" + i }); }); });
+  add(lv);
+  if (c.test && c.test[lv]) c.test[lv].forEach((ex, i) => { if (catOf(ex) === cat) pool.push({ ex, ref: c.id + "|T|" + lv + "|" + i }); });
+  if (pool.length < 4) li > 0 ? add(LV[li - 1]) : add(lv, true); /* en A1, si faltan preguntas, se usan las palabras con imagen */
+  return pool;
+}
+const MINI_N = { L: 5, R: 4, G: 8 };
+const nodeName = (c, n) => n.k === "u" ? n.u.t : n.k === "m" ? "Mini prueba: " + catName(c, n.cat) : (c.exam ? "Examen de nivel " : "Prueba de nivel ") + n.lv;
+/* ── Unidades de inicio con imagen (data-words.js): palabras sueltas antes de las frases ── */
+function buildIntro() {
+  const W = ML.words; if (!W) return;
+  for (const id in W.lang) {
+    const c = CO[id]; if (!c || c.units.some(u => u.intro)) continue;
+    const L = W.lang[id], C = W.concepts;
+    const lab = k => L.w[k][0] + (L.w[k][1] ? " (" + L.w[k][1] + ")" : ""), pic = k => C[k][0] + " " + C[k][1];
+    W.units.forEach((U, n) => {
+      const ks = []; for (let k = U.from; k < U.to; k++) ks.push(k);
+      const oth = (k, f) => { const i = ks.indexOf(k); return [1, 3, 5].map(d => f(ks[(i + d) % ks.length])); };
+      const ex = [];
+      ks.forEach(k => {
+        const e = lab(k) + " = " + C[k][1] + ".";
+        ex.push({ t: "mc", img: C[k][0], q: "¿Cómo se dice «" + C[k][1] + "»?", o: [lab(k)].concat(oth(k, lab)), e });
+        ex.push({ t: "lmc", say: L.w[k][0], q: "Escucha. ¿Qué palabra es?", o: [pic(k)].concat(oth(k, pic)), e });
+        ex.push({ t: "mc", s: L.w[k][0], q: "¿Qué significa?" + (L.w[k][1] ? " (se lee «" + L.w[k][1] + "»)" : ""), o: [pic(k)].concat(oth(k, pic)), e });
+      });
+      for (let j = 0; j + 4 < ks.length; j += 4) ex.push({ t: "pairs", p: ks.slice(j, j + 5).map(k => [lab(k), pic(k)]) });
+      const tip = "<p>" + (n === 0 ? "Antes de formar frases, aprende cada palabra por separado. " : "") + "Mira la imagen, pulsa el altavoz y repite cada palabra en voz alta.</p>" +
+        (n === 0 && L.note ? "<p>" + esc(L.note) + "</p>" : "") + (L.art && n === 0 ? "<p>Los sustantivos se aprenden siempre con su artículo.</p>" : "") +
+        "<div class='wgrid'>" + ks.map(k => "<div class='wcard'><span class='em' aria-hidden='true'>" + C[k][0] + "</span><b lang='" + id + "' dir='" + c.dir + "'>" + esc(L.w[k][0]) + "</b>" + (L.w[k][1] ? "<small>" + esc(L.w[k][1]) + "</small>" : "") + "<small class='muted'>" + esc(C[k][1]) + "</small>" + spk(L.w[k][0], 1) + "</div>").join("") + "</div>";
+      c.units.push({ id: id + "-p0-" + (n + 1), lv: "A1", t: U.t, tip, ex, intro: true });
+    });
+  }
+}
+function isDone(c, n) { const st = cs(c.id); return n.k === "u" ? !!(st.u[n.u.id] && st.u[n.u.id].n > 0) : n.k === "m" ? !!(st.mini && st.mini[n.lv + n.cat]) || !!st.cert[n.lv] : !!st.cert[n.lv]; }
 function isOpen(c, ns, i) {
   if (i === 0) return true;
   const st = cs(c.id), n = ns[i], p = ns[i - 1];
@@ -350,7 +393,7 @@ function learnTab() {
   const goalPct = Math.min(100, Math.round(S.day.xp / S.goal * 100));
   let h = '<section class="hero"><div class="wrap"><div><h1>' + (S.day.xp >= S.goal ? "¡Meta diaria cumplida!" : "Tu meta de hoy") + '</h1><div class="goal" aria-label="Meta diaria"><i style="width:' + goalPct + '%"></i></div><p>' + S.day.xp + " / " + S.goal + " XP · " +
     (est >= 0 ? "Nivel estimado de " + esc(c.name.toLowerCase()) + ": <b>" + LV[est] + "</b>" : "Nivel: principiante") + '</p><div class="row">' +
-    (nx >= 0 ? '<button class="btn" id="cont">' + (ns[nx].k === "c" ? (c.exam ? "Examen de nivel " : "Prueba de nivel ") + ns[nx].lv : "Continuar") + "</button>" : "") +
+    (nx >= 0 ? '<button class="btn" id="cont">' + (ns[nx].k === "u" ? "Continuar" : nodeName(c, ns[nx])) + "</button>" : "") +
     (st.mist.length ? '<button class="btn alt" id="rev">Repasar errores (' + st.mist.length + ")</button>" : "") +
     '</div></div><div class="bob">' + fox(S.day.xp >= S.goal ? "happy" : "") + "</div></div></section>";
   h += '<main class="tab"><div class="wrap">';
@@ -369,14 +412,13 @@ function learnTab() {
     }
     const open = isOpen(c, ns, i), done = isDone(c, n), off = Math.round(Math.sin(k * 1.1) * 70);
     const col = LVCOL[n.lv], sh = "color-mix(in srgb," + col + " 70%,#000)";
-    const su = n.k === "u" && st.u[n.u.id], stars = su && su.f ? fmt(c, su.f, n.lv) : su && su.n ? "★".repeat(su.s) + "☆".repeat(3 - su.s) : n.k === "c" && st.cert[n.lv] ? fmt(c, st.cert[n.lv] / 100, n.lv) : "";
+    const su = n.k === "u" && st.u[n.u.id], mv = n.k === "m" && st.mini && st.mini[n.lv + n.cat], stars = su && su.f ? fmt(c, su.f, n.lv) : su && su.n ? "★".repeat(su.s) + "☆".repeat(3 - su.s) : mv ? fmt(c, mv / 100, n.lv) : n.k === "c" && st.cert[n.lv] ? fmt(c, st.cert[n.lv] / 100, n.lv) : "";
     h += '<div class="node' + (open ? "" : " lock") + (i === nx ? " now" : "") + '" style="transform:translateX(' + off + 'px)">' + (i === nx ? '<span class="start">' + (done ? "" : "¡Empieza aquí!") + "</span>" : "") +
-      '<button class="b" data-n="' + i + '" style="background:' + col + ";box-shadow:0 7px 0 " + sh + '" aria-label="' + esc(n.k === "u" ? n.u.t : (c.exam ? "Examen de nivel " : "Prueba de nivel ") + n.lv) + (open ? "" : " (bloqueado)") + '">' +
-      (n.k === "c" ? IC.trophy : open ? (done ? IC.star : String(k + 1)) : IC.lock) + '</button><span class="stars">' + stars + "</span><small>" + esc(n.k === "u" ? n.u.t : (c.exam ? "Examen de nivel " : "Prueba de nivel ") + n.lv) + "</small></div>";
+      '<button class="b" data-n="' + i + '" style="background:' + col + ";box-shadow:0 7px 0 " + sh + '" aria-label="' + esc(nodeName(c, n)) + (open ? "" : " (bloqueado)") + '">' +
+      (n.k === "c" ? IC.trophy : !open ? IC.lock : n.k === "m" ? IC.medal : done ? IC.star : String(k + 1)) + '</button><span class="stars">' + stars + "</span><small>" + esc(nodeName(c, n)) + "</small></div>";
     k++;
   });
   h += "</div>";
-  if (c.id !== "en") h += '<p class="note">El curso de ' + esc(c.name.toLowerCase()) + " tiene por ahora la unidad inicial. En próximas versiones añadiremos más unidades y el test de nivel completo.</p>";
   h += "</div></main>";
   return h;
 }
@@ -399,16 +441,23 @@ function openNode(i) {
   const c = course(), ns = nodes(c), n = ns[i];
   if (!n) return;
   if (!isOpen(c, ns, i)) { toast("Completa lo anterior o haz el test de nivel para desbloquearlo."); return; }
+  if (n.k === "m") {
+    const pool = miniPool(c, n.lv, n.cat), N = Math.min(MINI_N[n.cat], pool.length), v = cs(c.id).mini[n.lv + n.cat];
+    const s = sheet("<h2>Mini prueba: " + esc(catName(c, n.cat)) + "</h2><p>Una versión corta de la parte de <b>" + esc(catName(c, n.cat)) + "</b> del examen oficial (" + esc(c.exams[n.lv]) + "), para entrenarla por separado antes del examen final.</p><p>" + N + " preguntas · se corrige al final, como en el examen · apruebas con <b>" + passTxt(c, n.lv) + "</b>" + (v ? " · tu mejor nota: " + fmt(c, v / 100, n.lv) : "") + ". Si suspendes, gastas una oportunidad (hoy te quedan " + triesLeft(c.id) + ") y la próxima vez saldrán preguntas distintas.</p><button class='btn wide' id='go'>Empezar mini prueba</button>");
+    s.querySelector("#go").onclick = () => { s.remove(); startMini(c, n.lv, n.cat); };
+    return;
+  }
   if (n.k === "c") {
     const E = c.exam && c.exam[n.lv];
     const s = sheet(E
-      ? "<h2>Examen de nivel " + n.lv + "</h2><p><b>" + esc(E.model) + "</b>.</p><ul>" + E.parts.map(p => "<li>" + esc(p.name) + "</li>").join("") + "</ul><p>Tiempo orientativo: " + E.time + " minutos. Se corrige al final, como un examen oficial, con tus fallos explicados. Aprobado: <b>" + passTxt(c, n.lv) + "</b>" + (E.minPart ? " y al menos un " + E.minPart + " % en cada parte" : "") + ", como en el examen oficial. Si suspendes, gastas una de tus oportunidades del día.</p><p class='muted'>Exámenes oficiales de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar examen</button>"
+      ? "<h2>Examen de nivel " + n.lv + "</h2><p><b>" + esc(E.model) + "</b>.</p><ul>" + E.parts.map(p => "<li>" + esc(p.name) + "</li>").join("") + "</ul><p>Es el examen final del nivel: todas las partes seguidas, con preguntas extra de tus unidades. <b>Tiempo límite: " + E.time + " minutos</b>; si se acaba, lo que no hayas respondido cuenta como fallo. Se corrige al final, como un examen oficial, con tus fallos explicados. Aprobado: <b>" + passTxt(c, n.lv) + "</b>" + (E.minPart ? " y al menos un " + E.minPart + " % en cada parte" : "") + ", como en el examen oficial. Si suspendes, gastas una de tus oportunidades del día.</p><p class='muted'>Exámenes oficiales de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar examen</button>"
       : "<h2>Prueba de nivel " + n.lv + "</h2><p>" + esc(CEFR[n.lv]) + "</p><p>Necesitas un <b>80 %</b> de aciertos. No gasta oportunidades. Si apruebas, te diré a qué examen oficial podrías presentarte.</p><p class='muted'>Exámenes de este nivel: " + esc(c.exams[n.lv]) + "</p><button class='btn wide' id='go'>Empezar prueba</button>");
     s.querySelector("#go").onclick = () => { s.remove(); startCheck(c, n.lv); };
     return;
   }
   const st = cs(c.id).u[n.u.id];
   const s = sheet("<h2>" + esc(n.u.t) + "</h2><p class='muted'>Nivel " + n.lv + (st ? " · completada " + st.n + (st.n === 1 ? " vez" : " veces") : "") + "</p><div class='card tip'>" + n.u.tip + "</div><p class='muted' style='margin-top:12px'>" + Math.min(LESSON_N, n.u.ex.length) + " ejercicios · nota como en el examen oficial · apruebas con " + passTxt(c, n.lv) + (st && st.f ? " · tu mejor nota: " + fmt(c, st.f, n.lv) : "") + " · oportunidades hoy: " + triesLeft(c.id) + "</p><p style='margin-top:8px'><button class='btn wide' id='go'>" + (st && st.n ? "Practicar otra vez" : "Empezar lección") + "</button></p>");
+  bindSay(s, c);
   s.querySelector("#go").onclick = () => { s.remove(); startUnit(c, n.ui); };
 }
 
@@ -468,7 +517,7 @@ const ACT = {
   langs: () => { picked = S.langs.slice(); view = "pick"; render(); },
   retest: () => { const c = course(); const s = sheet("<h2>Test de nivel</h2><p>¿Por dónde empezamos?</p><div class='opts'>" + SELF.slice(1).map((x, i) => "<button class='opt' data-r='" + i + "'>" + esc(x[0]) + "</button>").join("") + "</div>"); s.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { s.remove(); startTest(c, +b.dataset.r); }); },
   reset: b => {
-    if (b.dataset.sure) { const c = course(); S.c[c.id] = { u: {}, cert: {}, test: null, open: -1, mist: [] }; save(); toast("Progreso de " + c.name.toLowerCase() + " reiniciado."); render(); return; }
+    if (b.dataset.sure) { const c = course(); S.c[c.id] = { u: {}, cert: {}, test: null, open: -1, mist: [], mini: {} }; save(); toast("Progreso de " + c.name.toLowerCase() + " reiniciado."); render(); return; }
     b.dataset.sure = "1"; b.textContent = "Pulsa otra vez para confirmar"; b.classList.remove("alt");
   }
 };
@@ -505,9 +554,26 @@ function startCheck(c, lv) {
   go();
 }
 function newSess(o) { return Object.assign({ i: 0, n: o.q ? o.q.length : 0, good: 0, errs: 0, combo: 0, maxCombo: 0, score: 0, max: 0, log: [] }, o); }
+function startMini(c, lv, cat) {
+  if (triesLeft(c.id) <= 0) return noTries();
+  const q = shuf(miniPool(c, lv, cat)).slice(0, MINI_N[cat]);
+  if (!q.length) { toast("Esta mini prueba aún no tiene preguntas."); return; }
+  sess = newSess({ mode: "mini", c, lv, cat, q });
+  go();
+}
+function itemMax(ex) { return ex.t === "cloze" || ex.t === "open" || ex.t === "wf" ? ex.g.length : ex.t === "kwt" ? 2 : ex.pts || 1; }
+function timeUp() {
+  const s = sess; if (!s || s.mode !== "exam") return;
+  clearInterval(timerI);
+  for (let j = s.i; j < s.q.length; j++) { const it = s.q[j], m = itemMax(it.ex); s.max += m; s.parts[it.pi].max += m; s.errs++; }
+  s.timeout = true; s.i = s.q.length; finish();
+}
 function startExam(c, lv) {
-  const E = c.exam[lv], q = [];
-  E.parts.forEach((p, pi) => p.items.forEach((ex, k) => q.push({ ex, pi, ref: c.id + "|E|" + lv + "|" + pi + "|" + k })));
+  const E = c.exam[lv], per = E.parts.map(() => []);
+  E.parts.forEach((p, pi) => p.items.forEach((ex, k) => per[pi].push({ ex, pi, ref: c.id + "|E|" + lv + "|" + pi + "|" + k })));
+  /* examen final más exigente: una pregunta extra de las unidades por cada destreza, distinta en cada intento */
+  miniCats(c, lv).forEach(cat => { const pi = E.parts.findIndex(p => partCat(p) === cat), x = shuf(miniPool(c, lv, cat))[0]; if (pi >= 0 && x) per[pi].push(Object.assign({ pi }, x)); });
+  const q = [].concat(...per);
   sess = newSess({ mode: "exam", c, lv, q, E, parts: E.parts.map(p => ({ name: p.name, score: 0, max: 0 })), t0: Date.now() });
   go();
 }
@@ -523,7 +589,7 @@ function loadBlock() {
 }
 function go() { view = "les"; render(); scrollTo(0, 0); }
 function quit() {
-  if (sess && (sess.mode === "test" || sess.mode === "exam") && !confirmQuit) { confirmQuit = true; toast("Pulsa otra vez la X para salir (no se guardará)."); return; }
+  if (sess && (sess.mode === "test" || sess.mode === "exam" || sess.mode === "mini") && !confirmQuit) { confirmQuit = true; toast("Pulsa otra vez la X para salir (no se guardará)."); return; }
   confirmQuit = false; clearInterval(timerI); sess = null; view = "home"; render();
 }
 let confirmQuit = false, timerI = 0;
@@ -554,21 +620,21 @@ function startPractice() {
 
 /* ───────── pantalla de ejercicio ───────── */
 let cur = null; /* {ready(), get(), mark(r)} */
-const quiet = () => sess && (sess.mode === "test" || sess.mode === "exam" || S.fb === "end");
+const quiet = () => sess && (sess.mode === "test" || sess.mode === "exam" || sess.mode === "mini" || S.fb === "end");
 const mmss = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 function renderLesson(app) {
   const s = sess, c = s.c;
   if (!s.q[s.i]) return finish();
   const it = s.q[s.i], ex = it.ex;
   const pct = s.mode === "test" ? Math.round((Object.keys(s.res).length * 5 + s.i) / 25 * 100) : Math.round(s.i / s.q.length * 100);
-  const right = s.mode === "unit" || s.mode === "check" ? '<span class="pill">' + (s.i + 1) + " / " + s.q.length + "</span>" : s.mode === "test" ? '<span class="pill">' + LV[s.li] + "</span>" : s.mode === "exam" ? '<span class="pill" id="tmr">' + mmss(Date.now() - s.t0) + "</span>" : "";
+  const right = s.mode === "unit" || s.mode === "check" || s.mode === "mini" ? '<span class="pill">' + (s.i + 1) + " / " + s.q.length + "</span>" : s.mode === "test" ? '<span class="pill">' + LV[s.li] + "</span>" : s.mode === "exam" ? '<span class="pill" id="tmr">' + mmss(Math.max(0, s.E.time * 60000 - (Date.now() - s.t0))) + "</span>" : "";
   app.innerHTML = '<div class="les"><div class="wrap lhead"><button class="x" id="quit" aria-label="Salir">' + IC.x + '</button><div class="prog" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' + right +
     '<span class="combo" id="combo">' + (!quiet() && s.combo >= 3 ? s.combo + " seguidas" : "") + '</span></div>' +
-    (s.mode === "exam" ? '<div class="wrap"><p class="part">' + esc(s.E.parts[it.pi].name) + "</p></div>" : "") +
+    (s.mode === "exam" ? '<div class="wrap"><p class="part">' + esc(s.E.parts[it.pi].name) + "</p></div>" : s.mode === "mini" ? '<div class="wrap"><p class="part">Mini prueba ' + s.lv + " · " + esc(catName(c, s.cat)) + "</p></div>" : "") +
     '<div class="wrap exw" id="exw" dir="ltr"></div><div class="foot" id="foot"><div class="wrap" id="fw"></div></div></div>';
   $("#quit").onclick = quit;
   clearInterval(timerI);
-  if (s.mode === "exam") timerI = setInterval(() => { const t = $("#tmr"); if (t) t.textContent = mmss(Date.now() - s.t0) + " / " + s.E.time + ":00"; }, 1000);
+  if (s.mode === "exam") timerI = setInterval(() => { const left = s.E.time * 60000 - (Date.now() - s.t0), t = $("#tmr"); if (left <= 0) return timeUp(); if (t) { t.textContent = mmss(left); t.classList.toggle("warn", left < 60000); } }, 1000);
   cur = R[ex.t]($("#exw"), ex, c);
   footCheck();
 }
@@ -602,7 +668,7 @@ function choice(w, ex, c, head) {
   return { ready: () => sel !== null, get: () => ({ ok: sel === ex.o[0], sol: ex.o[0], your: sel }), mark: r => markOpts(box, r, ex.o[0]) };
 }
 const R = {
-  mc(w, ex, c) { return choice(w, ex, c, "<h2>" + esc(ex.q) + "</h2>" + (ex.s ? '<div class="say">' + spk(ex.s) + '<div class="bubble" lang="' + c.id + '">' + esc(ex.s) + "</div></div>" : "")); },
+  mc(w, ex, c) { return choice(w, ex, c, (ex.img ? '<div class="pic" aria-hidden="true">' + ex.img + "</div>" : "") + "<h2>" + esc(ex.q) + "</h2>" + (ex.s ? '<div class="say">' + spk(ex.s) + '<div class="bubble" lang="' + c.id + '">' + esc(ex.s) + "</div></div>" : "")); },
   read(w, ex, c) { return choice(w, ex, c, "<h2>Lee y responde</h2><div class='passage' lang='" + c.id + "'>" + esc(ex.p) + "<div style='margin-top:10px'>" + spk(ex.p, 1) + "</div></div><p style='font-weight:800;font-size:18px'>" + esc(ex.q) + "</p>"); },
   lmc(w, ex, c) { const r = choice(w, ex, c, "<h2>" + esc(ex.q) + "</h2>" + plays(ex.say, c, quiet())); autoSay(ex.say, c); const g = r.get; r.get = () => Object.assign(g(), { sol: ex.o[0] + " — «" + ex.say + "»" }); return r; },
   gap(w, ex, c) {
@@ -717,8 +783,8 @@ function check() {
   }
   s.score += r.score; s.max += r.max;
   if (!r.ok) { s.log.push({ ex, r }); if (s.mode !== "review" && !st.mist.includes(it.ref)) { st.mist.push(it.ref); if (st.mist.length > 80) st.mist.shift(); } }
-  if (s.mode === "exam") {
-    const p = s.parts[it.pi]; p.score += r.score; p.max += r.max;
+  if (s.mode === "exam" || s.mode === "mini") {
+    if (s.mode === "exam") { const p = s.parts[it.pi]; p.score += r.score; p.max += r.max; }
     if (r.ok) s.good++; else s.errs++;
     s.i++; render(); return;
   }
@@ -814,21 +880,30 @@ function finish() {
   } else if (s.mode === "review") {
     xp = 5; S.day.review++;
     title = "¡Repaso hecho!"; extra = "<p>" + s.good + " de " + s.q.length + " bien. Los que aciertes salen del repaso.</p>";
+  } else if (s.mode === "mini") {
+    const f = s.score / Math.max(1, s.max), pass = f * 100 >= passPct(c, s.lv) - 1e-9, key = s.lv + s.cat;
+    st.mini = st.mini || {};
+    if (pass) { st.mini[key] = Math.max(st.mini[key] || 0, Math.round(f * 100)); xp = 15; } else { useTry(c.id); failed = true; xp = 3; }
+    const left = triesLeft(c.id), rest = miniCats(c, s.lv).filter(k => !st.mini[s.lv + k]);
+    title = pass ? "¡Mini prueba superada!" : "Mini prueba no superada";
+    extra = '<div class="big" style="font-size:64px;color:' + (pass ? "var(--good)" : "var(--bad)") + '">' + fmt(c, f, s.lv) + '</div><p class="muted">Mini prueba ' + s.lv + " de " + esc(catName(c, s.cat)) + " · " + s.score + " de " + s.max + " puntos · aprobado a partir de " + passTxt(c, s.lv) + "</p>" +
+      (pass ? "<p>" + (rest.length ? "Te " + (rest.length > 1 ? "quedan " + rest.length + " mini pruebas" : "queda 1 mini prueba") + " (" + esc(rest.map(k => catName(c, k)).join(", ")) + ") antes del examen final." : "Has superado todas las mini pruebas del " + s.lv + ". Ya puedes hacer el <b>examen final</b>: todas las partes juntas y con tiempo límite.") + "</p>"
+        : "<p>Tus fallos han pasado al <b>Repaso</b>. " + (left ? "Te quedan <b>" + left + "</b> " + (left === 1 ? "oportunidad" : "oportunidades") + " hoy; la próxima vez saldrán preguntas distintas." : "Has gastado tus oportunidades de hoy: repasa tus fallos, prueba otro idioma o vuelve mañana.") + "</p>");
   } else if (s.mode === "check" || s.mode === "exam") {
     const exam = s.mode === "exam", pct = Math.round(s.score / Math.max(1, s.max) * 100), need = exam ? (s.E.pass || passPct(c, s.lv)) : 80;
     const weak = exam && s.E.minPart ? s.parts.filter(p => p.max && p.score / p.max * 100 < s.E.minPart) : [];
-    const pass = pct >= need && !weak.length;
+    const pass = s.score / Math.max(1, s.max) * 100 >= need - 1e-9 && !weak.length;
     if (!pass) { useTry(c.id); failed = true; }
     if (pass) { st.cert[s.lv] = Math.max(st.cert[s.lv] || 0, pct); st.open = Math.max(st.open, LV.indexOf(s.lv)); xp = exam ? 30 : 20; }
     else xp = 5;
     title = pass ? (exam ? "¡Examen " + s.lv + " aprobado!" : "¡Nivel " + s.lv + " superado!") : exam ? "Aún no lo has aprobado" : "Aún no: " + pct + " %";
     const li = LV.indexOf(s.lv);
-    extra = (exam ? '<div class="big" style="font-size:64px">' + fmt(c, s.score / Math.max(1, s.max), s.lv) + '</div><p>' + s.score + " de " + s.max + " puntos · aprobado a partir de " + passTxt(c, s.lv) + (s.E.minPart ? " y un " + s.E.minPart + " % en cada parte" : "") + " · tiempo: " + mmss(Date.now() - s.t0) + "</p>" +
+    extra = (exam ? '<div class="big" style="font-size:64px">' + fmt(c, s.score / Math.max(1, s.max), s.lv) + '</div><p>' + s.score + " de " + s.max + " puntos · aprobado a partir de " + passTxt(c, s.lv) + (s.E.minPart ? " y un " + s.E.minPart + " % en cada parte" : "") + " · tiempo: " + mmss(Math.min(Date.now() - s.t0, s.E.time * 60000)) + " de " + s.E.time + ":00</p>" + (s.timeout ? "<p><b>Se acabó el tiempo.</b> Las preguntas sin responder cuentan como fallo.</p>" : "") +
         '<div class="bars">' + s.parts.map(p => "<div><small>" + esc(p.name.split("·")[0].trim()) + "</small><span><i style='width:" + Math.round(p.score / Math.max(1, p.max) * 100) + "%'></i></span>" + p.score + "/" + p.max + "</div>").join("") + "</div>" : "") +
       (pass
         ? (li >= 1 ? '<div class="card" style="text-align:start;width:100%"><h3>' + (pct >= 80 ? "Muy buen resultado. Podrías intentar" : "Podrías intentar") + '</h3><p style="color:var(--ink);font-weight:800">' + esc(c.exams[s.lv]) + "</p><p>Estimación orientativa: tienes base para preparar este examen. Antes de inscribirte, haz un examen modelo completo en la web oficial (con Writing y Speaking) y practica la expresión oral y escrita, por ejemplo en una academia.</p></div>"
           : "<p>Has dominado lo básico. Siguiente objetivo: " + esc(c.exams.A2 || "") + "</p>")
-        : "<p>Necesitas un " + need + " %" + (weak.length ? " y no bajar del " + s.E.minPart + " % en ninguna parte (" + esc(weak.map(p => p.name.split("·")[0].trim()).join(", ")) + ")" : "") + ". Tus fallos han pasado al Repaso. Te quedan " + triesLeft(c.id) + " oportunidades hoy.</p>") +
+        : "<p>Necesitas un " + need + " %" + (weak.length ? " y no bajar del " + s.E.minPart + " % en ninguna parte (" + esc(weak.map(p => p.name.split("·")[0].trim()).join(", ")) + ")" : "") + ". Tus fallos han pasado al Repaso. " + (triesLeft(c.id) ? "Te " + (triesLeft(c.id) === 1 ? "queda 1 oportunidad" : "quedan " + triesLeft(c.id) + " oportunidades") + " hoy." : "Has gastado tus oportunidades de hoy.") + "</p>") +
       (exam ? "<p class='muted'>" + esc(s.E.model) + ". Las preguntas son originales de MioLingo; el formato sigue el publicado por el organismo oficial.</p>" : "");
   }
   addXP(xp);
@@ -840,7 +915,7 @@ function finish() {
     (s.mode !== "exam" ? '<div class="kpis"><div class="kpi"><b>+' + xp + '</b><span>XP</span></div><div class="kpi"><b>' + Math.round(s.good / Math.max(1, s.good + s.errs) * 100) + '%</b><span>precisión</span></div><div class="kpi"><b>' + s.maxCombo + "</b><span>mejor serie</span></div></div>" : "<p><b>+" + xp + " XP</b></p>") +
     (qd.length ? "<p><b>Retos cumplidos:</b> " + esc(qd.join(" · ")) + " (+10 XP cada uno)</p>" : "") +
     (nA.length ? "<p><b>Nuevo logro:</b> " + esc(nA.join(" · ")) + "</p>" : "") +
-    (S.fb === "end" || s.mode === "exam" || failed ? reviewList(s.log) : "") +
+    (S.fb === "end" || s.mode === "exam" || s.mode === "mini" || failed ? reviewList(s.log) : "") +
     '<button class="btn wide" id="ok">Continuar</button></main>';
   $("#ok").onclick = () => { view = "home"; tab = "learn"; render(); scrollTo(0, 0); };
   scrollTo(0, 0);
@@ -849,6 +924,7 @@ function finish() {
 
 /* ───────── arranque ───────── */
 function start() {
+  buildIntro();
   if (S.cur && !CO[S.cur]) S.cur = S.langs[0] || null;
   view = S.langs.length ? "home" : "pick";
   render();
