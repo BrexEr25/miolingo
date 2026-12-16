@@ -7,22 +7,6 @@ window.ML = window.ML || { courses: {} };
   const C = ML.courses;
   const greet = "Saludos y presentarse";
 
-  C.de = { id: "de", name: "Alemán", native: "Deutsch", voice: "de-DE", dir: "ltr", color: "#e0a800",
-    exams: { A1: "Goethe-Zertifikat A1 (Start Deutsch 1)", A2: "Goethe-Zertifikat A2 · telc Deutsch A2", B1: "Goethe-Zertifikat B1 · telc B1 · ÖSD B1", B2: "Goethe-Zertifikat B2 · telc B2 · TestDaF (TDN 3–4)", C1: "Goethe-Zertifikat C1 · TestDaF (TDN 4–5) · telc C1 Hochschule" },
-    links: [["Goethe-Institut", "https://www.goethe.de/"]],
-    units: [{ id: "de-a1-1", lv: "A1", t: greet,
-      tip: "<p>Presentarse: <b>Ich heiße</b> Ana. · <b>Ich komme aus</b> Spanien. · <b>Freut mich!</b></p><p>Verbos: ich komm<b>e</b>, du komm<b>st</b>, er/sie komm<b>t</b>.</p><p>Con profesiones no se usa artículo: <b>Ich bin Student / Studentin</b>.</p><p><b>du</b> = tú · <b>Sie</b> = usted (siempre con mayúscula).</p>",
-      ex: [
-        { t: "pairs", p: [["Hallo", "hola"], ["danke", "gracias"], ["tschüss", "adiós"], ["ja", "sí"], ["bitte", "por favor"]] },
-        { t: "mc", q: "¿Cómo se dice «Me llamo Ana»?", o: ["Ich heiße Ana.", "Ich bin heiße Ana.", "Mein heiße Ana."], e: "heißen = llamarse: ich heiße. (También: Mein Name ist Ana.)" },
-        { t: "gap", s: "Ich ___ aus Spanien.", o: ["komme", "kommst", "kommt"], e: "ich komme, du kommst, er/sie kommt." },
-        { t: "gap", s: "Wie ___ du?", o: ["heißt", "heiße", "heißen"], e: "du heißt: Wie heißt du? = ¿Cómo te llamas?" },
-        { t: "build", es: "¿Cómo estás?", w: ["Wie", "geht", "es", "dir"], x: ["du", "bist", "Sie"], e: "Wie geht es dir? (con usted: Wie geht es Ihnen?)" },
-        { t: "listen", say: "Ich wohne in Berlin.", w: ["Ich", "wohne", "in", "Berlin"], x: ["wohnst", "nach", "aus"], e: "wohnen in = vivir en." },
-        { t: "mc", q: "«Freut mich!» significa…", o: ["¡Encantado/a!", "¡De nada!", "¡Perdón!"], e: "Freut mich = me alegra (conocerte)." },
-        { t: "write", es: "Soy estudiante.", ac: ["Ich bin Student", "Ich bin Studentin"], e: "Sin artículo: Ich bin Student (hombre) / Studentin (mujer)." }
-      ] }] };
-
   C.it = { id: "it", name: "Italiano", native: "Italiano", voice: "it-IT", dir: "ltr", color: "#12a37f",
     exams: { A1: "CILS A1 · CELI Impatto · PLIDA A1", A2: "CILS A2 · CELI 1 · PLIDA A2", B1: "CILS Uno (B1) · CELI 2 · PLIDA B1", B2: "CILS Due (B2) · CELI 3 · PLIDA B2", C1: "CILS Tre (C1) · CELI 4 · PLIDA C1" },
     links: [["CILS (Univ. de Siena)", "https://cils.unistrasi.it/"], ["CELI (Univ. de Perugia)", "https://www.cvcl.it/"]],
