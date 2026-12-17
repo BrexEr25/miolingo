@@ -10,7 +10,8 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 100, pct: false, pass: 50, src: "Certificado de Griego (Ellinomatheia), sobre 100" },
     units: [
-    { id: "el-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "el-a1-1", voc: [["Με λένε","me léne","me llamo"], ["Χαίρω πολύ","jéro polí","encantado/a"], ["Είμαι","íme","soy, estoy"], ["από","apó","de, desde"], ["Ισπανία","Ispanía","España"], ["Τι κάνεις;","ti kánis","¿qué tal?"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>Alfabeto griego: 24 letras. Debajo de cada palabra verás cómo se lee.</p><p><b>¡Ojo!</b> <b>ναι</b> (nai) significa «sí» y <b>όχι</b> (óchi), «no».</p><p>El signo de interrogación griego es <b>;</b> (punto y coma).</p><p>Presentarse: <b>Με λένε</b> Άννα (me léne Ánna) · <b>Χαίρω πολύ</b> (encantado/a).</p>",
       ex: [
         { t: "pairs", p: [["γεια σου (geia sou)", "hola (a una persona)"], ["ευχαριστώ (efcharistó)", "gracias"], ["ναι (nai)", "sí"], ["όχι (óchi)", "no"], ["αντίο (antío)", "adiós"]] },
@@ -20,7 +21,8 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "build", es: "Soy de España.", w: ["Είμαι", "από", "την", "Ισπανία"], x: ["είναι", "στην", "η"], e: "Είμαι = soy; los países llevan artículo: την Ισπανία." },
         { t: "listen", say: "Χαίρω πολύ", w: ["Χαίρω", "πολύ"], x: ["ευχαριστώ", "ναι"], e: "Χαίρω πολύ = encantado/a." }
       ] },
-    { id: "el-a1-2", lv: "A1", t: "Familia, artículos y έχω",
+    { id: "el-a1-2", voc: [["έχω","éjo","tengo"], ["μου","mu","mi (va detrás: η μητέρα μου)"], ["είναι","íne","es, está"], ["χρονών","jronón","años (de edad)"], ["μένω","méno","vivo"], ["γονείς","gonís","padres"], ["δύο","dío","dos"], ["γιατρός","yatrós","médico/a"], ["δασκάλα","daskála","maestra"], ["μικρό","mikró","pequeño"]],
+      lv: "A1", t: "Familia, artículos y έχω",
       tip: "<p>Artículos: <b>ο</b> (masc.: ο πατέρας), <b>η</b> (fem.: η μητέρα), <b>το</b> (neutro: το παιδί).</p><p>El posesivo va <b>detrás</b>: ο αδερφός <b>μου</b> (mi hermano), η μητέρα <b>σου</b> (tu madre).</p><p><b>έχω</b> (écho, tener): έχω, έχεις, έχει.</p>",
       ex: [
         { t: "pairs", p: [["ο πατέρας (o patéras)", "el padre"], ["η μητέρα (i mitéra)", "la madre"], ["ο αδερφός (o aderfós)", "el hermano"], ["η αδερφή (i aderfí)", "la hermana"], ["το παιδί (to paidí)", "el niño / la niña"]] },
@@ -32,9 +34,10 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "build", es: "Tengo un hermano.", w: ["Έχω", "έναν", "αδερφό"], x: ["Έχει", "αδερφή"], e: "Acusativo masculino: έναν αδερφό." },
         { t: "listen", say: "Η μητέρα μου είναι δασκάλα.", w: ["Η", "μητέρα", "μου", "είναι", "δασκάλα"], x: ["Ο", "σου"], e: "δασκάλα = maestra." },
         { t: "mc", q: "«Δεν έχω παιδιά» (Den écho paidiá) significa…", o: ["No tengo hijos", "Tengo dos hijos", "Mis hijos no están"], e: "δεν = no (ante el verbo)." },
-        { t: "read", p: "Γεια! Με λένε Ελένη. Είμαι 16 χρονών και μένω στη Θεσσαλονίκη με τους γονείς μου και τον αδερφό μου, τον Νίκο. Ο Νίκος είναι 10 χρονών.", q: "¿Cuántos años tiene Nikos?", o: ["10", "16", "6"], e: "Ο Νίκος είναι 10 χρονών." }
+        { tr: "Yia! Me léne Eléni. Íme 16 (dekaéxi) jronón ke méno sti Zesaloníki me tus gonís mu ke ton aderfó mu, ton Níko. O Níkos íne 10 (déka) jronón.", t: "read", p: "Γεια! Με λένε Ελένη. Είμαι 16 χρονών και μένω στη Θεσσαλονίκη με τους γονείς μου και τον αδερφό μου, τον Νίκο. Ο Νίκος είναι 10 χρονών.", q: "¿Cuántos años tiene Nikos?", o: ["10", "16", "6"], e: "Ο Νίκος είναι 10 χρονών." }
       ] },
-    { id: "el-a1-3", lv: "A1", t: "Rutina, horas y comida",
+    { id: "el-a1-3", voc: [["μιλάω","miláo","hablo"], ["ελληνικά","eliniká","griego (idioma)"], ["δουλεύω","dulévo","trabajo"], ["Ξυπνάω","xipnáo","me despierto"], ["στις","stis","a las (hora)"], ["πρωί","proí","mañana (parte del día)"], ["πίνω","píno","bebo"], ["κρέας","kréas","carne"], ["Φαρμακείο","farmakío","farmacia"], ["Δευτέρα","Deftéra","lunes"], ["Παρασκευή","Paraskeví","viernes"], ["Σάββατο","Sávato","sábado"], ["Κυριακή","Kiriakí","domingo"], ["κλειστό","klistó","cerrado"]],
+      lv: "A1", t: "Rutina, horas y comida",
       tip: "<p>Verbos en <b>-ω</b>: δουλεύ<b>ω</b>, δουλεύ<b>εις</b>, δουλεύ<b>ει</b>, δουλεύ<b>ουμε</b>. Verbos en <b>-άω</b>: μιλ<b>άω</b>, μιλ<b>άς</b>, μιλ<b>άει</b>.</p><p>Horas: <b>Τι ώρα είναι;</b> – <b>Είναι οκτώ</b>. A las ocho: <b>στις οκτώ</b>.</p>",
       ex: [
         { t: "pairs", p: [["ψωμί (psomí)", "pan"], ["νερό (neró)", "agua"], ["τσάι (tsái)", "té"], ["καφές (kafés)", "café"], ["σούπα (soúpa)", "sopa"]] },
@@ -46,7 +49,7 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "build", es: "Por la mañana bebo café.", w: ["Το", "πρωί", "πίνω", "καφέ"], x: ["πίνει", "τσάι"], e: "το πρωί (to proí) = por la mañana." },
         { t: "listen", say: "Τι ώρα αρχίζει το μάθημα;", w: ["Τι", "ώρα", "αρχίζει", "το", "μάθημα"], x: ["Πότε", "η"], e: "¿A qué hora empieza la clase?" },
         { t: "mc", q: "«Δεν τρώω κρέας» (Den tróo kréas) significa…", o: ["No como carne", "No bebo agua", "Como pescado"], e: "τρώω = como." },
-        { t: "read", p: "Φαρμακείο. Δευτέρα – Παρασκευή: 8:00 – 20:00. Σάββατο: 9:00 – 14:00. Κυριακή: κλειστό.", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "Κυριακή: κλειστό." }
+        { tr: "Farmakío. Deftéra – Paraskeví: 8:00 – 20:00. Sávato: 9:00 – 14:00. Kiriakí: klistó.", t: "read", p: "Φαρμακείο. Δευτέρα – Παρασκευή: 8:00 – 20:00. Σάββατο: 9:00 – 14:00. Κυριακή: κλειστό.", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "Κυριακή: κλειστό." }
       ] },
     { id: "el-a2-1", lv: "A2", t: "Pasado (aoristo)",
       tip: "<p>Aoristo = pasado puntual: δούλεψα (trabajé), έφαγα (comí), πήγα (fui), είδα (vi).</p><p>Terminaciones: -α, -ες, -ε, -αμε, -ατε, -αν. En formas cortas se añade <b>ε-</b> acentuada: <b>έ</b>γραψα, <b>έ</b>παιξα.</p><p>Imperfecto = hábito: Όταν ήμουν μικρός, <b>έπαιζα</b> μπάλα.</p>",
@@ -60,7 +63,7 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "build", es: "El verano pasado fuimos a Creta.", w: ["Το", "περασμένο", "καλοκαίρι", "πήγαμε", "στην", "Κρήτη"], x: ["πάμε", "η"], e: "πήγαμε = fuimos." },
         { t: "listen", say: "Χθες αγόρασα ένα καινούργιο φόρεμα.", w: ["Χθες", "αγόρασα", "ένα", "καινούργιο", "φόρεμα"], x: ["αγοράζω", "μια"], e: "αγοράζω → αγόρασα." },
         { t: "write", es: "Ayer trabajé mucho.", ac: ["Χθες δούλεψα πολύ", "Δούλεψα πολύ χθες"], e: "δουλεύω → δούλεψα." },
-        { t: "read", p: "Αγαπητή Άννα, οι διακοπές ήταν υπέροχες! Κολυμπούσαμε κάθε μέρα και φάγαμε πολύ ψάρι. Μόνο την Τετάρτη έβρεξε. Φιλιά, Μαρία", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "την Τετάρτη έβρεξε." }
+        { tr: "Ayapití Ána, i diakopés ítan ipérojes! Kolimbúsame káze méra ke fágame polí psári. Móno tin Tetárti évrexe. Filiá, María", t: "read", p: "Αγαπητή Άννα, οι διακοπές ήταν υπέροχες! Κολυμπούσαμε κάθε μέρα και φάγαμε πολύ ψάρι. Μόνο την Τετάρτη έβρεξε. Φιλιά, Μαρία", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "την Τετάρτη έβρεξε." }
       ] },
     { id: "el-a2-2", lv: "A2", t: "Ciudad, σε + artículo y direcciones",
       tip: "<p><b>σε</b> + artículo se contrae: σε + τον = <b>στον</b>, σε + την = <b>στην</b>, σε + το = <b>στο</b>.</p><p>Πάω <b>στο</b> σούπερ μάρκετ. Μένω <b>στην</b> Αθήνα.</p><p>Direcciones: <b>δεξιά</b>, <b>αριστερά</b>, <b>ευθεία</b>, <b>απέναντι από</b>, <b>δίπλα σε</b>.</p>",
@@ -74,7 +77,7 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "build", es: "Correos está enfrente del parque.", w: ["Το", "ταχυδρομείο", "είναι", "απέναντι", "από", "το", "πάρκο"], x: ["δίπλα", "στο"], e: "απέναντι από = enfrente de." },
         { t: "listen", say: "Στρίψτε αριστερά και μετά πηγαίνετε ευθεία.", w: ["Στρίψτε", "αριστερά", "και", "μετά", "πηγαίνετε", "ευθεία"], x: ["δεξιά", "πάμε"], e: "στρίψτε = gire." },
         { t: "write", es: "Voy en metro.", ac: ["Πάω με το μετρό", "Πηγαίνω με το μετρό"], e: "με το μετρό." },
-        { t: "read", p: "Προσοχή! Από 3 έως 10 Μαΐου, λόγω έργων, το λεωφορείο 5 δεν σταματά στην πλατεία Συντάγματος. Παρακαλούμε χρησιμοποιήστε τη στάση «Πάρκο».", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada «Parque»", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "χρησιμοποιήστε τη στάση «Πάρκο»." }
+        { tr: "Prosojí! Apó 3 éos 10 Maíu, lógo érgon, to leoforío 5 den stamatá stin platía Sindágmatos. Parakalúme jrisimopiíste ti stási «Párko».", t: "read", p: "Προσοχή! Από 3 έως 10 Μαΐου, λόγω έργων, το λεωφορείο 5 δεν σταματά στην πλατεία Συντάγματος. Παρακαλούμε χρησιμοποιήστε τη στάση «Πάρκο».", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada «Parque»", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "χρησιμοποιήστε τη στάση «Πάρκο»." }
       ] },
     { id: "el-a2-3", lv: "A2", t: "Gustos y comparar",
       tip: "<p><b>μου αρέσει</b> (me gusta) / <b>μου αρέσουν</b> (me gustan).</p><p>Comparativo: <b>πιο</b> + adjetivo + <b>από</b>: πιο μεγάλος από. Irregulares: καλός → <b>καλύτερος</b>.</p><p>Superlativo: <b>ο πιο</b> … : ο πιο ψηλός.</p>",
@@ -88,7 +91,7 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "build", es: "Este piso es más barato que aquel.", w: ["Αυτό", "το", "διαμέρισμα", "είναι", "πιο", "φτηνό", "από", "εκείνο"], x: ["σαν", "ακριβό"], e: "πιο φτηνό από." },
         { t: "listen", say: "Μου αρέσει πολύ να διαβάζω.", w: ["Μου", "αρέσει", "πολύ", "να", "διαβάζω"], x: ["αρέσουν", "εγώ"], e: "μου αρέσει να + verbo." },
         { t: "write", es: "Me gusta el café.", ac: ["Μου αρέσει ο καφές", "Μου αρέσει ο καφές."], e: "Μου αρέσει ο καφές." },
-        { t: "read", p: "Διαμέρισμα Α: 55 τ.μ., 600 ευρώ τον μήνα, κέντρο. Διαμέρισμα Β: 70 τ.μ., 520 ευρώ τον μήνα, 20 λεπτά από το κέντρο.", q: "¿Qué es cierto?", o: ["El B es más grande y más barato", "El A es más grande", "El B está en el centro"], e: "Β: 70 m², 520 euros." }
+        { tr: "Diamérisma A: 55 tetragoniká métra, 600 evró ton mína, kéndro. Diamérisma B: 70 tetragoniká métra, 520 evró ton mína, 20 leptá apó to kéndro.", t: "read", p: "Διαμέρισμα Α: 55 τ.μ., 600 ευρώ τον μήνα, κέντρο. Διαμέρισμα Β: 70 τ.μ., 520 ευρώ τον μήνα, 20 λεπτά από το κέντρο.", q: "¿Qué es cierto?", o: ["El B es más grande y más barato", "El A es más grande", "El B está en el centro"], e: "Β: 70 m², 520 euros." }
       ] },
     { id: "el-b1-1", lv: "B1", t: "Futuro, subjuntivo y condicional",
       tip: "<p>Futuro: <b>θα</b> + verbo. Continuo: θα γράφω; puntual: θα <b>γράψω</b>.</p><p>Subjuntivo con <b>να</b>: Θέλω <b>να πάω</b>. Πρέπει <b>να φύγεις</b>.</p><p>Condicional: <b>θα</b> + imperfecto: Αν είχα χρόνο, <b>θα ταξίδευα</b>.</p>",
@@ -178,8 +181,8 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
   test: {
     A1: [
       { t: "mc", q: "«Πώς σε λένε;» (Pos se léne?) significa…", o: ["¿Cómo te llamas?", "¿Cómo estás?", "¿De dónde eres?"], e: "Πώς σε λένε;" },
-      { t: "gap", s: "Εγώ ___ από την Ισπανία.", o: ["είμαι", "είναι", "έχω"], e: "εγώ είμαι." },
-      { t: "gap", s: "___ μητέρα μου είναι γιατρός.", o: ["Η", "Ο", "Το"], e: "μητέρα (fem.) → η." },
+      { tr: "Egó ___ apó tin Ispanía.", t: "gap", s: "Εγώ ___ από την Ισπανία.", o: ["είμαι", "είναι", "έχω"], e: "εγώ είμαι." },
+      { tr: "___ mitéra mu íne yatrós.", t: "gap", s: "___ μητέρα μου είναι γιατρός.", o: ["Η", "Ο", "Το"], e: "μητέρα (fem.) → η." },
       { t: "mc", q: "«Πεινάω» (Peináo) significa…", o: ["Tengo hambre", "Tengo sed", "Tengo sueño"], e: "πεινάω = tengo hambre; διψάω = tengo sed." },
       { t: "lmc", say: "Μένω στην Πάτρα και δουλεύω σε μια τράπεζα.", q: "¿Qué has oído?", o: ["Vive en Patras y trabaja en un banco", "Estudia en Patras", "Vive en Atenas y trabaja en un banco"], e: "τράπεζα = banco." }
     ],
@@ -213,15 +216,15 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "lmc", say: "Μαμά, θα είμαι σπίτι στις οκτώ.", q: "¿A qué hora llega?", o: ["A las ocho", "A las siete", "A las once"], e: "στις οκτώ." }
       ] },
       { name: "Κατανόηση γραπτού λόγου", items: [
-        { t: "read", p: "Γεια σου, Κατερίνα! Το Σάββατο έχω τα γενέθλιά μου. Έλα στο σπίτι μου στις επτά. Φέρε μουσική, σε παρακαλώ! Γιώργος", q: "¿Qué debe llevar Katerina?", o: ["Música", "Un regalo", "Comida"], e: "Φέρε μουσική." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "ΚΛΕΙΣΤΟ", o: ["Cerrado", "Abierto", "Salida"], e: "κλειστό = cerrado; ανοιχτό = abierto." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "ΑΠΑΓΟΡΕΥΕΤΑΙ ΤΟ ΚΑΠΝΙΣΜΑ", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "απαγορεύεται = está prohibido." }
+        { tr: "Yia su, Katerína! To Sávato éjo ta yenézliá mu. Éla sto spíti mu stis eptá. Fére musikí, se parakaló! Yiórgos", t: "read", p: "Γεια σου, Κατερίνα! Το Σάββατο έχω τα γενέθλιά μου. Έλα στο σπίτι μου στις επτά. Φέρε μουσική, σε παρακαλώ! Γιώργος", q: "¿Qué debe llevar Katerina?", o: ["Música", "Un regalo", "Comida"], e: "Φέρε μουσική." },
+        { tr: "klistó", t: "mc", q: "¿Qué significa el cartel?", s: "ΚΛΕΙΣΤΟ", o: ["Cerrado", "Abierto", "Salida"], e: "κλειστό = cerrado; ανοιχτό = abierto." },
+        { tr: "apagorévete to kápnizma", t: "mc", q: "¿Qué significa el cartel?", s: "ΑΠΑΓΟΡΕΥΕΤΑΙ ΤΟ ΚΑΠΝΙΣΜΑ", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "απαγορεύεται = está prohibido." }
       ] },
       { name: "Χρήση της γλώσσας", items: [
-        { t: "gap", s: "Εμείς ___ στην Ισπανία.", o: ["μένουμε", "μένει", "μένω"], e: "εμείς μένουμε." },
-        { t: "gap", s: "Αυτός ___ μια αδερφή.", o: ["έχει", "έχω", "είναι"], e: "αυτός έχει." },
-        { t: "gap", s: "___ παιδί παίζει.", o: ["Το", "Ο", "Η"], e: "παιδί → το." },
-        { t: "gap", s: "Δεν ___ καφέ.", o: ["πίνω", "πίνει", "πίνουν"], e: "εγώ πίνω." }
+        { tr: "Emís ___ stin Ispanía.", t: "gap", s: "Εμείς ___ στην Ισπανία.", o: ["μένουμε", "μένει", "μένω"], e: "εμείς μένουμε." },
+        { tr: "Aftós ___ mia aderfí.", t: "gap", s: "Αυτός ___ μια αδερφή.", o: ["έχει", "έχω", "είναι"], e: "αυτός έχει." },
+        { tr: "___ pedí pézi.", t: "gap", s: "___ παιδί παίζει.", o: ["Το", "Ο", "Η"], e: "παιδί → το." },
+        { tr: "Den ___ kafé.", t: "gap", s: "Δεν ___ καφέ.", o: ["πίνω", "πίνει", "πίνουν"], e: "εγώ πίνω." }
       ] }
     ] },
     A2: { time: 30, pass: 50, minPart: 50, model: "Formato tipo Πιστοποίηση Ελληνομάθειας A2. Aprobado: 50 de 100 y cada parte aprobada.", parts: [
@@ -231,8 +234,8 @@ ML.courses.el = { id: "el", name: "Griego", native: "Ελληνικά", voice: "
         { t: "lmc", say: "Δοκίμασα το μπλε μπουφάν, αλλά ήταν μικρό, γι' αυτό αγόρασα το μαύρο.", q: "¿Qué chaqueta compró?", o: ["La negra", "La azul", "Ninguna"], e: "αγόρασα το μαύρο." }
       ] },
       { name: "Κατανόηση γραπτού λόγου", items: [
-        { t: "read", p: "Όμιλος συζήτησης κάθε Τετάρτη στις 18:00 στη δημοτική βιβλιοθήκη. Η είσοδος είναι ελεύθερη, ο καφές κοστίζει 1 ευρώ. Δεν χρειάζεται εγγραφή.", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "La entrada cuesta 1 euro", "Es solo los martes"], e: "Δεν χρειάζεται εγγραφή." },
-        { t: "read", p: "Γεια σου, Σοφία! Ευχαριστώ για την πρόσκληση. Δυστυχώς την Παρασκευή δεν μπορώ, γιατί δουλεύω. Είσαι ελεύθερη την Κυριακή; Άννα", q: "¿Por qué no puede ir Anna el viernes?", o: ["Porque trabaja", "Porque está enferma", "Porque está de viaje"], e: "γιατί δουλεύω." },
+        { tr: "Ómilos sizítisis káze Tetárti stis 18:00 sti dimotikí vivliozíki. I ísodos íne eléfzeri, o kafés kostízi 1 evró. Den jriázete engrafí.", t: "read", p: "Όμιλος συζήτησης κάθε Τετάρτη στις 18:00 στη δημοτική βιβλιοθήκη. Η είσοδος είναι ελεύθερη, ο καφές κοστίζει 1 ευρώ. Δεν χρειάζεται εγγραφή.", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "La entrada cuesta 1 euro", "Es solo los martes"], e: "Δεν χρειάζεται εγγραφή." },
+        { tr: "Yia su, Sofía! Efjaristó ya tin prósklisi. Distijós tin Paraskeví den boró, yatí dulévo. Íse eléfzeri tin Kiriakí? Ána", t: "read", p: "Γεια σου, Σοφία! Ευχαριστώ για την πρόσκληση. Δυστυχώς την Παρασκευή δεν μπορώ, γιατί δουλεύω. Είσαι ελεύθερη την Κυριακή; Άννα", q: "¿Por qué no puede ir Anna el viernes?", o: ["Porque trabaja", "Porque está enferma", "Porque está de viaje"], e: "γιατί δουλεύω." },
         { t: "mc", q: "¿Qué significa «Εξαντλήθηκε»?", o: ["Agotado", "Rebajado", "Cerrado"], e: "εξαντλήθηκε = se agotó." }
       ] },
       { name: "Χρήση της γλώσσας", items: [

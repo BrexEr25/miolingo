@@ -10,7 +10,8 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 100, pct: true, pass: 60, src: "orientativo, en porcentaje: no hay un examen oficial de hindi alineado con el MCER" },
     units: [
-    { id: "hi-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "hi-a1-1", voc: [["मैं","ma͠i","yo"], ["हूँ","hū̃","soy, estoy"], ["है","hai","es, está"], ["मेरा नाम","merā nām","mi nombre"], ["स्पेन से","Spen se","de España"], ["आप","āp","usted"], ["कैसे","kaise","cómo"], ["ठीक","ṭhīk","bien"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>El hindi se escribe en <b>devanagari</b>, de izquierda a derecha. Debajo de cada ficha verás la transcripción.</p><p>El verbo va <b>al final</b>: मैं स्पेन से हूँ (ma͠i Spen se hū̃) = «yo España de soy».</p><p><b>नमस्ते</b> (namaste) sirve para saludar y despedirse.</p>",
       ex: [
         { t: "pairs", p: [["नमस्ते (namaste)", "hola"], ["धन्यवाद (dhanyavād)", "gracias"], ["हाँ (hā̃)", "sí"], ["नहीं (nahī̃)", "no"], ["पानी (pānī)", "agua"]] },
@@ -20,7 +21,8 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "mc", q: "«आप कैसे हैं?» (āp kaise ha͠i?) significa…", o: ["¿Cómo está usted?", "¿Dónde está usted?", "¿Quién es usted?"], e: "A una mujer: आप कैसी हैं? (kaisī)." },
         { t: "listen", say: "नमस्ते, मैं ठीक हूँ", w: ["नमस्ते", "मैं", "ठीक", "हूँ"], x: ["है", "आप", "नहीं"], e: "Hola, estoy bien." }
       ] },
-    { id: "hi-a1-2", lv: "A1", t: "Familia, género y «tengo»",
+    { id: "hi-a1-2", voc: [["मेरा","merā","mi (masculino)"], ["मेरी","merī","mi (femenino)"], ["मेरे","mere","mis; tengo (मेरे दो भाई हैं)"], ["एक","ek","uno, un"], ["दो","do","dos"], ["दस","das","diez"], ["सोलह","solah","dieciséis"], ["साल","sāl","años"], ["उसका","uskā","su (de él o de ella)"], ["वह","vah","él, ella; ese, esa"], ["डॉक्टर","ḍākṭar","médico/a"], ["छात्र","chātra","estudiante"], ["अध्यापिका","adhyāpikā","profesora"], ["बच्चे","bacce","hijos, niños"]],
+      lv: "A1", t: "Familia, género y «tengo»",
       tip: "<p>Género: muchos masculinos acaban en <b>-ā</b> (लड़का laṛkā, chico) y femeninos en <b>-ī</b> (लड़की laṛkī, chica).</p><p>Posesivo concuerda con lo poseído: <b>मेरा</b> भाई (mi hermano), <b>मेरी</b> बहन (mi hermana), <b>मेरे</b> माता-पिता (mis padres).</p><p>«Tengo» (familia): <b>मेरा एक भाई है</b> (merā ek bhāī hai).</p>",
       ex: [
         { t: "pairs", p: [["पिता (pitā)", "padre"], ["माँ (mā̃)", "madre"], ["भाई (bhāī)", "hermano"], ["बहन (bahan)", "hermana"], ["बेटा (beṭā)", "hijo"]] },
@@ -32,9 +34,10 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "build", es: "Mi madre es profesora.", w: ["मेरी", "माँ", "अध्यापिका", "है"], x: ["मेरा", "हूँ"], e: "merī mā̃ adhyāpikā hai." },
         { t: "listen", say: "मेरा एक भाई है।", w: ["मेरा", "एक", "भाई", "है"], x: ["मेरी", "बहन"], e: "merā ek bhāī hai = tengo un hermano." },
         { t: "mc", q: "«मेरे बच्चे नहीं हैं» (mere bacce nahī̃ ha͠i) significa…", o: ["No tengo hijos", "Mis hijos están aquí", "Tengo un hijo"], e: "नहीं = no." },
-        { t: "read", p: "नमस्ते! मेरा नाम प्रिया है। मैं सोलह साल की हूँ। मेरा एक भाई है। उसका नाम राहुल है। वह दस साल का है।", q: "¿Cuántos años tiene Rahul?", o: ["10", "16", "6"], e: "वह दस साल का है." }
+        { tr: "namaste! merā nām Priyā hai. ma͠i solah sāl kī hū̃. merā ek bhāī hai. uskā nām Rāhul hai. vah das sāl kā hai.", t: "read", p: "नमस्ते! मेरा नाम प्रिया है। मैं सोलह साल की हूँ। मेरा एक भाई है। उसका नाम राहुल है। वह दस साल का है।", q: "¿Cuántos años tiene Rahul?", o: ["10", "16", "6"], e: "वह दस साल का है." }
       ] },
-    { id: "hi-a1-3", lv: "A1", t: "Rutina, presente y comida",
+    { id: "hi-a1-3", voc: [["रोज़","roz","cada día"], ["पीता","pītā","bebo (hombre)"], ["बोलती","boltī","habla (mujer)"], ["उठते","uṭhte","nos levantamos"], ["बजे","baje","en punto (hora)"], ["चाहिए","cāhie","se necesita (मुझे … चाहिए = quiero)"], ["मांस","mā̃s","carne"], ["खाता","khātā","como (hombre)"], ["दवाखाना","davākhānā","farmacia"], ["सोमवार","somvār","lunes"], ["शनिवार","shanivār","sábado"], ["रविवार","ravivār","domingo"], ["सुबह","subah","mañana (parte del día)"], ["रात","rāt","noche"], ["तक","tak","hasta"], ["बंद","band","cerrado"]],
+      lv: "A1", t: "Rutina, presente y comida",
       tip: "<p>Presente habitual: raíz + <b>-tā / -tī / -te</b> + है/हूँ/हैं: मैं चाय पीता हूँ (hombre), मैं चाय पीती हूँ (mujer).</p><p>Horas: <b>कितने बजे हैं?</b> (kitne baje ha͠i?) – <b>आठ बजे हैं</b> (son las ocho).</p><p>Pedir: <b>मुझे … चाहिए</b> (mujhe … cāhie) = necesito / quiero.</p>",
       ex: [
         { t: "pairs", p: [["रोटी (roṭī)", "pan plano"], ["पानी (pānī)", "agua"], ["चाय (cāy)", "té"], ["कॉफ़ी (kôfī)", "café"], ["चावल (cāval)", "arroz"]] },
@@ -46,7 +49,7 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "build", es: "No como carne (hombre).", w: ["मैं", "मांस", "नहीं", "खाता"], x: ["खाती", "हूँ"], e: "Con नहीं se suele omitir हूँ." },
         { t: "listen", say: "क्या आप कॉफ़ी पीते हैं?", w: ["क्या", "आप", "कॉफ़ी", "पीते", "हैं"], x: ["पीता", "चाय"], e: "क्या al inicio = pregunta sí/no." },
         { t: "build", es: "Quiero té.", w: ["मुझे", "चाय", "चाहिए"], x: ["मैं", "पानी"], e: "mujhe cāy cāhie." },
-        { t: "read", p: "दवाखाना: सोमवार से शनिवार – सुबह 9 बजे से रात 8 बजे तक। रविवार – बंद।", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "रविवार – बंद (domingo cerrado)." }
+        { tr: "davākhānā: somvār se shanivār – subah 9 baje se rāt 8 baje tak. ravivār – band.", t: "read", p: "दवाखाना: सोमवार से शनिवार – सुबह 9 बजे से रात 8 बजे तक। रविवार – बंद।", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "रविवार – बंद (domingo cerrado)." }
       ] },
     { id: "hi-a2-1", lv: "A2", t: "Pasado y la partícula ने",
       tip: "<p>Pasado de verbos sin objeto: concuerda con el sujeto: मैं गया (fui, hombre), मैं गई (fui, mujer).</p><p>Verbos con objeto: el sujeto lleva <b>ने</b> y el verbo concuerda con el <b>objeto</b>: मैंने चाय पी (bebí té; चाय fem.), मैंने खाना खाया (comí; खाना masc.).</p>",
@@ -60,7 +63,7 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "build", es: "Ayer escribí una carta.", w: ["कल", "मैंने", "एक", "चिट्ठी", "लिखी"], x: ["मैं", "लिखा"], e: "चिट्ठी (fem.) → लिखी." },
         { t: "listen", say: "पिछले साल हम गोवा गए।", w: ["पिछले", "साल", "हम", "गोवा", "गए"], x: ["गया", "हमने"], e: "जाना no lleva ने." },
         { t: "mc", q: "«आपने क्या किया?» (āpne kyā kiyā?) significa…", o: ["¿Qué hizo usted?", "¿Qué hace usted?", "¿Qué hará usted?"], e: "करना → किया." },
-        { t: "read", p: "प्रिय सीमा, छुट्टियाँ बहुत अच्छी थीं! हम हर दिन समुद्र में तैरे और बहुत मछली खाई। सिर्फ़ बुधवार को बारिश हुई। तुम्हारी, अंजलि", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "बुधवार को बारिश हुई." }
+        { tr: "priy Sīmā, chuṭṭiyā̃ bahut acchī thī̃! ham har din samudra me͠ taire aur bahut machlī khāī. sirf budhvār ko bārish huī. tumhārī, Anjali", t: "read", p: "प्रिय सीमा, छुट्टियाँ बहुत अच्छी थीं! हम हर दिन समुद्र में तैरे और बहुत मछली खाई। सिर्फ़ बुधवार को बारिश हुई। तुम्हारी, अंजलि", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "बुधवार को बारिश हुई." }
       ] },
     { id: "hi-a2-2", lv: "A2", t: "Posposiciones y la ciudad",
       tip: "<p>El hindi usa <b>posposiciones</b> (detrás): घर <b>में</b> (en casa), मेज़ <b>पर</b> (sobre la mesa), दिल्ली <b>से</b> (desde Delhi), बैंक <b>के पास</b> (cerca del banco), स्टेशन <b>के सामने</b> (frente a la estación).</p><p>Direcciones: <b>दाएँ</b> (a la derecha), <b>बाएँ</b> (a la izquierda), <b>सीधे</b> (recto).</p>",
@@ -74,7 +77,7 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "build", es: "El hotel está frente a la estación.", w: ["होटल", "स्टेशन", "के", "सामने", "है"], x: ["पर", "का"], e: "के सामने = enfrente de." },
         { t: "listen", say: "यहाँ से बाएँ मुड़िए।", w: ["यहाँ", "से", "बाएँ", "मुड़िए"], x: ["दाएँ", "में"], e: "Gire a la izquierda desde aquí." },
         { t: "mc", q: "«क्या यह यहाँ से दूर है?» significa…", o: ["¿Está lejos de aquí?", "¿Está cerca de aquí?", "¿Es aquí?"], e: "दूर = lejos; पास = cerca." },
-        { t: "read", p: "सूचना: 3 से 10 मई तक मरम्मत के कारण बस नंबर 5 गांधी चौक पर नहीं रुकेगी। कृपया पार्क वाले स्टॉप का इस्तेमाल करें।", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "पार्क वाले स्टॉप का इस्तेमाल करें." }
+        { tr: "sūcnā: 3 se 10 maī tak marammat ke kāraṇ bas nambar 5 Gāndhī Cauk par nahī̃ rukegī. kṛpayā pārk vāle sṭŏp kā istemāl kare͠.", t: "read", p: "सूचना: 3 से 10 मई तक मरम्मत के कारण बस नंबर 5 गांधी चौक पर नहीं रुकेगी। कृपया पार्क वाले स्टॉप का इस्तेमाल करें।", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "पार्क वाले स्टॉप का इस्तेमाल करें." }
       ] },
     { id: "hi-a2-3", lv: "A2", t: "Gustos y comparar",
       tip: "<p>Gustar: <b>मुझे … पसंद है</b> (mujhe … pasand hai): मुझे चाय पसंद है.</p><p>Comparar: A, B <b>से</b> + adjetivo: ट्रेन बस <b>से</b> तेज़ है (el tren es más rápido que el autobús). «Más»: <b>ज़्यादा</b>.</p><p>Superlativo: <b>सबसे</b> + adjetivo: सबसे बड़ा (el más grande).</p>",
@@ -88,7 +91,7 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "build", es: "Este piso es más barato que aquel.", w: ["यह", "फ़्लैट", "उससे", "सस्ता", "है"], x: ["सबसे", "महँगा"], e: "उससे = que aquel." },
         { t: "listen", say: "मुझे पहाड़ों से ज़्यादा समुद्र पसंद है।", w: ["मुझे", "पहाड़ों", "से", "ज़्यादा", "समुद्र", "पसंद", "है"], x: ["सबसे", "नहीं"], e: "Prefiero el mar a la montaña." },
         { t: "mc", q: "«सबसे अच्छा» significa…", o: ["El mejor", "Mejor que", "Bastante bien"], e: "सबसे + adjetivo." },
-        { t: "read", p: "फ़्लैट A: 50 वर्ग मीटर, 20,000 रुपये महीना, शहर के बीच में। फ़्लैट B: 70 वर्ग मीटर, 17,000 रुपये महीना, शहर से 20 मिनट दूर।", q: "¿Qué es cierto?", o: ["El B es más grande y más barato", "El A es más grande", "El B está en el centro"], e: "B: 70 m², 17 000 rupias." }
+        { tr: "flaiṭ A: 50 varg mīṭar, 20,000 rupaye mahīnā, shahar ke bīc me͠. flaiṭ B: 70 varg mīṭar, 17,000 rupaye mahīnā, shahar se 20 minaṭ dūr.", t: "read", p: "फ़्लैट A: 50 वर्ग मीटर, 20,000 रुपये महीना, शहर के बीच में। फ़्लैट B: 70 वर्ग मीटर, 17,000 रुपये महीना, शहर से 20 मिनट दूर।", q: "¿Qué es cierto?", o: ["El B es más grande y más barato", "El A es más grande", "El B está en el centro"], e: "B: 70 m², 17 000 rupias." }
       ] },
     { id: "hi-b1-1", lv: "B1", t: "Futuro, subjuntivo y deber",
       tip: "<p>Futuro: <b>-ūgā / -ūgī</b>: मैं जाऊँगा (iré, hombre), मैं जाऊँगी (mujer), वह जाएगा.</p><p>Subjuntivo (deseos, «que»): <b>मैं चाहता हूँ कि तुम आओ</b> (quiero que vengas).</p><p>Obligación: <b>मुझे जाना है / जाना पड़ेगा / जाना चाहिए</b> (tengo que / tendré que / debería ir).</p>",
@@ -179,7 +182,7 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
     A1: [
       { t: "mc", q: "«आपका नाम क्या है?» (āpkā nām kyā hai?) significa…", o: ["¿Cómo se llama usted?", "¿Cómo está usted?", "¿De dónde es usted?"], e: "नाम = nombre." },
       { t: "gap", s: "मैं स्पेन से ___ । (ma͠i Spen se …)", o: ["हूँ", "है", "हैं"], e: "मैं … हूँ." },
-      { t: "gap", s: "___ बहन डॉक्टर है।", o: ["मेरी", "मेरा", "मेरे"], e: "बहन (fem.) → मेरी." },
+      { tr: "___ bahan ḍākṭar hai.", t: "gap", s: "___ बहन डॉक्टर है।", o: ["मेरी", "मेरा", "मेरे"], e: "बहन (fem.) → मेरी." },
       { t: "mc", q: "«मुझे भूख लगी है» (mujhe bhūkh lagī hai) significa…", o: ["Tengo hambre", "Tengo sed", "Tengo sueño"], e: "भूख = hambre; प्यास = sed." },
       { t: "lmc", say: "मैं जयपुर में रहता हूँ और बैंक में काम करता हूँ।", q: "¿Qué has oído?", o: ["Vive en Jaipur y trabaja en un banco", "Estudia en Jaipur", "Vive en Delhi y trabaja en un banco"], e: "बैंक में काम करता हूँ." }
     ],
@@ -213,15 +216,15 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "lmc", say: "माँ, मैं आठ बजे घर आऊँगी।", q: "¿A qué hora llega?", o: ["A las ocho", "A las siete", "A las once"], e: "आठ बजे." }
       ] },
       { name: "पढ़ना (lectura)", items: [
-        { t: "read", p: "नमस्ते रीना! शनिवार को मेरा जन्मदिन है। शाम सात बजे मेरे घर आओ। कृपया संगीत लेकर आना! अमित", q: "¿Qué debe llevar Rina?", o: ["Música", "Un regalo", "Comida"], e: "संगीत लेकर आना." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "बंद", o: ["Cerrado", "Abierto", "Salida"], e: "बंद = cerrado; खुला = abierto." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "धूम्रपान निषेध", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "निषेध = prohibición." }
+        { tr: "namaste Rīnā! shanivār ko merā janmdin hai. shām sāt baje mere ghar āo. kṛpayā sangīt lekar ānā! Amit", t: "read", p: "नमस्ते रीना! शनिवार को मेरा जन्मदिन है। शाम सात बजे मेरे घर आओ। कृपया संगीत लेकर आना! अमित", q: "¿Qué debe llevar Rina?", o: ["Música", "Un regalo", "Comida"], e: "संगीत लेकर आना." },
+        { tr: "band", t: "mc", q: "¿Qué significa el cartel?", s: "बंद", o: ["Cerrado", "Abierto", "Salida"], e: "बंद = cerrado; खुला = abierto." },
+        { tr: "dhūmrapān nishedh", t: "mc", q: "¿Qué significa el cartel?", s: "धूम्रपान निषेध", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "निषेध = prohibición." }
       ] },
       { name: "व्याकरण (gramática)", items: [
-        { t: "gap", s: "हम दिल्ली में ___ हैं।", o: ["रहते", "रहता", "रहती हूँ"], e: "Plural → रहते." },
-        { t: "gap", s: "उसका एक भाई ___ ।", o: ["है", "हूँ", "हैं"], e: "Singular → है." },
-        { t: "gap", s: "___ माँ अध्यापिका है।", o: ["मेरी", "मेरा", "मेरे"], e: "माँ (fem.) → मेरी." },
-        { t: "gap", s: "मैं (hombre) कॉफ़ी नहीं ___ ।", o: ["पीता", "पीती", "पीते"], e: "Hombre → पीता." }
+        { tr: "ham Dillī me͠ ___ ha͠i.", t: "gap", s: "हम दिल्ली में ___ हैं।", o: ["रहते", "रहता", "रहती हूँ"], e: "Plural → रहते." },
+        { tr: "uskā ek bhāī ___.", t: "gap", s: "उसका एक भाई ___ ।", o: ["है", "हूँ", "हैं"], e: "Singular → है." },
+        { tr: "___ mā̃ adhyāpikā hai.", t: "gap", s: "___ माँ अध्यापिका है।", o: ["मेरी", "मेरा", "मेरे"], e: "माँ (fem.) → मेरी." },
+        { tr: "ma͠i kôfī nahī̃ ___.", t: "gap", s: "मैं (hombre) कॉफ़ी नहीं ___ ।", o: ["पीता", "पीती", "पीते"], e: "Hombre → पीता." }
       ] }
     ] },
     A2: { time: 30, pass: 60, model: "Prueba de nivel A2 de MioLingo. Aprobado orientativo: 60 %.", parts: [
@@ -231,8 +234,8 @@ ML.courses.hi = { id: "hi", name: "Hindi", native: "हिन्दी", voice: 
         { t: "lmc", say: "मैंने नीली कमीज़ पहनकर देखी, लेकिन वह छोटी थी, इसलिए मैंने काली कमीज़ ख़रीदी।", q: "¿Qué camisa compró?", o: ["La negra", "La azul", "Ninguna"], e: "काली कमीज़ ख़रीदी." }
       ] },
       { name: "पढ़ना (lectura)", items: [
-        { t: "read", p: "हिंदी बातचीत क्लब हर बुधवार शाम छह बजे पुस्तकालय में। प्रवेश मुफ़्त है। रजिस्ट्रेशन की ज़रूरत नहीं है।", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "रजिस्ट्रेशन की ज़रूरत नहीं है." },
-        { t: "read", p: "प्रिय नेहा, निमंत्रण के लिए धन्यवाद! शुक्रवार को मैं नहीं आ सकती क्योंकि मुझे काम करना है। क्या तुम रविवार को ख़ाली हो? पूजा", q: "¿Por qué no puede ir Puja el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "मुझे काम करना है." },
+        { tr: "hindī bātcīt klab har budhvār shām chah baje pustakālay me͠. pravesh muft hai. rajisṭreshan kī zarūrat nahī̃ hai.", t: "read", p: "हिंदी बातचीत क्लब हर बुधवार शाम छह बजे पुस्तकालय में। प्रवेश मुफ़्त है। रजिस्ट्रेशन की ज़रूरत नहीं है।", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "रजिस्ट्रेशन की ज़रूरत नहीं है." },
+        { tr: "priy Nehā, nimantraṇ ke lie dhanyavād! shukravār ko ma͠i nahī̃ ā saktī kyõki mujhe kām karnā hai. kyā tum ravivār ko khālī ho? Pūjā", t: "read", p: "प्रिय नेहा, निमंत्रण के लिए धन्यवाद! शुक्रवार को मैं नहीं आ सकती क्योंकि मुझे काम करना है। क्या तुम रविवार को ख़ाली हो? पूजा", q: "¿Por qué no puede ir Puja el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "मुझे काम करना है." },
         { t: "mc", q: "¿Qué significa «स्टॉक ख़त्म»?", o: ["Agotado", "En oferta", "Cerrado"], e: "ख़त्म = terminado." }
       ] },
       { name: "व्याकरण (gramática)", items: [
