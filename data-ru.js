@@ -10,7 +10,8 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 100, pct: true, pass: 66, src: "ТРКИ / TORFL, en porcentaje" },
     units: [
-    { id: "ru-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "ru-a1-1", voc: [["Меня зовут","menyá zovút","me llamo"], ["Здравствуйте","zdrávstvuyte","hola (formal)"], ["Как дела?","kak delá","¿qué tal?"], ["студент","studyént","estudiante"], ["из Испании","iz Ispánii","de España"], ["Очень приятно","óchen' priyátno","encantado/a"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>Alfabeto cirílico: 33 letras. Debajo de cada palabra verás cómo se lee.</p><p>Presentarse: <b>Меня зовут</b> Пабло (menya zovut Pablo) = «me llaman Pablo».</p><p>En presente el verbo «ser» no se dice: <b>Я студент</b> (ya student) = soy estudiante.</p><p><b>Привет</b> (privet) es informal; <b>Здравствуйте</b> (zdravstvuyte), formal.</p>",
       ex: [
         { t: "pairs", p: [["привет (privet)", "hola"], ["спасибо (spasibo)", "gracias"], ["пока (poka)", "adiós (informal)"], ["да (da)", "sí"], ["нет (net)", "no"]] },
@@ -22,7 +23,8 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "mc", q: "«Soy estudiante»:", o: ["Я студент. (Ya student)", "Я есть студент. (Ya yest' student)", "Студент я есть."], e: "En presente no se dice el verbo «ser»." },
         { t: "mc", q: "«Здравствуйте» (Zdravstvuyte) es…", o: ["Un saludo formal (hola, buenos días)", "Una despedida", "Una disculpa"], e: "Saludo formal o a varias personas." }
       ] },
-    { id: "ru-a1-2", lv: "A1", t: "Familia, género y «tengo»",
+    { id: "ru-a1-2", voc: [["Это","éto","esto es, este es"], ["мой","moy","mi (masculino)"], ["моя","moyá","mi (femenino)"], ["моё","moyó","mi (neutro)"], ["У меня есть","u menyá yest'","tengo"], ["Мне","mne","a mí (Мне 16 лет = tengo 16 años)"], ["Ему","yemú","a él (Ему 10 лет = él tiene 10 años)"], ["лет","lyet","años (de edad)"], ["двадцать","dvádtsat'","veinte"], ["врач","vrach","médico/a"], ["окно","oknó","ventana"]],
+      lv: "A1", t: "Familia, género y «tengo»",
       tip: "<p>Género por la terminación: <b>-consonante</b> masculino (брат), <b>-а/-я</b> femenino (мама), <b>-о/-е</b> neutro (окно).</p><p>Posesivos: <b>мой</b> брат, <b>моя</b> мама, <b>моё</b> окно, <b>мои</b> родители.</p><p>«Tengo» = <b>У меня есть</b>… (u menya yest') = «junto a mí hay…».</p>",
       ex: [
         { t: "pairs", p: [["мама (mama)", "mamá"], ["папа (papa)", "papá"], ["брат (brat)", "hermano"], ["сестра (sestra)", "hermana"], ["дети (deti)", "hijos / niños"]] },
@@ -34,9 +36,10 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "build", es: "Mi madre es médica.", w: ["Моя", "мама", "врач"], x: ["Мой", "есть"], e: "Sin verbo «ser» en presente: Моя мама врач." },
         { t: "listen", say: "У меня есть сестра.", w: ["У", "меня", "есть", "сестра"], x: ["Я", "моя"], e: "u menya yest' sestra." },
         { t: "build", es: "Este es mi padre.", w: ["Это", "мой", "папа"], x: ["моя", "есть"], e: "Это мой папа (eto moy papa)." },
-        { t: "read", p: "Привет! Меня зовут Оля. Мне 16 лет. У меня есть брат Иван. Ему 10 лет.", q: "¿Cuántos años tiene Iván?", o: ["10", "16", "6"], e: "Ему 10 лет = él tiene 10 años." }
+        { tr: "Privyét! Menyá zovút Ólya. Mne 16 (shestnádtsat') lyet. U menyá yest' brat Iván. Yemú 10 (dyésyat') lyet.", t: "read", p: "Привет! Меня зовут Оля. Мне 16 лет. У меня есть брат Иван. Ему 10 лет.", q: "¿Cuántos años tiene Iván?", o: ["10", "16", "6"], e: "Ему 10 лет = él tiene 10 años." }
       ] },
-    { id: "ru-a1-3", lv: "A1", t: "Rutina, verbos y comida",
+    { id: "ru-a1-3", voc: [["говорю","govoryú","hablo"], ["читаешь","chitáyesh'","lees"], ["живём","zhivyóm","vivimos"], ["ем","yem","como (de comer)"], ["мясо","myáso","carne"], ["Утром","útrom","por la mañana"], ["пью","p'yu","bebo"], ["Сколько стоит","skól'ko stóit","¿cuánto cuesta?"], ["Аптека","aptyéka","farmacia"], ["Понедельник","ponedyél'nik","lunes"], ["пятница","pyátnitsa","viernes"], ["Суббота","subbóta","sábado"], ["Воскресенье","voskresyén'ye","domingo"], ["выходной","vyjodnóy","día libre, cerrado"]],
+      lv: "A1", t: "Rutina, verbos y comida",
       tip: "<p>Conjugación 1 (читать): я чита<b>ю</b>, ты чита<b>ешь</b>, он чита<b>ет</b>, мы чита<b>ем</b>, вы чита<b>ете</b>, они чита<b>ют</b>.</p><p>Conjugación 2 (говорить): я говор<b>ю</b>, ты говор<b>ишь</b>, он говор<b>ит</b>…</p><p>Horas: <b>Сколько времени?</b> – <b>Три часа</b>. <b>В</b> + hora: в семь часов (a las siete).</p>",
       ex: [
         { t: "pairs", p: [["хлеб (khleb)", "pan"], ["вода (voda)", "agua"], ["чай (chay)", "té"], ["кофе (kofe)", "café"], ["суп (sup)", "sopa"]] },
@@ -48,7 +51,7 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "build", es: "Por la mañana bebo café.", w: ["Утром", "я", "пью", "кофе"], x: ["пьёт", "чай"], e: "утром (utrom) = por la mañana; пить: я пью." },
         { t: "listen", say: "Сколько стоит чай?", w: ["Сколько", "стоит", "чай"], x: ["Как", "кофе"], e: "Skol'ko stoit chay? = ¿Cuánto cuesta el té?" },
         { t: "build", es: "Yo como sopa.", w: ["Я", "ем", "суп"], x: ["ест", "хлеб"], e: "Я ем суп (ya yem sup)." },
-        { t: "read", p: "Аптека. Понедельник – пятница: 8:00 – 20:00. Суббота: 9:00 – 15:00. Воскресенье: выходной.", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "воскресенье (domingo): выходной (cerrado / día libre)." }
+        { tr: "Aptyéka. Ponedyél'nik – pyátnitsa: 8:00 – 20:00. Subbóta: 9:00 – 15:00. Voskresyén'ye: vyjodnóy.", t: "read", p: "Аптека. Понедельник – пятница: 8:00 – 20:00. Суббота: 9:00 – 15:00. Воскресенье: выходной.", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "воскресенье (domingo): выходной (cerrado / día libre)." }
       ] },
     { id: "ru-a2-1", lv: "A2", t: "Pasado y aspecto verbal",
       tip: "<p>Pasado: raíz + <b>-л</b> (masc.), <b>-ла</b> (fem.), <b>-ло</b> (neutro), <b>-ли</b> (plural): он читал, она читала.</p><p><b>Aspecto</b>: imperfectivo = proceso o hábito (читать); perfectivo = acción acabada, con resultado (прочитать).</p><p>Вчера я <b>читал</b> книгу (estuve leyendo) / Я <b>прочитал</b> книгу (la terminé).</p>",
@@ -62,7 +65,7 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "build", es: "Ayer vimos una película.", w: ["Вчера", "мы", "смотрели", "фильм"], x: ["смотрел", "смотрим"], e: "мы → -ли." },
         { t: "listen", say: "Вчера я купила новое платье.", w: ["Вчера", "я", "купила", "новое", "платье"], x: ["купил", "новый"], e: "Mujer → купила; платье (neutro) → новое." },
         { t: "write", es: "Ayer estuve en casa (hombre).", ac: ["Вчера я был дома", "Я был дома вчера", "Вчера я был дома."], e: "был дома." },
-        { t: "read", p: "Дорогая Лена! Отпуск был отличный. Мы каждый день купались в море и ели много фруктов. Только в среду шёл дождь. Пока! Маша", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Fueron a la playa", "Comieron fruta"], e: "в среду шёл дождь = el miércoles llovió." }
+        { tr: "Dorogáya Lyéna! Ótpusk byl otlíchnyy. My kázhdyy dyen' kupális' v mórye i yéli mnógo frúktov. Tól'ko v srédu shol dozhd'. Poká! Másha", t: "read", p: "Дорогая Лена! Отпуск был отличный. Мы каждый день купались в море и ели много фруктов. Только в среду шёл дождь. Пока! Маша", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Fueron a la playa", "Comieron fruta"], e: "в среду шёл дождь = el miércoles llovió." }
       ] },
     { id: "ru-a2-2", lv: "A2", t: "Ciudad, transporte y casos",
       tip: "<p>¿Dónde? → <b>в / на</b> + prepositivo: в парк<b>е</b>, на работ<b>е</b>.</p><p>¿Adónde? → <b>в / на</b> + acusativo: в парк, на работ<b>у</b>.</p><p>Transporte: <b>на</b> автобус<b>е</b>, <b>на</b> метро. Verbos de movimiento: <b>идти</b> (a pie, ahora) / <b>ехать</b> (en vehículo, ahora).</p>",
@@ -76,7 +79,7 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "build", es: "La farmacia está al lado del banco.", w: ["Аптека", "рядом", "с", "банком"], x: ["банк", "в"], e: "рядом с + instrumental: с банком." },
         { t: "listen", say: "Как доехать до вокзала?", w: ["Как", "доехать", "до", "вокзала"], x: ["вокзал", "где"], e: "до + genitivo: до вокзала (hasta la estación)." },
         { t: "write", es: "Voy en metro (en vehículo).", ac: ["Я еду на метро", "Еду на метро"], e: "ехать на метро (метро no se declina)." },
-        { t: "read", p: "Внимание! С 3 по 10 мая автобус номер 5 не останавливается на Центральной площади. Пожалуйста, используйте остановку «Парк».", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada «Parque»", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "используйте остановку «Парк»." }
+        { tr: "Vnimániye! S 3 po 10 máya avtóbus nómer 5 ne ostanávlivayetsya na Tsentrál'noy plóshchadi. Pozhálusta, ispól'zuyte ostanóvku «Park».", t: "read", p: "Внимание! С 3 по 10 мая автобус номер 5 не останавливается на Центральной площади. Пожалуйста, используйте остановку «Парк».", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada «Parque»", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "используйте остановку «Парк»." }
       ] },
     { id: "ru-a2-3", lv: "A2", t: "Gustos, comparar y genitivo",
       tip: "<p>Gustar: <b>Мне нравится</b> музыка / <b>Мне нравятся</b> фильмы (dativo + нравиться).</p><p>Comparativo: <b>-ее</b>: быстр<b>ее</b>; irregulares: <b>лучше</b>, <b>хуже</b>, <b>больше</b>. «Que» = <b>чем</b> o genitivo: Он старше <b>меня</b>.</p><p>Genitivo tras <b>нет</b>: У меня нет <b>времени</b>.</p>",
@@ -90,7 +93,7 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "build", es: "Esta casa es más barata que aquella.", w: ["Эта", "квартира", "дешевле,", "чем", "та"], x: ["как", "дешёвая"], e: "дешёвый → дешевле." },
         { t: "listen", say: "Я больше люблю чай, чем кофе.", w: ["Я", "больше", "люблю", "чай,", "чем", "кофе"], x: ["как", "лучше"], e: "больше люблю = prefiero." },
         { t: "write", es: "Me gusta Moscú.", ac: ["Мне нравится Москва"], e: "Мне нравится + nominativo." },
-        { t: "read", p: "Квартира А: 40 м², 35 000 рублей в месяц, центр. Квартира Б: 55 м², 30 000 рублей в месяц, 20 минут от центра.", q: "¿Qué es cierto?", o: ["La B es más grande y más barata", "La A es más grande", "La B está en el centro"], e: "Б: 55 м² y 30 000 rublos." }
+        { tr: "Kvartíra A: 40 m², 35 000 rublyéy v myésyats, tsentr. Kvartíra B: 55 m², 30 000 rublyéy v myésyats, 20 minút ot tséntra.", t: "read", p: "Квартира А: 40 м², 35 000 рублей в месяц, центр. Квартира Б: 55 м², 30 000 рублей в месяц, 20 минут от центра.", q: "¿Qué es cierto?", o: ["La B es más grande y más barata", "La A es más grande", "La B está en el centro"], e: "Б: 55 м² y 30 000 rublos." }
       ] },
     { id: "ru-b1-1", lv: "B1", t: "Futuro, condicional y subordinadas",
       tip: "<p>Futuro imperfectivo: <b>буду</b> + infinitivo (я буду читать). Perfectivo: se conjuga en presente con valor de futuro (я прочитаю).</p><p>Condicional: pasado + <b>бы</b>: Я бы <b>поехал</b>, если бы у меня <b>было</b> время.</p><p><b>что</b> (que), <b>чтобы</b> (para que / que + deseo), <b>если</b> (si), <b>когда</b> (cuando).</p>",
@@ -180,8 +183,8 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
   test: {
     A1: [
       { t: "gap", s: "Как тебя ___? (Kak tebya …?)", o: ["зовут", "зовёт", "имя"], e: "Как тебя зовут?" },
-      { t: "gap", s: "Это ___ мама.", o: ["моя", "мой", "моё"], e: "мама → моя." },
-      { t: "gap", s: "Я ___ по-испански.", o: ["говорю", "говорит", "говорят"], e: "я говорю." },
+      { tr: "Éto ___ máma.", t: "gap", s: "Это ___ мама.", o: ["моя", "мой", "моё"], e: "мама → моя." },
+      { tr: "Ya ___ po-ispánski.", t: "gap", s: "Я ___ по-испански.", o: ["говорю", "говорит", "говорят"], e: "я говорю." },
       { t: "mc", q: "«Я хочу пить» significa…", o: ["Tengo sed", "Tengo hambre", "Tengo sueño"], e: "пить = beber." },
       { t: "lmc", say: "Я живу в Петербурге и работаю в банке.", q: "¿Qué has oído?", o: ["Vive en San Petersburgo y trabaja en un banco", "Estudia en San Petersburgo", "Vive en Moscú y trabaja en un banco"], e: "в банке = en un banco." }
     ],
@@ -215,15 +218,15 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "lmc", say: "Мама, я приду домой в восемь.", q: "¿A qué hora llega?", o: ["A las ocho", "A las siete", "A las once"], e: "в восемь." }
       ] },
       { name: "Чтение (lectura)", items: [
-        { t: "read", p: "Привет, Катя! В субботу у меня день рождения. Приходи ко мне в семь часов. Принеси, пожалуйста, музыку! Дима", q: "¿Qué debe llevar Katia?", o: ["Música", "Un regalo", "Comida"], e: "Принеси музыку." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "ЗАКРЫТО", o: ["Cerrado", "Abierto", "Salida"], e: "закрыто = cerrado; открыто = abierto." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "НЕ КУРИТЬ", o: ["No fumar", "No hablar", "No entrar"], e: "курить = fumar." }
+        { tr: "Privyét, Kátya! V subbótu u menyá dyen' rozhdyéniya. Prijodí ko mnye v syem' chasóv. Prinesí, pozhálusta, múzyku! Dima", t: "read", p: "Привет, Катя! В субботу у меня день рождения. Приходи ко мне в семь часов. Принеси, пожалуйста, музыку! Дима", q: "¿Qué debe llevar Katia?", o: ["Música", "Un regalo", "Comida"], e: "Принеси музыку." },
+        { tr: "zakryto", t: "mc", q: "¿Qué significa el cartel?", s: "ЗАКРЫТО", o: ["Cerrado", "Abierto", "Salida"], e: "закрыто = cerrado; открыто = abierto." },
+        { tr: "ne kurít'", t: "mc", q: "¿Qué significa el cartel?", s: "НЕ КУРИТЬ", o: ["No fumar", "No hablar", "No entrar"], e: "курить = fumar." }
       ] },
       { name: "Лексика и грамматика", items: [
-        { t: "gap", s: "Мы ___ в Испании.", o: ["живём", "живёт", "живу"], e: "мы живём." },
-        { t: "gap", s: "У меня ___ брат.", o: ["есть", "это", "мой"], e: "У меня есть…" },
-        { t: "gap", s: "Это ___ окно.", o: ["моё", "мой", "моя"], e: "окно (neutro) → моё." },
-        { t: "gap", s: "Я не ___ мясо.", o: ["ем", "ест", "едят"], e: "я ем." }
+        { tr: "My ___ v Ispánii.", t: "gap", s: "Мы ___ в Испании.", o: ["живём", "живёт", "живу"], e: "мы живём." },
+        { tr: "U menyá ___ brat.", t: "gap", s: "У меня ___ брат.", o: ["есть", "это", "мой"], e: "У меня есть…" },
+        { tr: "Éto ___ oknó.", t: "gap", s: "Это ___ окно.", o: ["моё", "мой", "моя"], e: "окно (neutro) → моё." },
+        { tr: "Ya ne ___ myáso.", t: "gap", s: "Я не ___ мясо.", o: ["ем", "ест", "едят"], e: "я ем." }
       ] }
     ] },
     A2: { time: 30, pass: 66, minPart: 60, model: "Formato tipo ТБУ (TORFL básico): лексика и грамматика, чтение, аудирование. Aprobado: 66 % (al menos 60 % en cada parte).", parts: [
@@ -233,8 +236,8 @@ ML.courses.ru = { id: "ru", name: "Ruso", native: "Русский", voice: "ru-R
         { t: "lmc", say: "Я примерила синюю куртку, но она была маленькая, поэтому я купила чёрную.", q: "¿Qué chaqueta compró?", o: ["La negra", "La azul", "Ninguna"], e: "купила чёрную." }
       ] },
       { name: "Чтение (lectura)", items: [
-        { t: "read", p: "Разговорный клуб каждую среду в 18:00 в городской библиотеке. Вход свободный, чай – 50 рублей. Записываться не нужно.", q: "¿Qué es cierto?", o: ["No hace falta apuntarse", "La entrada cuesta 50 rublos", "Es solo los martes"], e: "Записываться не нужно." },
-        { t: "read", p: "Привет, Саша! Спасибо за приглашение. К сожалению, в пятницу я не могу, потому что работаю. Ты свободен в воскресенье? Миша", q: "¿Por qué no puede ir Misha el viernes?", o: ["Porque trabaja", "Porque está enfermo", "Porque está de viaje"], e: "потому что работаю." },
+        { tr: "Razgovórnyy klub kázhduyu srédu v 18:00 v gorodskóy bibliotyéke. Vjod svobódnyy, chay – 50 rublyéy. Zapisyvát'sya ne núzhno.", t: "read", p: "Разговорный клуб каждую среду в 18:00 в городской библиотеке. Вход свободный, чай – 50 рублей. Записываться не нужно.", q: "¿Qué es cierto?", o: ["No hace falta apuntarse", "La entrada cuesta 50 rublos", "Es solo los martes"], e: "Записываться не нужно." },
+        { tr: "Privyét, Sásha! Spasíbo za priglashéniye. K sozhalyéniyu, v pyátnitsu ya ne mogú, potomú chto rabótayu. Ty svobóden v voskresyén'ye? Mísha", t: "read", p: "Привет, Саша! Спасибо за приглашение. К сожалению, в пятницу я не могу, потому что работаю. Ты свободен в воскресенье? Миша", q: "¿Por qué no puede ir Misha el viernes?", o: ["Porque trabaja", "Porque está enfermo", "Porque está de viaje"], e: "потому что работаю." },
         { t: "mc", q: "¿Qué significa «Билетов нет»?", o: ["Entradas agotadas", "Entradas gratis", "Taquilla cerrada"], e: "No hay entradas." }
       ] },
       { name: "Лексика и грамматика", items: [

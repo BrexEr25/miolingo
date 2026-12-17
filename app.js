@@ -165,7 +165,8 @@ function nodes(c) {
   levelsOf(c).forEach(lv => {
     const li = LV.indexOf(lv), us = [];
     c.units.forEach((u, ui) => { if (u.lv === lv) us.push({ k: "u", u, ui, lv, li }); });
-    us.filter(n => n.u.intro).concat(us.filter(n => !n.u.intro)).forEach(n => out.push(n));
+    /* orden: alfabeto (script), primeras palabras con imagen y después las unidades con frases */
+    us.filter(n => n.u.intro === "script").concat(us.filter(n => n.u.intro && n.u.intro !== "script"), us.filter(n => !n.u.intro)).forEach(n => out.push(n));
     miniCats(c, lv).forEach(cat => out.push({ k: "m", lv, li, cat }));
     out.push({ k: "c", lv, li });
   });
@@ -212,9 +213,74 @@ function buildIntro() {
     });
   }
 }
+/* ── Alfabeto antes de las palabras (data-script.js): para idiomas que no usan el alfabeto latino ── */
+function buildScript() {
+  const SC = ML.script; if (!SC) return;
+  for (const id in SC) {
+    const c = CO[id]; if (!c || c.units.some(u => u.intro === "script")) continue;
+    const D = SC[id];
+    D.units.forEach((U, n) => {
+      const L = U.l, rd = k => L[k][1], ch = k => L[k][0], ex = [];
+      const oth = (k, f) => { const o = []; for (let d = 1; o.length < 3 && d < L.length * 2; d++) { const j = (k + d * 2) % L.length, v = f(j); if (rd(j) !== rd(k) && ch(j) !== ch(k) && !o.includes(v)) o.push(v); } return o; };
+      L.forEach((x, k) => {
+        const e = ch(k) + " se lee «" + rd(k) + "»" + (x[2] ? " (" + x[2] + ")" : "") + ".";
+        ex.push({ t: "mc", s: ch(k), q: "¿Cómo se lee?", o: [rd(k)].concat(oth(k, rd)), e });
+        ex.push({ t: "mc", q: "¿Cuál se lee «" + rd(k) + "»?", o: [ch(k)].concat(oth(k, ch)), e });
+        if (D.sayLetters) ex.push({ t: "lmc", say: x[3] || ch(k), q: "Escucha. ¿Cuál es?", o: [ch(k)].concat(oth(k, ch)), e });
+      });
+      for (let j = 0; j < L.length; j += 5) { const p = L.slice(j, j + 5); if (p.length >= 3) ex.push({ t: "pairs", p: p.map(x => [x[0], x[1]]) }); }
+      const W = U.w || [], wl = k => W[k][0] + " (" + W[k][1] + ")";
+      W.forEach((x, k) => {
+        const e = x[0] + " se lee «" + x[1] + "» y significa «" + x[2] + "».";
+        const ow = f => { const o = []; for (let d = 1; o.length < 3 && d < W.length; d++) o.push(f(W[(k + d) % W.length])); return o; };
+        ex.push({ t: "mc", s: x[0], q: "Lee la palabra. ¿Cómo suena?", o: [x[1]].concat(ow(y => y[1])), e });
+        ex.push({ t: "lmc", say: x[0], q: "Escucha. ¿Qué palabra es?", o: [x[0]].concat(ow(y => y[0])), e });
+        ex.push({ t: "mc", q: "¿Qué significa " + wl(k) + "?", o: [x[2]].concat(ow(y => y[2])), e });
+      });
+      const tip = (n === 0 && D.note ? "<p>" + D.note + "</p>" : "") + (U.tip ? "<p>" + U.tip + "</p>" : "") +
+        "<div class='wgrid'>" + L.map(x => "<div class='wcard'><b class='big' lang='" + id + "' dir='" + c.dir + "'>" + esc(x[0]) + "</b><small><b>" + esc(x[1]) + "</b></small>" + (x[2] ? "<small class='muted'>" + esc(x[2]) + "</small>" : "") + (D.sayLetters ? spk(x[3] || x[0], 1) : "") + "</div>").join("") + "</div>" +
+        (W.length ? "<p style='margin-top:12px'><b>Lee estas palabras con lo que acabas de aprender:</b></p><div class='wgrid'>" + W.map(x => "<div class='wcard'><b lang='" + id + "' dir='" + c.dir + "'>" + esc(x[0]) + "</b><small>" + esc(x[1]) + "</small><small class='muted'>" + esc(x[2]) + "</small>" + spk(x[0], 1) + "</div>").join("") + "</div>" : "");
+      c.units.push({ id: id + "-abc-" + (n + 1), lv: "A1", t: U.t, tip, ex, intro: "script", len: 14 }); /* lecciones de alfabeto algo más largas para ver más letras */
+    });
+  }
+}
+/* ── Ayudas de lectura: vocabulario nuevo de cada unidad (voc) y transliteración (tr) ── */
+function buildHelp() {
+  for (const id in CO) {
+    const c = CO[id], gl = new Map();
+    const addG = (w, r, m) => { if (w && m && !gl.has(w)) gl.set(w, [r || "", m]); };
+    c.units.forEach(u => {
+      u.ex.forEach(ex => { ex._lv = ex._lv || u.lv; ex._u = 1; });
+      if (!u.voc || u._voc) return;
+      u._voc = 1;
+      u.voc.forEach(v => addG(v[0], v[1], v[2]));
+      u.tip = "<p><b>Palabras nuevas de esta unidad</b> (apréndelas antes de empezar):</p><div class='wgrid'>" + u.voc.map(v => "<div class='wcard'><b lang='" + id + "' dir='" + c.dir + "'>" + esc(v[0]) + "</b>" + (v[1] ? "<small>" + esc(v[1]) + "</small>" : "") + "<small class='muted'>" + esc(v[2]) + "</small>" + spk(v[0], 1) + "</div>").join("") + "</div>" + u.tip;
+      const lab = v => v[0] + (v[1] ? " (" + v[1] + ")" : "");
+      for (let j = 0; j < u.voc.length; j += 5) { const p = u.voc.slice(j, j + 5); if (p.length >= 3) u.ex.push({ t: "pairs", p: p.map(v => [lab(v), v[2]]), _lv: u.lv, _u: 1 }); }
+      u.voc.forEach((v, k) => { const o = [1, 2, 3].map(d => u.voc[(k + d) % u.voc.length][2]).filter(x => x !== v[2]); u.ex.push({ t: "mc", q: "¿Qué significa " + lab(v) + "?", o: [v[2]].concat([...new Set(o)]), e: lab(v) + " = " + v[2] + ".", _lv: u.lv, _u: 1 }); });
+    });
+    const W = ML.words && ML.words.lang[id];
+    if (W) W.w.forEach((w, k) => addG(w[0], w[1], ML.words.concepts[k][1]));
+    const S2 = ML.script && ML.script[id];
+    if (S2) S2.units.forEach(U => (U.w || []).forEach(x => addG(x[0], x[1], x[2])));
+    for (const lv in c.test || {}) c.test[lv].forEach(ex => ex._lv = ex._lv || lv);
+    for (const lv in c.exam || {}) c.exam[lv].parts.forEach(p => p.items.forEach(ex => ex._lv = ex._lv || lv));
+    c._gl = gl;
+  }
+}
+/* Transliteración visible en las unidades A1; en el resto, plegada tras «Ver cómo se lee». Glosario plegado en las lecturas A1–A2. */
+function helpHTML(ex, c, text) {
+  let h = "";
+  if (ex.tr) h += ex._lv === "A1" && ex._u ? "<p class='tr' dir='ltr' lang='" + c.id + "-Latn'>" + esc(ex.tr) + "</p>" : "<details class='hlp' dir='ltr'><summary>Ver cómo se lee</summary><p class='tr' lang='" + c.id + "-Latn'>" + esc(ex.tr) + "</p></details>";
+  if (text && c._gl && (ex._lv === "A1" || ex._lv === "A2")) {
+    const hit = [...c._gl].filter(([w]) => [...w].length >= 2 && text.includes(w)).filter(([w], i, a) => !a.some(([v]) => v !== w && v.includes(w) && text.includes(v)));
+    if (hit.length) h += "<details class='hlp' dir='ltr'><summary>Palabras que ya has visto</summary><ul class='gl'>" + hit.map(([w, v]) => "<li><b lang='" + c.id + "' dir='" + c.dir + "'>" + esc(w) + "</b>" + (v[0] ? " (" + esc(v[0]) + ")" : "") + " = " + esc(v[1]) + "</li>").join("") + "</ul></details>";
+  }
+  return h;
+}
 function isDone(c, n) { const st = cs(c.id); return n.k === "u" ? !!(st.u[n.u.id] && st.u[n.u.id].n > 0) : n.k === "m" ? !!(st.mini && st.mini[n.lv + n.cat]) || !!st.cert[n.lv] : !!st.cert[n.lv]; }
 function isOpen(c, ns, i) {
-  if (i === 0) return true;
+  if (i === 0 || isDone(c, ns[i])) return true;
   const st = cs(c.id), n = ns[i], p = ns[i - 1];
   return isDone(c, p) || n.li <= st.open || (p.k === "c" && p.li <= st.open && n.li === st.open + 1);
 }
@@ -456,7 +522,7 @@ function openNode(i) {
     return;
   }
   const st = cs(c.id).u[n.u.id];
-  const s = sheet("<h2>" + esc(n.u.t) + "</h2><p class='muted'>Nivel " + n.lv + (st ? " · completada " + st.n + (st.n === 1 ? " vez" : " veces") : "") + "</p><div class='card tip'>" + n.u.tip + "</div><p class='muted' style='margin-top:12px'>" + Math.min(LESSON_N, n.u.ex.length) + " ejercicios · nota como en el examen oficial · apruebas con " + passTxt(c, n.lv) + (st && st.f ? " · tu mejor nota: " + fmt(c, st.f, n.lv) : "") + " · oportunidades hoy: " + triesLeft(c.id) + "</p><p style='margin-top:8px'><button class='btn wide' id='go'>" + (st && st.n ? "Practicar otra vez" : "Empezar lección") + "</button></p>");
+  const s = sheet("<h2>" + esc(n.u.t) + "</h2><p class='muted'>Nivel " + n.lv + (st ? " · completada " + st.n + (st.n === 1 ? " vez" : " veces") : "") + "</p><div class='card tip'>" + n.u.tip + "</div><p class='muted' style='margin-top:12px'>" + Math.min(n.u.len || LESSON_N, n.u.ex.length) + " ejercicios · nota como en el examen oficial · apruebas con " + passTxt(c, n.lv) + (st && st.f ? " · tu mejor nota: " + fmt(c, st.f, n.lv) : "") + " · oportunidades hoy: " + triesLeft(c.id) + "</p><p style='margin-top:8px'><button class='btn wide' id='go'>" + (st && st.n ? "Practicar otra vez" : "Empezar lección") + "</button></p>");
   bindSay(s, c);
   s.querySelector("#go").onclick = () => { s.remove(); startUnit(c, n.ui); };
 }
@@ -530,7 +596,7 @@ function startUnit(c, ui) {
   const all = u.ex.map((ex, i) => ({ ex, ref: c.id + "|" + ui + "|" + i }));
   /* primero los ejercicios que no salieron en el último intento */
   const fresh = shuf(all.filter(x => !last.includes(x.ref))), seen = shuf(all.filter(x => last.includes(x.ref)));
-  const q = shuf(fresh.concat(seen).slice(0, Math.min(LESSON_N, all.length)));
+  const q = shuf(fresh.concat(seen).slice(0, Math.min(u.len || LESSON_N, all.length)));
   sess = newSess({ mode: "unit", c, ui, q });
   go();
 }
@@ -668,13 +734,13 @@ function choice(w, ex, c, head) {
   return { ready: () => sel !== null, get: () => ({ ok: sel === ex.o[0], sol: ex.o[0], your: sel }), mark: r => markOpts(box, r, ex.o[0]) };
 }
 const R = {
-  mc(w, ex, c) { return choice(w, ex, c, (ex.img ? '<div class="pic" aria-hidden="true">' + ex.img + "</div>" : "") + "<h2>" + esc(ex.q) + "</h2>" + (ex.s ? '<div class="say">' + spk(ex.s) + '<div class="bubble" lang="' + c.id + '">' + esc(ex.s) + "</div></div>" : "")); },
-  read(w, ex, c) { return choice(w, ex, c, "<h2>Lee y responde</h2><div class='passage' lang='" + c.id + "'>" + esc(ex.p) + "<div style='margin-top:10px'>" + spk(ex.p, 1) + "</div></div><p style='font-weight:800;font-size:18px'>" + esc(ex.q) + "</p>"); },
+  mc(w, ex, c) { return choice(w, ex, c, (ex.img ? '<div class="pic" aria-hidden="true">' + ex.img + "</div>" : "") + "<h2>" + esc(ex.q) + "</h2>" + (ex.s ? '<div class="say">' + spk(ex.s) + '<div class="bubble" lang="' + c.id + '" dir="' + c.dir + '">' + esc(ex.s) + "</div></div>" + helpHTML(ex, c) : "")); },
+  read(w, ex, c) { return choice(w, ex, c, "<h2>Lee y responde</h2><div class='passage' lang='" + c.id + "' dir='" + c.dir + "'>" + esc(ex.p) + "<div style='margin-top:10px'>" + spk(ex.p, 1) + "</div>" + helpHTML(ex, c, ex.p) + "</div><p style='font-weight:800;font-size:18px'>" + esc(ex.q) + "</p>"); },
   lmc(w, ex, c) { const r = choice(w, ex, c, "<h2>" + esc(ex.q) + "</h2>" + plays(ex.say, c, quiet())); autoSay(ex.say, c); const g = r.get; r.get = () => Object.assign(g(), { sol: ex.o[0] + " — «" + ex.say + "»" }); return r; },
   gap(w, ex, c) {
     let sel = null; const o = shuf(ex.o);
     const parts = ex.s.split("___");
-    w.innerHTML = "<h2>Completa la frase</h2><p class='sent' lang='" + c.id + "'>" + esc(parts[0]) + '<span class="blank" id="bl">&nbsp;</span>' + esc(parts[1] || "") + "</p>";
+    w.innerHTML = "<h2>Completa la frase</h2><p class='sent' lang='" + c.id + "' dir='" + c.dir + "'>" + esc(parts[0]) + '<span class="blank" id="bl">&nbsp;</span>' + esc(parts[1] || "") + "</p>" + helpHTML(ex, c);
     const box = document.createElement("div"); box.className = "chips";
     box.innerHTML = o.map((x, i) => '<button class="tile" data-i="' + i + '" aria-pressed="false">' + esc(x) + "</button>").join("");
     box.querySelectorAll(".tile").forEach(b => b.onclick = () => { sel = o[+b.dataset.i]; $("#bl").textContent = sel; box.querySelectorAll(".tile").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); readyUpd(); });
@@ -925,6 +991,8 @@ function finish() {
 /* ───────── arranque ───────── */
 function start() {
   buildIntro();
+  buildScript(); /* después de buildIntro: así no cambian los índices de unidades ya guardados en el Repaso */
+  buildHelp();
   if (S.cur && !CO[S.cur]) S.cur = S.langs[0] || null;
   view = S.langs.length ? "home" : "pick";
   render();

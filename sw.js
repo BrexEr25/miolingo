@@ -1,6 +1,6 @@
 /* Service worker: funciona sin conexión. Sube CACHE al publicar cambios. */
-const CACHE = "miolingo-v9";
-const FILES = ["./", "index.html", "app.js", "data-en.js", "data-en-exams.js", "data-fr.js", "data-de.js", "data-it.js", "data-pt.js", "data-ru.js", "data-pl.js", "data-ro.js", "data-nl.js", "data-el.js", "data-zh.js", "data-ar.js", "data-hi.js", "data-ur.js", "data-bn.js", "data-ja.js", "data-words.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
+const CACHE = "miolingo-v10";
+const FILES = ["./", "index.html", "app.js", "data-en.js", "data-en-exams.js", "data-fr.js", "data-de.js", "data-it.js", "data-pt.js", "data-ru.js", "data-pl.js", "data-ro.js", "data-nl.js", "data-el.js", "data-zh.js", "data-ar.js", "data-hi.js", "data-ur.js", "data-bn.js", "data-ja.js", "data-words.js", "data-script.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
