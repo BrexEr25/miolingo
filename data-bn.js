@@ -10,7 +10,8 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 100, pct: true, pass: 60, src: "orientativo, en porcentaje: no hay un examen oficial de bengalí alineado con el MCER" },
     units: [
-    { id: "bn-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "bn-a1-1", voc: [["আমি","ami","yo"], ["আমার","amar","mi"], ["নাম","nam","nombre"], ["আপনি","apni","usted"], ["কেমন","kemon","cómo"], ["ভালো","bhalo","bien, bueno"], ["আছি","achhi","estoy"], ["স্পেন থেকে","Spen theke","de España"], ["আবার দেখা হবে","abar dekha hobe","hasta la vista"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>El bengalí tiene su propio alfabeto y se escribe de izquierda a derecha.</p><p>Como en hindi, el verbo va <b>al final</b>: আমি ভালো আছি (ami bhalo achhi) = estoy bien.</p><p>Saludo: en Bangladés es habitual <b>আসসালামু আলাইকুম</b>; en Bengala Occidental (India), <b>নমস্কার</b> (nomoshkar).</p>",
       ex: [
         { t: "pairs", p: [["নমস্কার (nomoshkar)", "hola"], ["ধন্যবাদ (dhonnobad)", "gracias"], ["হ্যাঁ (hyã)", "sí"], ["না (na)", "no"], ["বন্ধু (bondhu)", "amigo"]] },
@@ -20,33 +21,35 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
         { t: "mc", q: "«Soy de España»:", o: ["আমি স্পেন থেকে এসেছি। (ami Spen theke eshechhi)", "আমি স্পেন। (ami Spen)", "আমার স্পেন। (amar Spen)"], e: "থেকে এসেছি = he venido de." },
         { t: "listen", say: "ধন্যবাদ, আবার দেখা হবে", w: ["ধন্যবাদ", "আবার", "দেখা", "হবে"], x: ["আমি", "না"], e: "Gracias, nos volveremos a ver." }
       ] },
-    { id: "bn-a1-2", lv: "A1", t: "Familia y «tengo»",
+    { id: "bn-a1-2", voc: [["একটা","ekta","un, una"], ["আছে","achhe","hay, tiene"], ["নেই","nei","no hay"], ["কোনো","kono","ningún"], ["বয়স","boyosh","edad"], ["ওর","or","su (de él o de ella)"], ["শিক্ষক","shikkhok","profesor/a"], ["ছাত্র","chhatro","estudiante"], ["দুটো","duto","dos"], ["ষোলো","sholo","dieciséis"], ["দশ","dosh","diez"], ["লম্বা","lomba","alto/a"]],
+      lv: "A1", t: "Familia y «tengo»",
       tip: "<p>El bengalí <b>no tiene género gramatical</b>: el verbo y el adjetivo no cambian por hombre o mujer.</p><p>Posesivos: <b>আমার</b> (amar, mi), <b>তোমার</b> (tomar, tu), <b>আপনার</b> (apnar, su, usted), <b>ওর</b> (or, su de él/ella).</p><p>«Tengo»: <b>আমার একটা ভাই আছে</b> (amar ekta bhai achhe) = «de mí un hermano hay». Negativo: <b>নেই</b> (nei).</p>",
       ex: [
         { t: "pairs", p: [["বাবা (baba)", "papá"], ["মা (ma)", "mamá"], ["ভাই (bhai)", "hermano"], ["বোন (bon)", "hermana"], ["ছেলে (chhele)", "hijo / chico"]] },
-        { t: "gap", s: "___ একটা বোন আছে। = Tengo una hermana.", o: ["আমার", "আমি", "আমাকে"], e: "Posesión: আমার … আছে." },
-        { t: "gap", s: "আমার কোনো ভাই ___ । = No tengo hermanos.", o: ["নেই", "আছে", "না আছি"], e: "নেই = no hay / no tengo." },
+        { tr: "___ ekta bon achhe.", t: "gap", s: "___ একটা বোন আছে। = Tengo una hermana.", o: ["আমার", "আমি", "আমাকে"], e: "Posesión: আমার … আছে." },
+        { tr: "amar kono bhai ___.", t: "gap", s: "আমার কোনো ভাই ___ । = No tengo hermanos.", o: ["নেই", "আছে", "না আছি"], e: "নেই = no hay / no tengo." },
         { t: "mc", q: "«আপনার বয়স কত?» (apnar boyosh koto?) significa…", o: ["¿Cuántos años tiene usted?", "¿Cómo se llama usted?", "¿Dónde vive usted?"], e: "বয়স = edad; কত = cuánto." },
         { t: "mc", q: "«আমার মা শিক্ষক» (amar ma shikkhok) significa…", o: ["Mi madre es profesora", "Mi madre es médica", "Mi padre es profesor"], e: "শিক্ষক = profesor/a. En presente no hace falta verbo «ser»." },
-        { t: "gap", s: "ওর ___ রাহুল। = Su nombre es Rahul.", o: ["নাম", "নামে", "নামটা আছি"], e: "ওর নাম = su nombre." },
+        { tr: "or ___ Rahul.", t: "gap", s: "ওর ___ রাহুল। = Su nombre es Rahul.", o: ["নাম", "নামে", "নামটা আছি"], e: "ওর নাম = su nombre." },
         { t: "build", es: "Mi hermano es estudiante.", w: ["আমার", "ভাই", "ছাত্র"], x: ["আমি", "আছি"], e: "amar bhai chhatro." },
         { t: "listen", say: "আমার দুটো বোন আছে।", w: ["আমার", "দুটো", "বোন", "আছে"], x: ["আমি", "নেই"], e: "Tengo dos hermanas." },
         { t: "mc", q: "En bengalí, «alto» para un chico y para una chica…", o: ["Es la misma palabra: লম্বা", "Cambia de -o a -i", "Lleva -ā o -ī como en hindi"], e: "No hay género gramatical." },
-        { t: "read", p: "আমার নাম মিতা। আমার বয়স ষোলো। আমার একটা ভাই আছে। ওর নাম রনি। ওর বয়স দশ।", q: "¿Cuántos años tiene Roni?", o: ["10", "16", "6"], e: "ওর বয়স দশ (dosh = 10)." }
+        { tr: "amar nam Mita. amar boyosh sholo. amar ekta bhai achhe. or nam Roni. or boyosh dosh.", t: "read", p: "আমার নাম মিতা। আমার বয়স ষোলো। আমার একটা ভাই আছে। ওর নাম রনি। ওর বয়স দশ।", q: "¿Cuántos años tiene Roni?", o: ["10", "16", "6"], e: "ওর বয়স দশ (dosh = 10)." }
       ] },
-    { id: "bn-a1-3", lv: "A1", t: "Rutina, presente y comida",
+    { id: "bn-a1-3", voc: [["রোজ","roj","cada día"], ["খাই","khai","como, tomo (también bebidas)"], ["বলে","bole","habla"], ["কোথায়","kothay","dónde"], ["থাকেন","thaken","vive (usted)"], ["মাংস","mangsho","carne"], ["কাপ","kap","taza"], ["দিন","din","dé (por favor)"], ["ওষুধের দোকান","oshudher dokan","farmacia"], ["সোমবার","shombar","lunes"], ["শনিবার","shonibar","sábado"], ["রবিবার","robibar","domingo"], ["সকাল","shokal","mañana (parte del día)"], ["রাত","rat","noche"], ["বন্ধ","bondho","cerrado"]],
+      lv: "A1", t: "Rutina, presente y comida",
       tip: "<p>Presente simple, el verbo cambia por <b>persona</b>: আমি খাই (ami khai, como), তুমি খাও (tumi khao), সে খায় (she khay), আপনি খান (apni khan).</p><p>Hora: <b>কটা বাজে?</b> (kota baje?) – <b>আটটা বাজে</b> (son las ocho).</p><p>Pedir: <b>আমাকে এক কাপ চা দিন</b> (déme una taza de té).</p>",
       ex: [
         { t: "pairs", p: [["ভাত (bhat)", "arroz cocido"], ["মাছ (machh)", "pescado"], ["জল / পানি (jol / pani)", "agua"], ["চা (cha)", "té"], ["রুটি (ruti)", "pan plano"]] },
-        { t: "gap", s: "আমি রোজ চা ___ । = Bebo té todos los días.", o: ["খাই", "খায়", "খান"], e: "আমি → খাই. (En bengalí el té se «come»: চা খাওয়া)." },
-        { t: "gap", s: "সে বাংলা ___ । = Él/ella habla bengalí.", o: ["বলে", "বলি", "বলো"], e: "সে → বলে (bole)." },
-        { t: "gap", s: "আপনি কোথায় ___ ? = ¿Dónde vive usted?", o: ["থাকেন", "থাকি", "থাকে"], e: "আপনি → -েন (thaken)." },
+        { tr: "ami roj cha ___.", t: "gap", s: "আমি রোজ চা ___ । = Bebo té todos los días.", o: ["খাই", "খায়", "খান"], e: "আমি → খাই. (En bengalí el té se «come»: চা খাওয়া)." },
+        { tr: "she bangla ___.", t: "gap", s: "সে বাংলা ___ । = Él/ella habla bengalí.", o: ["বলে", "বলি", "বলো"], e: "সে → বলে (bole)." },
+        { tr: "apni kothay ___?", t: "gap", s: "আপনি কোথায় ___ ? = ¿Dónde vive usted?", o: ["থাকেন", "থাকি", "থাকে"], e: "আপনি → -েন (thaken)." },
         { t: "mc", q: "«কটা বাজে?» significa…", o: ["¿Qué hora es?", "¿Cuánto cuesta?", "¿Cuántos son?"], e: "বাজা = sonar (la hora)." },
         { t: "mc", q: "«সাড়ে সাতটা» (share satta) es…", o: ["Las 7:30", "Las 7:15", "Las 6:30"], e: "সাড়ে = y media." },
         { t: "build", es: "No como carne.", w: ["আমি", "মাংস", "খাই", "না"], x: ["খায়", "নেই"], e: "La negación না va detrás del verbo." },
         { t: "listen", say: "আপনি কি কফি খান?", w: ["আপনি", "কি", "কফি", "খান"], x: ["খাই", "চা"], e: "কি = partícula de pregunta sí/no." },
         { t: "build", es: "Déme una taza de té, por favor.", w: ["আমাকে", "এক", "কাপ", "চা", "দিন"], x: ["আমি", "দাও"], e: "দিন = dé (usted)." },
-        { t: "read", p: "ওষুধের দোকান: সোমবার থেকে শনিবার, সকাল নটা থেকে রাত আটটা। রবিবার বন্ধ।", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "রবিবার বন্ধ." }
+        { tr: "oshudher dokan: shombar theke shonibar, shokal nota theke rat atta. robibar bondho.", t: "read", p: "ওষুধের দোকান: সোমবার থেকে শনিবার, সকাল নটা থেকে রাত আটটা। রবিবার বন্ধ।", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "রবিবার বন্ধ." }
       ] },
     { id: "bn-a2-1", lv: "A2", t: "Pasado simple",
       tip: "<p>Pasado simple: raíz + <b>-লাম</b> (yo), <b>-লে</b> (tú), <b>-ল</b> (él/ella), <b>-লেন</b> (usted).</p><p>যাওয়া (ir): আমি <b>গেলাম</b>, সে <b>গেল</b>. খাওয়া (comer): আমি <b>খেলাম</b>. দেখা (ver): আমি <b>দেখলাম</b>.</p><p>Negación del pasado: <b>নি</b> + presente: আমি যাইনি (no fui).</p>",
@@ -60,7 +63,7 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
         { t: "build", es: "Ayer escribí una carta.", w: ["গতকাল", "আমি", "একটা", "চিঠি", "লিখলাম"], x: ["লেখে", "লিখব"], e: "লেখা → লিখলাম." },
         { t: "listen", say: "গত বছর আমরা কলকাতায় গেলাম।", w: ["গত", "বছর", "আমরা", "কলকাতায়", "গেলাম"], x: ["যাব", "গেল"], e: "গত বছর = el año pasado." },
         { t: "mc", q: "«গতকাল» significa…", o: ["Ayer", "Mañana", "Hoy"], e: "আজ = hoy; আগামীকাল = mañana." },
-        { t: "read", p: "প্রিয় সারা, ছুটি খুব ভালো কাটল! আমরা রোজ সমুদ্রে সাঁতার কাটলাম আর অনেক মাছ খেলাম। শুধু বুধবার বৃষ্টি হল। ইতি, মিনা", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "বুধবার বৃষ্টি হল." }
+        { tr: "priyo Sara, chhuti khub bhalo katlo! amra roj shomudre shatar katlam ar onek machh khelam. shudhu budhbar brishti holo. iti, Mina", t: "read", p: "প্রিয় সারা, ছুটি খুব ভালো কাটল! আমরা রোজ সমুদ্রে সাঁতার কাটলাম আর অনেক মাছ খেলাম। শুধু বুধবার বৃষ্টি হল। ইতি, মিনা", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "বুধবার বৃষ্টি হল." }
       ] },
     { id: "bn-a2-2", lv: "A2", t: "Lugares y direcciones",
       tip: "<p>Lugar: terminación <b>-এ / -য় / -তে</b>: বাড়িতে (en casa), ঢাকায় (en Daca).</p><p>Posposiciones con genitivo <b>-এর / -র</b>: টেবিলের <b>উপরে</b> (sobre la mesa), ব্যাংকের <b>কাছে</b> (cerca del banco), স্টেশনের <b>সামনে</b> (frente a la estación); <b>থেকে</b> (desde).</p><p>Direcciones: <b>ডান দিকে</b> (a la derecha), <b>বাঁ দিকে</b> (a la izquierda), <b>সোজা</b> (recto).</p>",
@@ -74,7 +77,7 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
         { t: "build", es: "El hotel está frente a la estación.", w: ["হোটেলটা", "স্টেশনের", "সামনে"], x: ["থেকে", "উপরে"], e: "-এর সামনে = enfrente de." },
         { t: "listen", say: "এখান থেকে বাঁ দিকে যান।", w: ["এখান", "থেকে", "বাঁ", "দিকে", "যান"], x: ["ডান", "উপরে"], e: "Vaya a la izquierda desde aquí." },
         { t: "mc", q: "«এটা কি এখান থেকে দূরে?» significa…", o: ["¿Está lejos de aquí?", "¿Está cerca de aquí?", "¿Es aquí?"], e: "দূরে = lejos; কাছে = cerca." },
-        { t: "read", p: "বিজ্ঞপ্তি: মেরামতের জন্য ৩ থেকে ১০ মে পর্যন্ত ৫ নম্বর বাস মেইন রোডে থামবে না। অনুগ্রহ করে পার্কের স্টপ ব্যবহার করুন।", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "পার্কের স্টপ ব্যবহার করুন." }
+        { tr: "biggopti: meramoter jonno 3 theke 10 me porjonto 5 nombor bas Mein Roḍe thambe na. onugroho kore parker sṭop byabohar korun.", t: "read", p: "বিজ্ঞপ্তি: মেরামতের জন্য ৩ থেকে ১০ মে পর্যন্ত ৫ নম্বর বাস মেইন রোডে থামবে না। অনুগ্রহ করে পার্কের স্টপ ব্যবহার করুন।", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "পার্কের স্টপ ব্যবহার করুন." }
       ] },
     { id: "bn-a2-3", lv: "A2", t: "Gustos y comparar",
       tip: "<p>Gustar: <b>আমার … ভালো লাগে</b> (amar … bhalo lage).</p><p>Comparar: A, B<b>-এর চেয়ে</b> + adjetivo: ট্রেন বাসের <b>চেয়ে</b> দ্রুত. «Más»: <b>বেশি</b>.</p><p>Superlativo: <b>সবচেয়ে</b> + adjetivo: সবচেয়ে বড় (el más grande).</p>",
@@ -88,7 +91,7 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
         { t: "build", es: "Este piso es más barato que aquel.", w: ["এই", "ফ্ল্যাটটা", "ওটার", "চেয়ে", "সস্তা"], x: ["সবচেয়ে", "দামি"], e: "সস্তা = barato; দামি = caro." },
         { t: "listen", say: "আমার পাহাড়ের চেয়ে সমুদ্র বেশি ভালো লাগে।", w: ["আমার", "পাহাড়ের", "চেয়ে", "সমুদ্র", "বেশি", "ভালো", "লাগে"], x: ["সবচেয়ে", "না"], e: "Prefiero el mar a la montaña." },
         { t: "mc", q: "«সবচেয়ে ভালো» significa…", o: ["El mejor", "Mejor que", "Bastante bien"], e: "সবচেয়ে + adjetivo." },
-        { t: "read", p: "ফ্ল্যাট ক: ৫০ বর্গমিটার, মাসে ২০,০০০ টাকা, শহরের কেন্দ্রে। ফ্ল্যাট খ: ৭০ বর্গমিটার, মাসে ১৫,০০০ টাকা, শহর থেকে ২০ মিনিট দূরে।", q: "¿Qué es cierto?", o: ["El খ es más grande y más barato", "El ক es más grande", "El খ está en el centro"], e: "খ: 70 m², 15 000 taka." }
+        { tr: "flyaṭ ko: 50 borgomiṭar, mashe 20,000 ṭaka, shohorer kendre. flyaṭ kho: 70 borgomiṭar, mashe 15,000 ṭaka, shohor theke 20 miniṭ dure.", t: "read", p: "ফ্ল্যাট ক: ৫০ বর্গমিটার, মাসে ২০,০০০ টাকা, শহরের কেন্দ্রে। ফ্ল্যাট খ: ৭০ বর্গমিটার, মাসে ১৫,০০০ টাকা, শহর থেকে ২০ মিনিট দূরে।", q: "¿Qué es cierto?", o: ["El খ es más grande y más barato", "El ক es más grande", "El খ está en el centro"], e: "খ: 70 m², 15 000 taka." }
       ] },
     { id: "bn-b1-1", lv: "B1", t: "Futuro, deber y condiciones",
       tip: "<p>Futuro: raíz + <b>-ব</b> (yo), <b>-বে</b> (tú/él), <b>-বেন</b> (usted): আমি যাব, সে যাবে, আপনি যাবেন.</p><p>Obligación: <b>আমাকে যেতে হবে</b> (tengo que ir). Consejo: <b>তোমার যাওয়া উচিত</b> (deberías ir).</p><p>Condición: <b>যদি</b> … <b>তাহলে</b> …</p>",
@@ -178,8 +181,8 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
   test: {
     A1: [
       { t: "mc", q: "«আপনার নাম কী?» (apnar nam ki?) significa…", o: ["¿Cómo se llama usted?", "¿Cómo está usted?", "¿De dónde es usted?"], e: "নাম = nombre." },
-      { t: "gap", s: "আমি রোজ ভাত ___ ।", o: ["খাই", "খায়", "খান"], e: "আমি → খাই." },
-      { t: "gap", s: "আমার একটা বোন ___ ।", o: ["আছে", "আছি", "নেই আছে"], e: "আমার … আছে." },
+      { tr: "ami roj bhat ___.", t: "gap", s: "আমি রোজ ভাত ___ ।", o: ["খাই", "খায়", "খান"], e: "আমি → খাই." },
+      { tr: "amar ekta bon ___.", t: "gap", s: "আমার একটা বোন ___ ।", o: ["আছে", "আছি", "নেই আছে"], e: "আমার … আছে." },
       { t: "mc", q: "«আমার খিদে পেয়েছে» significa…", o: ["Tengo hambre", "Tengo sed", "Tengo sueño"], e: "খিদে = hambre; তেষ্টা = sed." },
       { t: "lmc", say: "আমি ঢাকায় থাকি আর একটা ব্যাংকে কাজ করি।", q: "¿Qué has oído?", o: ["Vive en Daca y trabaja en un banco", "Estudia en Daca", "Vive en Calcuta y trabaja en un banco"], e: "ব্যাংকে কাজ করি." }
     ],
@@ -213,15 +216,15 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
         { t: "lmc", say: "মা, আমি আটটায় বাড়ি ফিরব।", q: "¿A qué hora vuelve?", o: ["A las ocho", "A las siete", "A las once"], e: "আটটায়." }
       ] },
       { name: "পড়া (lectura)", items: [
-        { t: "read", p: "হাই রিয়া! শনিবার আমার জন্মদিন। সন্ধ্যা সাতটায় আমার বাড়িতে এসো। গান নিয়ে এসো কিন্তু! — অনু", q: "¿Qué debe llevar Ría?", o: ["Música", "Un regalo", "Comida"], e: "গান নিয়ে এসো." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "বন্ধ", o: ["Cerrado", "Abierto", "Salida"], e: "বন্ধ = cerrado; খোলা = abierto." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "ধূমপান নিষিদ্ধ", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "নিষিদ্ধ = prohibido." }
+        { tr: "hai Riya! shonibar amar jonmodin. shondhya sattay amar barite esho. gan niye esho kintu! — Onu", t: "read", p: "হাই রিয়া! শনিবার আমার জন্মদিন। সন্ধ্যা সাতটায় আমার বাড়িতে এসো। গান নিয়ে এসো কিন্তু! — অনু", q: "¿Qué debe llevar Ría?", o: ["Música", "Un regalo", "Comida"], e: "গান নিয়ে এসো." },
+        { tr: "bondho", t: "mc", q: "¿Qué significa el cartel?", s: "বন্ধ", o: ["Cerrado", "Abierto", "Salida"], e: "বন্ধ = cerrado; খোলা = abierto." },
+        { tr: "dhumpan nishiddho", t: "mc", q: "¿Qué significa el cartel?", s: "ধূমপান নিষিদ্ধ", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "নিষিদ্ধ = prohibido." }
       ] },
       { name: "ব্যাকরণ (gramática)", items: [
-        { t: "gap", s: "আমরা ঢাকায় ___ ।", o: ["থাকি", "থাকে", "থাকেন"], e: "আমরা → থাকি." },
-        { t: "gap", s: "ওর একটা ভাই ___ ।", o: ["আছে", "আছি", "আছো"], e: "Posesión: আছে." },
-        { t: "gap", s: "___ মা শিক্ষক।", o: ["আমার", "আমি", "আমাকে"], e: "Posesivo: আমার." },
-        { t: "gap", s: "আমি কফি খাই ___ ।", o: ["না", "নেই", "নি"], e: "Negación de presente: না." }
+        { tr: "amra Dhakay ___.", t: "gap", s: "আমরা ঢাকায় ___ ।", o: ["থাকি", "থাকে", "থাকেন"], e: "আমরা → থাকি." },
+        { tr: "or ekta bhai ___.", t: "gap", s: "ওর একটা ভাই ___ ।", o: ["আছে", "আছি", "আছো"], e: "Posesión: আছে." },
+        { tr: "___ ma shikkhok.", t: "gap", s: "___ মা শিক্ষক।", o: ["আমার", "আমি", "আমাকে"], e: "Posesivo: আমার." },
+        { tr: "ami kofi khai ___.", t: "gap", s: "আমি কফি খাই ___ ।", o: ["না", "নেই", "নি"], e: "Negación de presente: না." }
       ] }
     ] },
     A2: { time: 30, pass: 60, model: "Prueba de nivel A2 de MioLingo. Aprobado orientativo: 60 %.", parts: [
@@ -231,8 +234,8 @@ ML.courses.bn = { id: "bn", name: "Bengalí", native: "বাংলা", voice: 
         { t: "lmc", say: "আমি নীল শার্টটা পরে দেখলাম, কিন্তু ছোট ছিল, তাই কালো শার্টটা কিনলাম।", q: "¿Qué camisa compró?", o: ["La negra", "La azul", "Ninguna"], e: "কালো শার্টটা কিনলাম." }
       ] },
       { name: "পড়া (lectura)", items: [
-        { t: "read", p: "বাংলা আড্ডা ক্লাব: প্রতি বুধবার সন্ধ্যা ছটায় লাইব্রেরিতে। প্রবেশ বিনামূল্যে। নিবন্ধনের প্রয়োজন নেই।", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "নিবন্ধনের প্রয়োজন নেই." },
-        { t: "read", p: "প্রিয় সানা, নিমন্ত্রণের জন্য ধন্যবাদ! শুক্রবার আমি আসতে পারব না, কারণ আমাকে কাজ করতে হবে। তুমি কি রবিবার ফাঁকা আছ? — আয়েশা", q: "¿Por qué no puede ir Aisha el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "আমাকে কাজ করতে হবে." },
+        { tr: "bangla aḍḍa klab: proti budhbar shondhya chhoṭay laibrerite. probesh binamulle. nibondhoner proyojon nei.", t: "read", p: "বাংলা আড্ডা ক্লাব: প্রতি বুধবার সন্ধ্যা ছটায় লাইব্রেরিতে। প্রবেশ বিনামূল্যে। নিবন্ধনের প্রয়োজন নেই।", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "নিবন্ধনের প্রয়োজন নেই." },
+        { tr: "priyo Sana, nimontroner jonno dhonnobad! shukrobar ami ashte parbo na, karon amake kaj korte hobe. tumi ki robibar phaka achho? — Ayesha", t: "read", p: "প্রিয় সানা, নিমন্ত্রণের জন্য ধন্যবাদ! শুক্রবার আমি আসতে পারব না, কারণ আমাকে কাজ করতে হবে। তুমি কি রবিবার ফাঁকা আছ? — আয়েশা", q: "¿Por qué no puede ir Aisha el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "আমাকে কাজ করতে হবে." },
         { t: "mc", q: "¿Qué significa «স্টক শেষ»?", o: ["Agotado", "En oferta", "Cerrado"], e: "শেষ = terminado." }
       ] },
       { name: "ব্যাকরণ (gramática)", items: [

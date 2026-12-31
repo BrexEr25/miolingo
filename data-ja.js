@@ -11,7 +11,8 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 180, pct: false, pass: { A1: 80, A2: 90, B1: 95, B2: 90 }, src: "JLPT, en puntos sobre 180: A1 ≈ N5, se aprueba con 80; A2 ≈ N4, con 90; B1 ≈ N3, con 95; B2 ≈ N2, con 90" },
     units: [
-    { id: "ja-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "ja-a1-1", voc: [["はじめまして","hajimemashite","encantado/a (al conocer a alguien)"], ["よろしくおねがいします","yoroshiku onegaishimasu","un placer, cuento contigo"], ["がくせい","gakusei","estudiante"], ["だいがくせい","daigakusei","estudiante universitario/a"], ["せんせい","sensei","profesor/a"], ["スペインじん","supeinjin","español/a (persona)"], ["にほんじん","nihonjin","japonés/a (persona)"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>El japonés usa tres escrituras: <b>hiragana</b> (あいう), <b>katakana</b> (アイウ, para palabras extranjeras) y <b>kanji</b> (日本). Empezamos con hiragana y romaji entre paréntesis.</p><p>El verbo va <b>al final</b>. <b>AはBです</b> (A wa B desu) = A es B. La partícula は se lee <b>wa</b>.</p><p>Pregunta: añade <b>か</b> al final. Negación: <b>じゃありません</b>.</p>",
       ex: [
         { t: "pairs", p: [["こんにちは (konnichiwa)", "hola / buenas tardes"], ["ありがとう (arigatō)", "gracias"], ["はい (hai)", "sí"], ["いいえ (iie)", "no"], ["すみません (sumimasen)", "perdone"]] },
@@ -19,39 +20,41 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
         { t: "mc", q: "«はじめまして» (hajimemashite) se dice…", o: ["Al conocer a alguien por primera vez", "Al despedirse", "Al dar las gracias"], e: "Equivale a «encantado/a». Suele seguir よろしくおねがいします." },
         { t: "build", es: "Soy estudiante.", w: ["わたし", "は", "がくせい", "です"], x: ["の", "か"], e: "watashi wa gakusei desu." },
         { t: "build", es: "No soy estudiante.", w: ["わたし", "は", "がくせい", "じゃ", "ありません"], x: ["です", "か"], e: "Negación de です: じゃありません (ja arimasen)." },
-        { t: "gap", s: "スペインじん ___ か。= ¿Es usted español/a?", o: ["です", "は", "の"], e: "です + か = pregunta. スペインじん = persona española." },
+        { tr: "supeinjin ___ ka.", t: "gap", s: "スペインじん ___ か。= ¿Es usted español/a?", o: ["です", "は", "の"], e: "です + か = pregunta. スペインじん = persona española." },
         { t: "mc", q: "«おげんきですか» (ogenki desu ka) significa…", o: ["¿Cómo está?", "¿Cómo se llama?", "¿De dónde es?"], e: "げんき = bien de salud, con energía." },
         { t: "listen", say: "わたしはがくせいです。", w: ["わたし", "は", "がくせい", "です"], x: ["か", "の"], e: "Soy estudiante." },
         { t: "mc", q: "¿Cómo se lee la partícula は en «わたしは»?", o: ["wa", "ha", "ka"], e: "Como partícula de tema, は se pronuncia wa." },
-        { t: "read", p: "はじめまして。わたしはマリアです。スペインじんです。だいがくせいです。よろしくおねがいします。", q: "¿Qué es María?", o: ["Estudiante universitaria", "Profesora", "Japonesa"], e: "だいがくせい = estudiante universitario/a." }
+        { tr: "hajimemashite. watashi wa Maria desu. supeinjin desu. daigakusei desu. yoroshiku onegaishimasu.", t: "read", p: "はじめまして。わたしはマリアです。スペインじんです。だいがくせいです。よろしくおねがいします。", q: "¿Qué es María?", o: ["Estudiante universitaria", "Profesora", "Japonesa"], e: "だいがくせい = estudiante universitario/a." }
       ] },
-    { id: "ja-a1-2", lv: "A1", t: "Familia, cosas y «hay»",
+    { id: "ja-a1-2", voc: [["かぞく","kazoku","familia"], ["さんにん","sannin","tres personas"], ["よにん","yonin","cuatro personas"], ["にじゅっさい","nijussai","veinte años (de edad)"], ["います","imasu","hay, tengo (personas y animales)"],["あります","arimasu","hay, tengo (cosas)"],["と","to","y (entre nombres)"], ["も","mo","también"], ["つくえ","tsukue","mesa, escritorio"], ["うえ","ue","encima"], ["かばん","kaban","bolso, cartera"]],
+      lv: "A1", t: "Familia, cosas y «hay»",
       tip: "<p>Posesivo con <b>の</b> (no): わたし<b>の</b>ほん = mi libro.</p><p>«Hay / tener»: <b>います</b> para seres vivos (あにがいます = tengo un hermano mayor) y <b>あります</b> para cosas (ほんがあります).</p><p>Tu familia: はは (mi madre), ちち (mi padre). La de otros, más respetuosa: おかあさん, おとうさん.</p><p>これ (esto), それ (eso), あれ (aquello).</p>",
       ex: [
         { t: "pairs", p: [["はは (haha)", "mi madre"], ["ちち (chichi)", "mi padre"], ["あに (ani)", "mi hermano mayor"], ["あね (ane)", "mi hermana mayor"], ["いもうと (imōto)", "mi hermana menor"]] },
-        { t: "gap", s: "あにが ___ 。= Tengo un hermano mayor.", o: ["います", "あります", "です"], e: "Personas y animales → います." },
-        { t: "gap", s: "つくえのうえにほんが ___ 。= Hay un libro sobre la mesa.", o: ["あります", "います", "です"], e: "Cosas → あります." },
-        { t: "gap", s: "これはわたし ___ かばんです。= Este es mi bolso.", o: ["の", "は", "を"], e: "の = de (posesión)." },
+        { tr: "ani ga ___.", t: "gap", s: "あにが ___ 。= Tengo un hermano mayor.", o: ["います", "あります", "です"], e: "Personas y animales → います." },
+        { tr: "tsukue no ue ni hon ga ___.", t: "gap", s: "つくえのうえにほんが ___ 。= Hay un libro sobre la mesa.", o: ["あります", "います", "です"], e: "Cosas → あります." },
+        { tr: "kore wa watashi ___ kaban desu.", t: "gap", s: "これはわたし ___ かばんです。= Este es mi bolso.", o: ["の", "は", "を"], e: "の = de (posesión)." },
         { t: "mc", q: "Para hablar de la madre de otra persona se dice…", o: ["おかあさん (okāsan)", "はは (haha)", "あね (ane)"], e: "はは es solo para la propia madre, al hablar con otros." },
         { t: "mc", q: "«それはなんですか» (sore wa nan desu ka) significa…", o: ["¿Qué es eso?", "¿Dónde está eso?", "¿De quién es esto?"], e: "なん = qué." },
         { t: "build", es: "Tengo un gato.", w: ["ねこ", "が", "います"], x: ["あります", "を"], e: "Animal → います." },
         { t: "listen", say: "あにがいます。", w: ["あに", "が", "います"], x: ["あります", "の"], e: "Tengo un hermano mayor." },
         { t: "mc", q: "«なんさいですか» (nansai desu ka) significa…", o: ["¿Cuántos años tiene?", "¿Cuántos hermanos tiene?", "¿Qué hora es?"], e: "さい = años de edad." },
-        { t: "read", p: "わたしのかぞくはよにんです。ちちとははとあにとわたしです。あにはにじゅっさいです。ねこもいます。", q: "¿Cuántas personas hay en su familia?", o: ["Cuatro", "Tres", "Cinco"], e: "よにん = cuatro personas (el gato no cuenta)." }
+        { tr: "watashi no kazoku wa yonin desu. chichi to haha to ani to watashi desu. ani wa nijussai desu. neko mo imasu.", t: "read", p: "わたしのかぞくはよにんです。ちちとははとあにとわたしです。あにはにじゅっさいです。ねこもいます。", q: "¿Cuántas personas hay en su familia?", o: ["Cuatro", "Tres", "Cinco"], e: "よにん = cuatro personas (el gato no cuenta)." }
       ] },
-    { id: "ja-a1-3", lv: "A1", t: "Rutina, verbos y comida",
+    { id: "ja-a1-3", voc: [["まいあさ","maiasa","cada mañana"], ["おきます","okimasu","me levanto"], ["がっこう","gakkō","escuela"], ["にほんご","nihongo","japonés (idioma)"], ["べんきょうします","benkyō shimasu","estudio"], ["にく","niku","carne"], ["いま","ima","ahora"], ["やっきょく","yakkyoku","farmacia"], ["げつようび","getsuyōbi","lunes"], ["どようび","doyōbi","sábado"], ["にちようび","nichiyōbi","domingo"], ["ごぜん","gozen","por la mañana (a. m.)"], ["ごご","gogo","por la tarde (p. m.)"], ["から / まで","kara / made","desde / hasta"], ["やすみ","yasumi","descanso, cerrado"]],
+      lv: "A1", t: "Rutina, verbos y comida",
       tip: "<p>Verbos educados en <b>-ます</b>: たべます (como), のみます (bebo), いきます (voy). Negativo: <b>-ません</b>.</p><p>Partículas: <b>を</b> (o) marca el objeto, <b>に</b> la hora y el destino, <b>で</b> el lugar de la acción.</p><p>Hora: <b>〜じ</b> (ji): しちじ = las siete; はん = y media. Pedir: <b>〜をください</b>.</p>",
       ex: [
         { t: "pairs", p: [["ごはん (gohan)", "arroz / comida"], ["さかな (sakana)", "pescado"], ["みず (mizu)", "agua"], ["おちゃ (ocha)", "té"], ["パン (pan)", "pan"]] },
-        { t: "gap", s: "まいあさコーヒー ___ のみます。= Bebo café cada mañana.", o: ["を", "に", "で"], e: "を marca el objeto directo." },
-        { t: "gap", s: "しちじ ___ おきます。= Me levanto a las siete.", o: ["に", "を", "で"], e: "Hora concreta + に." },
-        { t: "gap", s: "がっこう ___ にほんごをべんきょうします。= Estudio japonés en la escuela.", o: ["で", "に", "を"], e: "Lugar donde ocurre la acción → で." },
+        { tr: "maiasa kōhī ___ nomimasu.", t: "gap", s: "まいあさコーヒー ___ のみます。= Bebo café cada mañana.", o: ["を", "に", "で"], e: "を marca el objeto directo." },
+        { tr: "shichiji ___ okimasu.", t: "gap", s: "しちじ ___ おきます。= Me levanto a las siete.", o: ["に", "を", "で"], e: "Hora concreta + に." },
+        { tr: "gakkō ___ nihongo o benkyō shimasu.", t: "gap", s: "がっこう ___ にほんごをべんきょうします。= Estudio japonés en la escuela.", o: ["で", "に", "を"], e: "Lugar donde ocurre la acción → で." },
         { t: "mc", q: "«にくをたべません» (niku o tabemasen) significa…", o: ["No como carne", "Como carne", "Quiero carne"], e: "-ません = negativo." },
         { t: "mc", q: "«いまなんじですか» significa…", o: ["¿Qué hora es ahora?", "¿Qué día es hoy?", "¿Cuánto cuesta?"], e: "なんじ = qué hora." },
         { t: "build", es: "Agua, por favor.", w: ["みず", "を", "ください"], x: ["は", "です"], e: "〜をください = deme…, por favor." },
         { t: "listen", say: "おちゃをのみます。", w: ["おちゃ", "を", "のみます"], x: ["たべます", "に"], e: "Bebo té." },
         { t: "mc", q: "«くじはん» (kuji han) es…", o: ["Las 9:30", "Las 9:15", "Las 7:30"], e: "く = 9; はん = media." },
-        { t: "read", p: "やっきょく：げつようびからどようびまで、ごぜんくじからごごはちじまで。にちようびはやすみです。", q: "¿Cuándo cierra la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "にちようびはやすみ = el domingo cierra." }
+        { tr: "yakkyoku: getsuyōbi kara doyōbi made, gozen kuji kara gogo hachiji made. nichiyōbi wa yasumi desu.", t: "read", p: "やっきょく：げつようびからどようびまで、ごぜんくじからごごはちじまで。にちようびはやすみです。", q: "¿Cuándo cierra la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "にちようびはやすみ = el domingo cierra." }
       ] },
     { id: "ja-a2-1", lv: "A2", t: "Pasado y adjetivos",
       tip: "<p>Pasado educado: <b>-ました</b> (たべました, comí), negativo <b>-ませんでした</b>.</p><p>Adjetivos <b>-い</b>: たかい → たか<b>かった</b> (era caro), negativo たか<b>くない</b>. Adjetivos <b>-な</b>: しずか → しずか<b>でした</b>.</p><p>Excepción: いい (bueno) → <b>よかった</b>.</p>",
@@ -65,7 +68,7 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
         { t: "build", es: "Ayer vi una película.", w: ["きのう", "えいが", "を", "みました"], x: ["みます", "に"], e: "kinō eiga o mimashita." },
         { t: "listen", say: "きのうすしをたべました。", w: ["きのう", "すし", "を", "たべました"], x: ["たべます", "の"], e: "Ayer comí sushi." },
         { t: "mc", q: "«どうでしたか» (dō deshita ka) significa…", o: ["¿Qué tal fue?", "¿Qué es?", "¿Adónde fue?"], e: "Para preguntar cómo fue algo." },
-        { t: "read", p: "サラさん、やすみはとてもたのしかったです！まいにちうみでおよぎました。さかなもたくさんたべました。すいようびだけあめでした。ミナ", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron en el mar", "Comieron pescado"], e: "すいようびだけあめでした = solo el miércoles llovió." }
+        { tr: "Sara-san, yasumi wa totemo tanoshikatta desu! mainichi umi de oyogimashita. sakana mo takusan tabemashita. suiyōbi dake ame deshita. Mina", t: "read", p: "サラさん、やすみはとてもたのしかったです！まいにちうみでおよぎました。さかなもたくさんたべました。すいようびだけあめでした。ミナ", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron en el mar", "Comieron pescado"], e: "すいようびだけあめでした = solo el miércoles llovió." }
       ] },
     { id: "ja-a2-2", lv: "A2", t: "Forma て y direcciones",
       tip: "<p>La <b>forma て</b> sirve para pedir (<b>〜てください</b>), para acciones en curso (<b>〜ています</b>) y para unir acciones.</p><p>たべる → たべて, のむ → のんで, いく → <b>いって</b> (irregular), する → して, くる → きて.</p><p>Lugar: 〜の<b>まえ</b> (delante), 〜の<b>となり</b> (al lado), 〜の<b>うえ</b> (encima). <b>みぎ</b> (derecha), <b>ひだり</b> (izquierda), <b>まっすぐ</b> (recto).</p>",
@@ -79,7 +82,7 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
         { t: "build", es: "Vaya recto, por favor.", w: ["まっすぐ", "いって", "ください"], x: ["みぎ", "です"], e: "massugu itte kudasai." },
         { t: "listen", say: "えきのまえでまっています。", w: ["えき", "の", "まえ", "で", "まっています"], x: ["に", "みぎ"], e: "Estoy esperando delante de la estación." },
         { t: "gap", s: "こうえんはびょういんの ___ にあります。= El parque está al lado del hospital.", o: ["となり", "うえ", "まっすぐ"], e: "となり = al lado." },
-        { t: "read", p: "おしらせ：5がつ3かから10かまで、こうじのため5ばんのバスはえきまえにとまりません。こうえんのバスていをつかってください。", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el día 10"], e: "こうえんのバスていをつかってください." }
+        { tr: "oshirase: gogatsu mikka kara tōka made, kōji no tame go-ban no basu wa ekimae ni tomarimasen. kōen no basutei o tsukatte kudasai.", t: "read", p: "おしらせ：5がつ3かから10かまで、こうじのため5ばんのバスはえきまえにとまりません。こうえんのバスていをつかってください。", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el día 10"], e: "こうえんのバスていをつかってください." }
       ] },
     { id: "ja-a2-3", lv: "A2", t: "Gustos, deseos y comparar",
       tip: "<p>Gustar: <b>〜がすきです</b> (me gusta), <b>〜がきらいです</b> (no me gusta).</p><p>Deseo: raíz + <b>たい</b>: たべ<b>たい</b>です (quiero comer).</p><p>Comparar: <b>AはBより</b> + adjetivo: でんしゃはバス<b>より</b>はやいです. Superlativo: <b>いちばん</b>.</p>",
@@ -93,7 +96,7 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
         { t: "build", es: "Me gusta más el mar que la montaña.", w: ["やま", "より", "うみ", "が", "すき", "です"], x: ["いちばん", "を"], e: "やまよりうみがすきです." },
         { t: "listen", say: "すしがいちばんすきです。", w: ["すし", "が", "いちばん", "すき", "です"], x: ["より", "を"], e: "El sushi es lo que más me gusta." },
         { t: "mc", q: "«なにがたべたいですか» significa…", o: ["¿Qué quieres comer?", "¿Qué comiste?", "¿Qué comes normalmente?"], e: "たべたい = querer comer." },
-        { t: "read", p: "Aのアパート：25へいほうメートル、やちん8まんえん、えきからあるいて3ぷん。Bのアパート：40へいほうメートル、やちん6まんえん、えきからバスで20ぷん。", q: "¿Qué es cierto?", o: ["B es más grande y más barato", "A es más grande", "B está más cerca de la estación"], e: "B: 40 m² y 60 000 yenes." }
+        { tr: "A no apāto: nijūgo heihō mētoru, yachin hachiman en, eki kara aruite sanpun. B no apāto: yonjū heihō mētoru, yachin rokuman en, eki kara basu de nijuppun.", t: "read", p: "Aのアパート：25へいほうメートル、やちん8まんえん、えきからあるいて3ぷん。Bのアパート：40へいほうメートル、やちん6まんえん、えきからバスで20ぷん。", q: "¿Qué es cierto?", o: ["B es más grande y más barato", "A es más grande", "B está más cerca de la estación"], e: "B: 40 m² y 60 000 yenes." }
       ] },
     { id: "ja-b1-1", lv: "B1", t: "Forma simple, opinar y deber",
       tip: "<p><b>Forma simple</b> (con amigos y dentro de frases): たべる, たべない, たべた, たべなかった.</p><p>Opinión: forma simple + <b>とおもいます</b>. Obligación: <b>〜なければなりません</b>. Consejo: <b>〜たほうがいいです</b>.</p><p>Condición: <b>〜たら</b> (si / cuando): あめがふっ<b>たら</b>、いきません.</p><p>A partir de aquí aparecen kanji de nivel N3 con su lectura.</p>",
@@ -183,9 +186,9 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
   test: {
     A1: [
       { t: "mc", q: "«おなまえは？» (onamae wa?) significa…", o: ["¿Cómo te llamas?", "¿Cómo estás?", "¿De dónde eres?"], e: "なまえ = nombre." },
-      { t: "gap", s: "わたしはがくせい ___ 。", o: ["です", "が", "を"], e: "AはBです." },
-      { t: "gap", s: "あにが ___ 。", o: ["います", "あります", "です"], e: "Personas → います." },
-      { t: "gap", s: "まいあさパン ___ たべます。", o: ["を", "に", "で"], e: "Objeto → を." },
+      { tr: "watashi wa gakusei ___.", t: "gap", s: "わたしはがくせい ___ 。", o: ["です", "が", "を"], e: "AはBです." },
+      { tr: "ani ga ___.", t: "gap", s: "あにが ___ 。", o: ["います", "あります", "です"], e: "Personas → います." },
+      { tr: "maiasa pan ___ tabemasu.", t: "gap", s: "まいあさパン ___ たべます。", o: ["を", "に", "で"], e: "Objeto → を." },
       { t: "lmc", say: "わたしはとうきょうにすんでいます。ぎんこうではたらいています。", q: "¿Qué has oído?", o: ["Vive en Tokio y trabaja en un banco", "Estudia en Tokio", "Vive en Osaka y trabaja en un banco"], e: "ぎんこうではたらいています." }
     ],
     A2: [
@@ -218,15 +221,15 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
         { t: "lmc", say: "おかあさん、きょうははちじにかえります。", q: "¿A qué hora vuelve?", o: ["A las ocho", "A las siete", "A las cuatro"], e: "はちじ = las ocho." }
       ] },
       { name: "読解 (lectura)", items: [
-        { t: "read", p: "リサさん、どようびはわたしのたんじょうびです。ごごしちじにうちにきてください。おんがくをもってきてください。ケン", q: "¿Qué debe llevar Lisa?", o: ["Música", "Un regalo", "Comida"], e: "おんがくをもってきてください." },
+        { tr: "Risa-san, doyōbi wa watashi no tanjōbi desu. gogo shichiji ni uchi ni kite kudasai. ongaku o motte kite kudasai. Ken", t: "read", p: "リサさん、どようびはわたしのたんじょうびです。ごごしちじにうちにきてください。おんがくをもってきてください。ケン", q: "¿Qué debe llevar Lisa?", o: ["Música", "Un regalo", "Comida"], e: "おんがくをもってきてください." },
         { t: "mc", q: "¿Qué significa el cartel?", s: "休み (やすみ)", o: ["Cerrado / descanso", "Abierto", "Salida"], e: "休み = día de cierre." },
         { t: "mc", q: "¿Qué significa el cartel?", s: "出口 (でぐち)", o: ["Salida", "Entrada", "Aseos"], e: "入口 (いりぐち) = entrada." }
       ] },
       { name: "言語知識 (vocabulario y gramática)", items: [
-        { t: "gap", s: "わたしはとうきょう ___ すんでいます。", o: ["に", "を", "が"], e: "すむ va con に." },
-        { t: "gap", s: "つくえのうえにほんが ___ 。", o: ["あります", "います", "です"], e: "Cosas → あります." },
-        { t: "gap", s: "これはだれ ___ かさですか。", o: ["の", "を", "に"], e: "だれの = de quién." },
-        { t: "gap", s: "わたしはおさけをのみ ___ 。", o: ["ません", "ない", "なかった"], e: "Negativo educado: -ません." }
+        { tr: "watashi wa Tōkyō ___ sunde imasu.", t: "gap", s: "わたしはとうきょう ___ すんでいます。", o: ["に", "を", "が"], e: "すむ va con に." },
+        { tr: "tsukue no ue ni hon ga ___.", t: "gap", s: "つくえのうえにほんが ___ 。", o: ["あります", "います", "です"], e: "Cosas → あります." },
+        { tr: "kore wa dare ___ kasa desu ka.", t: "gap", s: "これはだれ ___ かさですか。", o: ["の", "を", "に"], e: "だれの = de quién." },
+        { tr: "watashi wa osake o nomi ___.", t: "gap", s: "わたしはおさけをのみ ___ 。", o: ["ません", "ない", "なかった"], e: "Negativo educado: -ません." }
       ] }
     ] },
     A2: { time: 35, pass: 50, minPart: 32, model: "Examen de nivel A2 con el formato del JLPT N4. Aprobado: 90 de 180 puntos y un mínimo en cada sección, como el JLPT", parts: [
@@ -236,8 +239,8 @@ ML.courses.ja = { id: "ja", name: "Japonés", native: "日本語", voice: "ja-JP
         { t: "lmc", say: "あおいシャツをきてみましたが、ちいさかったので、くろいシャツをかいました。", q: "¿Qué camisa compró?", o: ["La negra", "La azul", "Ninguna"], e: "くろいシャツをかいました." }
       ] },
       { name: "読解 (lectura)", items: [
-        { t: "read", p: "日本語会話クラブ：毎週水曜日、午後6時から、図書館で。参加は無料です。申し込みはいりません。", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "申し込みはいりません." },
-        { t: "read", p: "サナさん、パーティーにさそってくれてありがとう。でも、金曜日はアルバイトがあるので、行けません。日曜日はひまですか。アイ", q: "¿Por qué no puede ir Ai el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "アルバイト = trabajo a tiempo parcial." },
+        { tr: "Nihongo kaiwa kurabu: maishū suiyōbi, gogo rokuji kara, toshokan de. sanka wa muryō desu. mōshikomi wa irimasen.", t: "read", p: "日本語会話クラブ：毎週水曜日、午後6時から、図書館で。参加は無料です。申し込みはいりません。", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "申し込みはいりません." },
+        { tr: "Sana-san, pātī ni sasotte kurete arigatō. demo, kin'yōbi wa arubaito ga aru node, ikemasen. nichiyōbi wa hima desu ka. Ai", t: "read", p: "サナさん、パーティーにさそってくれてありがとう。でも、金曜日はアルバイトがあるので、行けません。日曜日はひまですか。アイ", q: "¿Por qué no puede ir Ai el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "アルバイト = trabajo a tiempo parcial." },
         { t: "mc", q: "¿Qué significa «売り切れ» (urikire) en una tienda?", o: ["Agotado", "En oferta", "Cerrado"], e: "売り切れ = se ha vendido todo." }
       ] },
       { name: "言語知識 (vocabulario y gramática)", items: [

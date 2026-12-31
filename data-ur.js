@@ -10,7 +10,8 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 100, pct: true, pass: 60, src: "orientativo, en porcentaje: no hay un examen oficial de urdu alineado con el MCER" },
     units: [
-    { id: "ur-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "ur-a1-1", voc: [["میں","ma͠i","yo"], ["ہوں","hū̃","soy, estoy"], ["ہے","hai","es, está"], ["میرا نام","merā nām","mi nombre"], ["اسپین سے","Ispain se","de España"], ["آپ","āp","usted"], ["کیسے","kaise","cómo"], ["ٹھیک","ṭhīk","bien"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>El urdu se escribe con alfabeto árabe-persa, <b>de derecha a izquierda</b>.</p><p>Hablado, se parece mucho al hindi; la escritura y parte del vocabulario culto cambian.</p><p>El verbo va al final: میں اسپین سے ہوں (ma͠i Ispain se hū̃) = soy de España.</p>",
       ex: [
         { t: "pairs", p: [["السلام علیکم (assalām-o-alaikum)", "hola"], ["شکریہ (shukriyā)", "gracias"], ["جی ہاں (jī hā̃)", "sí"], ["نہیں (nahī̃)", "no"], ["خدا حافظ (khudā hāfiz)", "adiós"]] },
@@ -20,7 +21,8 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
         { t: "mc", q: "«آپ کیسے ہیں؟» (āp kaise ha͠i?) significa…", o: ["¿Cómo está usted?", "¿Quién es usted?", "¿Dónde vive usted?"], e: "A una mujer: آپ کیسی ہیں؟ (kaisī)." },
         { t: "listen", say: "میں ٹھیک ہوں، شکریہ", w: ["میں", "ٹھیک", "ہوں", "شکریہ"], x: ["ہے", "نہیں"], e: "Estoy bien, gracias." }
       ] },
-    { id: "ur-a1-2", lv: "A1", t: "Familia, género y «tengo»",
+    { id: "ur-a1-2", voc: [["میرا","merā","mi (masculino)"], ["میری","merī","mi (femenino)"], ["میرے","mere","mis; tengo (میرے دو بھائی ہیں)"], ["ایک","ek","uno, un"], ["دس","das","diez"], ["سولہ","solah","dieciséis"], ["سال","sāl","años"], ["اس کا","us kā","su (de él o de ella)"], ["وہ","voh","él, ella; ese, esa"], ["عمر","umr","edad"], ["ڈاکٹر","ḍākṭar","médico/a"], ["طالب علم","tālib-e-ilm","estudiante"], ["استانی","ustānī","profesora"], ["بچے","bacce","hijos, niños"], ["لمبی","lambī","alta"]],
+      lv: "A1", t: "Familia, género y «tengo»",
       tip: "<p>Género: muchos masculinos acaban en <b>-ā</b> (لڑکا laṛkā, chico) y femeninos en <b>-ī</b> (لڑکی laṛkī, chica).</p><p>Posesivo concuerda con lo poseído: <b>میرا</b> بھائی (mi hermano), <b>میری</b> بہن (mi hermana), <b>میرے</b> والدین (mis padres).</p><p>«Tengo» (familia): <b>میرا ایک بھائی ہے</b> (merā ek bhāī hai).</p>",
       ex: [
         { t: "pairs", p: [["ابو (abbū)", "papá"], ["امی (ammī)", "mamá"], ["بھائی (bhāī)", "hermano"], ["بہن (bahan)", "hermana"], ["بیٹا (beṭā)", "hijo"]] },
@@ -32,21 +34,22 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
         { t: "build", es: "Mi madre es profesora.", w: ["میری", "امی", "استانی", "ہیں"], x: ["میرا", "ہوں"], e: "Por respeto se usa el plural ہیں con los padres." },
         { t: "listen", say: "میرا ایک بھائی ہے۔", w: ["میرا", "ایک", "بھائی", "ہے"], x: ["میری", "بہن"], e: "merā ek bhāī hai = tengo un hermano." },
         { t: "mc", q: "«میرے بچے نہیں ہیں» (mere bacce nahī̃ ha͠i) significa…", o: ["No tengo hijos", "Mis hijos están aquí", "Tengo un hijo"], e: "نہیں = no." },
-        { t: "read", p: "السلام علیکم! میرا نام عائشہ ہے۔ میں سولہ سال کی ہوں۔ میرا ایک بھائی ہے۔ اس کا نام علی ہے۔ وہ دس سال کا ہے۔", q: "¿Cuántos años tiene Ali?", o: ["10", "16", "6"], e: "وہ دس سال کا ہے." }
+        { tr: "assalām-o-alaikum! merā nām Āisha hai. ma͠i solah sāl kī hū̃. merā ek bhāī hai. us kā nām Alī hai. voh das sāl kā hai.", t: "read", p: "السلام علیکم! میرا نام عائشہ ہے۔ میں سولہ سال کی ہوں۔ میرا ایک بھائی ہے۔ اس کا نام علی ہے۔ وہ دس سال کا ہے۔", q: "¿Cuántos años tiene Ali?", o: ["10", "16", "6"], e: "وہ دس سال کا ہے." }
       ] },
-    { id: "ur-a1-3", lv: "A1", t: "Rutina, presente y comida",
+    { id: "ur-a1-3", voc: [["روز","roz","cada día"], ["پیتا","pītā","bebo (hombre)"], ["بولتی","boltī","habla (mujer)"], ["اٹھتے","uṭhte","nos levantamos"], ["بجے","baje","en punto (hora)"], ["چاہیے","cāhie","se necesita (مجھے … چاہیے = quiero)"], ["گوشت","gosht","carne"], ["کھاتا","khātā","como (hombre)"], ["دوا خانہ","davā khāna","farmacia"], ["پیر","pīr","lunes"], ["ہفتہ","hafta","sábado"], ["اتوار","itvār","domingo"], ["صبح","subah","mañana (parte del día)"], ["رات","rāt","noche"], ["تک","tak","hasta"], ["بند","band","cerrado"]],
+      lv: "A1", t: "Rutina, presente y comida",
       tip: "<p>Presente habitual: raíz + <b>-tā / -tī / -te</b> + ہے/ہوں/ہیں: میں چائے پیتا ہوں (hombre), میں چائے پیتی ہوں (mujer).</p><p>Horas: <b>کتنے بجے ہیں؟</b> (kitne baje ha͠i?) – <b>آٹھ بجے ہیں</b> (son las ocho).</p><p>Pedir: <b>مجھے … چاہیے</b> (mujhe … cāhie).</p>",
       ex: [
         { t: "pairs", p: [["روٹی (roṭī)", "pan plano"], ["پانی (pānī)", "agua"], ["چائے (cāe)", "té"], ["کافی (kāfī)", "café"], ["چاول (cāval)", "arroz"]] },
-        { t: "gap", s: "میں (hombre) روز چائے ___ ہوں۔", o: ["پیتا", "پیتی", "پیتے"], e: "Hombre → پیتا (pītā)." },
-        { t: "gap", s: "وہ (mujer) اردو ___ ہے۔", o: ["بولتی", "بولتا", "بولتے"], e: "Mujer → بولتی (boltī)." },
-        { t: "gap", s: "ہم سات بجے ___ ہیں۔ = Nos levantamos a las siete.", o: ["اٹھتے", "اٹھتا", "اٹھتی"], e: "Plural → اٹھتے (uṭhte)." },
+        { tr: "ma͠i roz cāe ___ hū̃.", t: "gap", s: "میں (hombre) روز چائے ___ ہوں۔", o: ["پیتا", "پیتی", "پیتے"], e: "Hombre → پیتا (pītā)." },
+        { tr: "voh urdū ___ hai.", t: "gap", s: "وہ (mujer) اردو ___ ہے۔", o: ["بولتی", "بولتا", "بولتے"], e: "Mujer → بولتی (boltī)." },
+        { tr: "ham sāt baje ___ ha͠i.", t: "gap", s: "ہم سات بجے ___ ہیں۔ = Nos levantamos a las siete.", o: ["اٹھتے", "اٹھتا", "اٹھتی"], e: "Plural → اٹھتے (uṭhte)." },
         { t: "mc", q: "«مجھے پانی چاہیے» (mujhe pānī cāhie) significa…", o: ["Necesito / quiero agua", "Bebo agua", "No hay agua"], e: "مجھے … چاہیے = me hace falta…" },
         { t: "mc", q: "«ساڑھے سات بجے» (sāṛhe sāt baje) es…", o: ["Las 7:30", "Las 7:15", "Las 6:30"], e: "ساڑھے = y media." },
         { t: "build", es: "No como carne (hombre).", w: ["میں", "گوشت", "نہیں", "کھاتا"], x: ["کھاتی", "ہوں"], e: "گوشت (gosht) = carne." },
         { t: "listen", say: "کیا آپ کافی پیتے ہیں؟", w: ["کیا", "آپ", "کافی", "پیتے", "ہیں"], x: ["پیتا", "چائے"], e: "کیا al inicio = pregunta sí/no." },
         { t: "build", es: "Quiero té.", w: ["مجھے", "چائے", "چاہیے"], x: ["میں", "پانی"], e: "mujhe cāe cāhie." },
-        { t: "read", p: "دوا خانہ: پیر سے ہفتہ – صبح نو بجے سے رات آٹھ بجے تک۔ اتوار – بند۔", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "اتوار – بند (domingo cerrado)." }
+        { tr: "davā khāna: pīr se hafta – subah nau baje se rāt āṭh baje tak. itvār – band.", t: "read", p: "دوا خانہ: پیر سے ہفتہ – صبح نو بجے سے رات آٹھ بجے تک۔ اتوار – بند۔", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "اتوار – بند (domingo cerrado)." }
       ] },
     { id: "ur-a2-1", lv: "A2", t: "Pasado y la partícula نے",
       tip: "<p>Verbos sin objeto: el pasado concuerda con el sujeto: میں گیا (fui, hombre), میں گئی (fui, mujer).</p><p>Verbos con objeto: el sujeto lleva <b>نے</b> y el verbo concuerda con el <b>objeto</b>: میں نے چائے پی (bebí té), میں نے کھانا کھایا (comí).</p>",
@@ -60,7 +63,7 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
         { t: "build", es: "Ayer escribí una carta.", w: ["کل", "میں", "نے", "ایک", "خط", "لکھا"], x: ["لکھی", "گیا"], e: "خط (masc.) → لکھا." },
         { t: "listen", say: "پچھلے سال ہم کراچی گئے۔", w: ["پچھلے", "سال", "ہم", "کراچی", "گئے"], x: ["گیا", "نے"], e: "جانا no lleva نے." },
         { t: "mc", q: "«آپ نے کیا کیا؟» (āp ne kyā kiyā?) significa…", o: ["¿Qué hizo usted?", "¿Qué hace usted?", "¿Qué hará usted?"], e: "کرنا → کیا." },
-        { t: "read", p: "پیاری سارہ، چھٹیاں بہت اچھی تھیں! ہم ہر روز سمندر میں تیرے اور بہت مچھلی کھائی۔ صرف بدھ کو بارش ہوئی۔ تمہاری، مریم", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "بدھ کو بارش ہوئی." }
+        { tr: "pyārī Sāra, chuṭṭiyā̃ bahut acchī thī̃! ham har roz samandar me͠ taire aur bahut machhlī khāī. sirf budh ko bārish huī. tumhārī, Maryam", t: "read", p: "پیاری سارہ، چھٹیاں بہت اچھی تھیں! ہم ہر روز سمندر میں تیرے اور بہت مچھلی کھائی۔ صرف بدھ کو بارش ہوئی۔ تمہاری، مریم", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "بدھ کو بارش ہوئی." }
       ] },
     { id: "ur-a2-2", lv: "A2", t: "Posposiciones y la ciudad",
       tip: "<p>Posposiciones (detrás): گھر <b>میں</b> (en casa), میز <b>پر</b> (sobre la mesa), لاہور <b>سے</b> (desde Lahore), بینک <b>کے پاس</b> (cerca del banco), اسٹیشن <b>کے سامنے</b> (frente a la estación).</p><p>Direcciones: <b>دائیں</b> (derecha), <b>بائیں</b> (izquierda), <b>سیدھا</b> (recto).</p>",
@@ -74,7 +77,7 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
         { t: "build", es: "El hotel está frente a la estación.", w: ["ہوٹل", "اسٹیشن", "کے", "سامنے", "ہے"], x: ["پر", "کا"], e: "کے سامنے = enfrente de." },
         { t: "listen", say: "یہاں سے بائیں مڑیے۔", w: ["یہاں", "سے", "بائیں", "مڑیے"], x: ["دائیں", "میں"], e: "Gire a la izquierda desde aquí." },
         { t: "mc", q: "«کیا یہ یہاں سے دور ہے؟» significa…", o: ["¿Está lejos de aquí?", "¿Está cerca de aquí?", "¿Es aquí?"], e: "دور = lejos; قریب = cerca." },
-        { t: "read", p: "اطلاع: 3 سے 10 مئی تک مرمت کی وجہ سے بس نمبر 5 مال روڈ پر نہیں رکے گی۔ براہ مہربانی پارک والے اسٹاپ کو استعمال کریں۔", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "پارک والے اسٹاپ کو استعمال کریں." }
+        { tr: "ittilāʿ: 3 se 10 maī tak marammat kī vajah se bas nambar 5 Māl Roḍ par nahī̃ rukegī. barāh-e-mehrbānī pārk vāle isṭŏp ko istemāl kare͠.", t: "read", p: "اطلاع: 3 سے 10 مئی تک مرمت کی وجہ سے بس نمبر 5 مال روڈ پر نہیں رکے گی۔ براہ مہربانی پارک والے اسٹاپ کو استعمال کریں۔", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "پارک والے اسٹاپ کو استعمال کریں." }
       ] },
     { id: "ur-a2-3", lv: "A2", t: "Gustos y comparar",
       tip: "<p>Gustar: <b>مجھے … پسند ہے</b> (mujhe … pasand hai).</p><p>Comparar: A, B <b>سے</b> + adjetivo: ٹرین بس <b>سے</b> تیز ہے. «Más»: <b>زیادہ</b>.</p><p>Superlativo: <b>سب سے</b> + adjetivo: سب سے بڑا (el más grande).</p>",
@@ -88,7 +91,7 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
         { t: "build", es: "Este piso es más barato que aquel.", w: ["یہ", "فلیٹ", "اس", "سے", "سستا", "ہے"], x: ["سب", "مہنگا"], e: "اس سے = que aquel." },
         { t: "listen", say: "مجھے پہاڑوں سے زیادہ سمندر پسند ہے۔", w: ["مجھے", "پہاڑوں", "سے", "زیادہ", "سمندر", "پسند", "ہے"], x: ["سب", "نہیں"], e: "Prefiero el mar a la montaña." },
         { t: "mc", q: "«سب سے اچھا» significa…", o: ["El mejor", "Mejor que", "Bastante bien"], e: "سب سے + adjetivo." },
-        { t: "read", p: "فلیٹ A: 50 مربع میٹر، 60,000 روپے مہینہ، شہر کے بیچ میں۔ فلیٹ B: 70 مربع میٹر، 50,000 روپے مہینہ، شہر سے 20 منٹ دور۔", q: "¿Qué es cierto?", o: ["El B es más grande y más barato", "El A es más grande", "El B está en el centro"], e: "B: 70 m², 50 000 rupias." }
+        { tr: "flaiṭ A: 50 murabbaʿ mīṭar, 60,000 rupe mahīna, shahar ke bīc me͠. flaiṭ B: 70 murabbaʿ mīṭar, 50,000 rupe mahīna, shahar se 20 minaṭ dūr.", t: "read", p: "فلیٹ A: 50 مربع میٹر، 60,000 روپے مہینہ، شہر کے بیچ میں۔ فلیٹ B: 70 مربع میٹر، 50,000 روپے مہینہ، شہر سے 20 منٹ دور۔", q: "¿Qué es cierto?", o: ["El B es más grande y más barato", "El A es más grande", "El B está en el centro"], e: "B: 70 m², 50 000 rupias." }
       ] },
     { id: "ur-b1-1", lv: "B1", t: "Futuro, subjuntivo y deber",
       tip: "<p>Futuro: <b>-ūṅgā / -ūṅgī</b>: میں جاؤں گا (iré, hombre), میں جاؤں گی (mujer), وہ جائے گا.</p><p>Subjuntivo: <b>میں چاہتا ہوں کہ تم آؤ</b> (quiero que vengas).</p><p>Obligación: <b>مجھے جانا ہے / جانا پڑے گا / جانا چاہیے</b>.</p>",
@@ -178,8 +181,8 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
   test: {
     A1: [
       { t: "mc", q: "«آپ کا نام کیا ہے؟» (āp kā nām kyā hai?) significa…", o: ["¿Cómo se llama usted?", "¿Cómo está usted?", "¿De dónde es usted?"], e: "نام = nombre." },
-      { t: "gap", s: "میں اسپین سے ___ ۔", o: ["ہوں", "ہے", "ہیں"], e: "میں … ہوں." },
-      { t: "gap", s: "___ بہن ڈاکٹر ہے۔", o: ["میری", "میرا", "میرے"], e: "بہن (fem.) → میری." },
+      { tr: "ma͠i Ispain se ___.", t: "gap", s: "میں اسپین سے ___ ۔", o: ["ہوں", "ہے", "ہیں"], e: "میں … ہوں." },
+      { tr: "___ bahan ḍākṭar hai.", t: "gap", s: "___ بہن ڈاکٹر ہے۔", o: ["میری", "میرا", "میرے"], e: "بہن (fem.) → میری." },
       { t: "mc", q: "«مجھے بھوک لگی ہے» significa…", o: ["Tengo hambre", "Tengo sed", "Tengo sueño"], e: "بھوک = hambre; پیاس = sed." },
       { t: "lmc", say: "میں لاہور میں رہتا ہوں اور بینک میں کام کرتا ہوں۔", q: "¿Qué has oído?", o: ["Vive en Lahore y trabaja en un banco", "Estudia en Lahore", "Vive en Karachi y trabaja en un banco"], e: "بینک میں کام کرتا ہوں." }
     ],
@@ -213,15 +216,15 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
         { t: "lmc", say: "امی، میں آٹھ بجے گھر آؤں گی۔", q: "¿A qué hora llega?", o: ["A las ocho", "A las siete", "A las once"], e: "آٹھ بجے." }
       ] },
       { name: "پڑھنا (lectura)", items: [
-        { t: "read", p: "السلام علیکم زینب! ہفتے کو میری سالگرہ ہے۔ شام سات بجے میرے گھر آؤ۔ براہ مہربانی موسیقی لے کر آنا! حسن", q: "¿Qué debe llevar Zainab?", o: ["Música", "Un regalo", "Comida"], e: "موسیقی لے کر آنا." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "بند", o: ["Cerrado", "Abierto", "Salida"], e: "بند = cerrado; کھلا = abierto." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "سگریٹ نوشی منع ہے", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "منع = prohibido." }
+        { tr: "assalām-o-alaikum Zainab! hafte ko merī sālgirah hai. shām sāt baje mere ghar āo. barāh-e-mehrbānī mūsīqī le kar ānā! Hasan", t: "read", p: "السلام علیکم زینب! ہفتے کو میری سالگرہ ہے۔ شام سات بجے میرے گھر آؤ۔ براہ مہربانی موسیقی لے کر آنا! حسن", q: "¿Qué debe llevar Zainab?", o: ["Música", "Un regalo", "Comida"], e: "موسیقی لے کر آنا." },
+        { tr: "band", t: "mc", q: "¿Qué significa el cartel?", s: "بند", o: ["Cerrado", "Abierto", "Salida"], e: "بند = cerrado; کھلا = abierto." },
+        { tr: "sigreṭ noshī manaʿ hai", t: "mc", q: "¿Qué significa el cartel?", s: "سگریٹ نوشی منع ہے", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "منع = prohibido." }
       ] },
       { name: "قواعد (gramática)", items: [
-        { t: "gap", s: "ہم لاہور میں ___ ہیں۔", o: ["رہتے", "رہتا", "رہتی ہوں"], e: "Plural → رہتے." },
-        { t: "gap", s: "اس کا ایک بھائی ___ ۔", o: ["ہے", "ہوں", "ہیں"], e: "Singular → ہے." },
-        { t: "gap", s: "___ امی استانی ہیں۔", o: ["میری", "میرا", "میرے"], e: "امی (fem.) → میری." },
-        { t: "gap", s: "میں (hombre) کافی نہیں ___ ۔", o: ["پیتا", "پیتی", "پیتے"], e: "Hombre → پیتا." }
+        { tr: "ham Lāhaur me͠ ___ ha͠i.", t: "gap", s: "ہم لاہور میں ___ ہیں۔", o: ["رہتے", "رہتا", "رہتی ہوں"], e: "Plural → رہتے." },
+        { tr: "us kā ek bhāī ___.", t: "gap", s: "اس کا ایک بھائی ___ ۔", o: ["ہے", "ہوں", "ہیں"], e: "Singular → ہے." },
+        { tr: "___ ammī ustānī ha͠i.", t: "gap", s: "___ امی استانی ہیں۔", o: ["میری", "میرا", "میرے"], e: "امی (fem.) → میری." },
+        { tr: "ma͠i kāfī nahī̃ ___.", t: "gap", s: "میں (hombre) کافی نہیں ___ ۔", o: ["پیتا", "پیتی", "پیتے"], e: "Hombre → پیتا." }
       ] }
     ] },
     A2: { time: 30, pass: 60, model: "Prueba de nivel A2 de MioLingo. Aprobado orientativo: 60 %.", parts: [
@@ -231,8 +234,8 @@ ML.courses.ur = { id: "ur", name: "Urdu", native: "اردو", voice: "ur-PK", di
         { t: "lmc", say: "میں نے نیلی قمیض پہن کر دیکھی، لیکن وہ چھوٹی تھی، اس لیے میں نے کالی قمیض خریدی۔", q: "¿Qué camisa compró?", o: ["La negra", "La azul", "Ninguna"], e: "کالی قمیض خریدی." }
       ] },
       { name: "پڑھنا (lectura)", items: [
-        { t: "read", p: "اردو گفتگو کلب ہر بدھ شام چھ بجے لائبریری میں۔ داخلہ مفت ہے۔ رجسٹریشن کی ضرورت نہیں۔", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "رجسٹریشن کی ضرورت نہیں." },
-        { t: "read", p: "پیاری ثنا، دعوت کا شکریہ! جمعہ کو میں نہیں آ سکتی کیونکہ مجھے کام کرنا ہے۔ کیا تم اتوار کو فارغ ہو؟ عائشہ", q: "¿Por qué no puede ir Aisha el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "مجھے کام کرنا ہے." },
+        { tr: "urdū guftagū klab har budh shām chhe baje lāibrerī me͠. dākhila muft hai. rajisṭreshan kī zarūrat nahī̃.", t: "read", p: "اردو گفتگو کلب ہر بدھ شام چھ بجے لائبریری میں۔ داخلہ مفت ہے۔ رجسٹریشن کی ضرورت نہیں۔", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "رجسٹریشن کی ضرورت نہیں." },
+        { tr: "pyārī Sanā, daʿvat kā shukriyā! jumʿa ko ma͠i nahī̃ ā saktī kyõ-ki mujhe kām karnā hai. kyā tum itvār ko fārigh ho? Āisha", t: "read", p: "پیاری ثنا، دعوت کا شکریہ! جمعہ کو میں نہیں آ سکتی کیونکہ مجھے کام کرنا ہے۔ کیا تم اتوار کو فارغ ہو؟ عائشہ", q: "¿Por qué no puede ir Aisha el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "مجھے کام کرنا ہے." },
         { t: "mc", q: "¿Qué significa «اسٹاک ختم»?", o: ["Agotado", "En oferta", "Cerrado"], e: "ختم = terminado." }
       ] },
       { name: "قواعد (gramática)", items: [

@@ -10,7 +10,8 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 100, pct: true, pass: 60, src: "orientativo, en porcentaje: no hay un examen oficial de árabe alineado con el MCER" },
     units: [
-    { id: "ar-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "ar-a1-1", voc: [["أنا","anā","yo"], ["اسمي","ismī","me llamo"], ["من","min","de (procedencia)"], ["إسبانيا","isbāniyā","España"], ["كيف حالك","kayfa ḥāluk","¿cómo estás?"], ["تشرفنا","tasharrafnā","encantados"], ["صباح الخير","ṣabāḥ al-khayr","buenos días"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>El árabe se escribe <b>de derecha a izquierda</b> y las letras se unen entre sí.</p><p>Aquí aprendes árabe estándar moderno, el de los medios y los exámenes; en cada país se habla además un dialecto.</p><p>Saludo: <b>السلام عليكم</b> (as-salāmu ʿalaykum) → respuesta <b>وعليكم السلام</b> (wa-ʿalaykumu s-salām).</p>",
       ex: [
         { t: "pairs", p: [["مرحبا (marḥaban)", "hola"], ["شكرا (shukran)", "gracias"], ["نعم (naʿam)", "sí"], ["لا (lā)", "no"], ["مع السلامة (maʿa s-salāma)", "adiós"]] },
@@ -21,7 +22,8 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "listen", say: "كيف حالك؟", w: ["كيف", "حالك"], x: ["أنت", "من"], e: "كيف حالك؟ = ¿Cómo estás?" },
         { t: "mc", q: "«تشرفنا» (tasharrafnā) significa…", o: ["Encantados (de conocerte)", "Hasta mañana", "Lo siento"], e: "Se dice al conocer a alguien." }
       ] },
-    { id: "ar-a1-2", lv: "A1", t: "Familia, género y «tengo»",
+    { id: "ar-a1-2", voc: [["عندي","ʿindī","tengo"], ["اسمه","ismuh","se llama (él)"], ["عمري","ʿumrī","mi edad (tengo … años)"], ["عمره","ʿumruh","su edad (él tiene … años)"], ["سنة","sana","año"], ["سنوات","sanawāt","años"], ["طالبة","ṭāliba","estudiante (mujer)"], ["طبيب","ṭabīb","médico"], ["معلمة","muʿallima","profesora"], ["أطفال","aṭfāl","niños, hijos"], ["ليس","laysa","no (es / hay)"]],
+      lv: "A1", t: "Familia, género y «tengo»",
       tip: "<p>Femenino casi siempre en <b>ة</b> (-a): طالب / طالبة (estudiante).</p><p>Posesivos pegados al final: كتاب<b>ي</b> (mi libro), كتاب<b>ك</b> (tu libro), كتاب<b>ه</b> (su libro, de él).</p><p>«Tengo» = <b>عندي</b> (ʿindī), literalmente «junto a mí»: عندي أخ (tengo un hermano).</p>",
       ex: [
         { t: "pairs", p: [["أب (ab)", "padre"], ["أم (umm)", "madre"], ["أخ (akh)", "hermano"], ["أخت (ukht)", "hermana"], ["ابن (ibn)", "hijo"]] },
@@ -33,9 +35,10 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "build", es: "Tengo un hermano.", w: ["عندي", "أخ"], x: ["أخت", "عندك"], e: "عندي أخ (ʿindī akh)." },
         { t: "listen", say: "أبي طبيب.", w: ["أبي", "طبيب"], x: ["أمي", "طبيبة"], e: "abī ṭabīb = mi padre es médico." },
         { t: "build", es: "Mi madre es profesora.", w: ["أمي", "معلمة"], x: ["أبي", "معلم"], e: "Femenino: معلمة (muʿallima)." },
-        { t: "read", p: "مرحبا! اسمي ليلى. عمري ١٦ سنة. عندي أخ اسمه سامي. عمره ١٠ سنوات.", q: "¿Cuántos años tiene Sami?", o: ["10", "16", "6"], e: "عمره ١٠ سنوات." }
+        { tr: "marḥaban! ismī Laylā. ʿumrī 16 (sittata ʿashar) sana. ʿindī akh ismuh Sāmī. ʿumruh 10 (ʿashr) sanawāt.", t: "read", p: "مرحبا! اسمي ليلى. عمري ١٦ سنة. عندي أخ اسمه سامي. عمره ١٠ سنوات.", q: "¿Cuántos años tiene Sami?", o: ["10", "16", "6"], e: "عمره ١٠ سنوات." }
       ] },
-    { id: "ar-a1-3", lv: "A1", t: "Números, horas y comida",
+    { id: "ar-a1-3", voc: [["أريد","urīd","quiero"], ["من فضلك","min faḍlik","por favor"], ["أشرب","ashrab","bebo"], ["آكل","ākul","como (de comer)"], ["اللحم","al-laḥm","la carne"], ["الساعة","as-sāʿa","la hora"], ["صيدلية","ṣaydaliyya","farmacia"], ["إلى","ilā","hasta, a"], ["الأحد","al-aḥad","domingo"], ["الخميس","al-khamīs","jueves"], ["الجمعة","al-jumʿa","viernes"], ["السبت","as-sabt","sábado"], ["مغلق","mughlaq","cerrado"]],
+      lv: "A1", t: "Números, horas y comida",
       tip: "<p>Cifras árabes orientales: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ (0–9). Se leen de izquierda a derecha.</p><p>Horas: <b>كم الساعة؟</b> (kam as-sāʿa?) – <b>الساعة الثامنة</b> (las ocho).</p><p>Pedir: <b>أريد</b> (urīd) = quiero.</p>",
       ex: [
         { t: "pairs", p: [["خبز (khubz)", "pan"], ["ماء (māʾ)", "agua"], ["شاي (shāy)", "té"], ["قهوة (qahwa)", "café"], ["أرز (aruzz)", "arroz"]] },
@@ -47,7 +50,7 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "build", es: "Quiero agua.", w: ["أريد", "ماء"], x: ["أشرب", "خبز"], e: "urīd māʾ." },
         { t: "listen", say: "أنا لا آكل اللحم.", w: ["أنا", "لا", "آكل", "اللحم"], x: ["ليس", "أشرب"], e: "lā + verbo = no (presente)." },
         { t: "mc", q: "«صباح الخير» (ṣabāḥ al-khayr) se dice…", o: ["Por la mañana (buenos días)", "Por la noche", "Al despedirse"], e: "Respuesta: صباح النور (ṣabāḥ an-nūr)." },
-        { t: "read", p: "صيدلية. من الأحد إلى الخميس: ٨:٠٠ – ٢٠:٠٠. الجمعة: مغلق. السبت: ٩:٠٠ – ١٤:٠٠.", q: "¿Cuándo está cerrada la farmacia?", o: ["El viernes", "El sábado", "El domingo"], e: "الجمعة: مغلق (en muchos países árabes el viernes es festivo)." }
+        { tr: "ṣaydaliyya. min al-aḥad ilā l-khamīs: 8:00 – 20:00. al-jumʿa: mughlaq. as-sabt: 9:00 – 14:00.", t: "read", p: "صيدلية. من الأحد إلى الخميس: ٨:٠٠ – ٢٠:٠٠. الجمعة: مغلق. السبت: ٩:٠٠ – ١٤:٠٠.", q: "¿Cuándo está cerrada la farmacia?", o: ["El viernes", "El sábado", "El domingo"], e: "الجمعة: مغلق (en muchos países árabes el viernes es festivo)." }
       ] },
     { id: "ar-a2-1", lv: "A2", t: "El pasado (الماضي)",
       tip: "<p>El pasado se forma con sufijos: كتب<b>تُ</b> (escribí), كتب<b>تَ</b> (escribiste, masc.), كتب (escribió él), كتب<b>تْ</b> (escribió ella), كتب<b>نا</b> (escribimos).</p><p>Negación del pasado: <b>ما</b> + pasado o <b>لم</b> + presente: لم أذهب (no fui).</p>",
@@ -61,7 +64,7 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "build", es: "Ayer estudié árabe.", w: ["أمس", "درستُ", "العربية"], x: ["أدرس", "درستْ"], e: "درستُ (darastu) = estudié." },
         { t: "listen", say: "اشتريتُ كتابا جديدا.", w: ["اشتريتُ", "كتابا", "جديدا"], x: ["أشتري", "جديدة"], e: "ishtaraytu kitāban jadīdan." },
         { t: "mc", q: "«ماذا فعلتَ في عطلة نهاية الأسبوع؟» significa…", o: ["¿Qué hiciste el fin de semana?", "¿Qué harás el fin de semana?", "¿Trabajas el fin de semana?"], e: "فعلتَ = hiciste." },
-        { t: "read", p: "عزيزتي سارة، كانت العطلة رائعة! سبحنا كل يوم وأكلنا سمكا كثيرا. فقط يوم الأربعاء نزل المطر. مع تحياتي، منى", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "يوم الأربعاء نزل المطر." }
+        { tr: "ʿazīzatī Sāra, kānat al-ʿuṭla rāʾiʿa! sabaḥnā kulla yawm wa-akalnā samakan kathīran. faqaṭ yawm al-arbiʿāʾ nazala l-maṭar. maʿa taḥiyyātī, Munā", t: "read", p: "عزيزتي سارة، كانت العطلة رائعة! سبحنا كل يوم وأكلنا سمكا كثيرا. فقط يوم الأربعاء نزل المطر. مع تحياتي، منى", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Nadaron", "Comieron pescado"], e: "يوم الأربعاء نزل المطر." }
       ] },
     { id: "ar-a2-2", lv: "A2", t: "Ciudad, lugares y direcciones",
       tip: "<p>Preposiciones: <b>في</b> (en), <b>إلى</b> (a, hacia), <b>من</b> (de, desde), <b>بجانب</b> (al lado de), <b>أمام</b> (delante de), <b>مقابل</b> (enfrente de).</p><p>Direcciones: <b>على اليمين</b> (a la derecha), <b>على اليسار</b> (a la izquierda), <b>إلى الأمام</b> / <b>على طول</b> (todo recto).</p>",
@@ -75,7 +78,7 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "build", es: "El hotel está enfrente del parque.", w: ["الفندق", "مقابل", "الحديقة"], x: ["بجانب", "في"], e: "مقابل = enfrente de." },
         { t: "listen", say: "اذهب على طول ثم إلى اليسار.", w: ["اذهب", "على", "طول", "ثم", "إلى", "اليسار"], x: ["اليمين", "في"], e: "ثم = luego." },
         { t: "mc", q: "«هل هو بعيد من هنا؟» significa…", o: ["¿Está lejos de aquí?", "¿Está cerca de aquí?", "¿Está aquí?"], e: "بعيد = lejos; قريب = cerca." },
-        { t: "read", p: "تنبيه: من ٣ إلى ١٠ مايو، بسبب الأشغال، لا تتوقف الحافلة رقم ٥ في ساحة التحرير. يرجى استخدام محطة الحديقة.", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "يرجى استخدام محطة الحديقة." }
+        { tr: "tanbīh: min 3 ilā 10 māyū, bi-sabab al-ashghāl, lā tatawaqqaf al-ḥāfila raqm 5 fī sāḥat at-Taḥrīr. yurjā istikhdām maḥaṭṭat al-ḥadīqa.", t: "read", p: "تنبيه: من ٣ إلى ١٠ مايو، بسبب الأشغال، لا تتوقف الحافلة رقم ٥ في ساحة التحرير. يرجى استخدام محطة الحديقة.", q: "¿Qué deben hacer los pasajeros?", o: ["Usar la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "يرجى استخدام محطة الحديقة." }
       ] },
     { id: "ar-a2-3", lv: "A2", t: "Gustos y comparar",
       tip: "<p>Gustar: <b>أحب</b> (uḥibb) + sustantivo con artículo: أحب القهوة.</p><p>Comparativo (elativo) con el patrón <b>أفعل</b> + <b>من</b>: كبير → <b>أكبر من</b> (más grande que), جميل → <b>أجمل</b>.</p><p>Superlativo: <b>أكبر</b> + sustantivo: أكبر مدينة (la ciudad más grande).</p>",
@@ -89,7 +92,7 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "build", es: "Este piso es más barato que aquel.", w: ["هذه", "الشقة", "أرخص", "من", "تلك"], x: ["في", "رخيصة"], e: "رخيص → أرخص." },
         { t: "listen", say: "أحب البحر أكثر من الجبل.", w: ["أحب", "البحر", "أكثر", "من", "الجبل"], x: ["في", "أقل"], e: "أكثر من = más que." },
         { t: "mc", q: "«أفضّل الشاي» (ufaḍḍil ash-shāy) significa…", o: ["Prefiero el té", "Me gusta el café", "No bebo té"], e: "أفضّل = prefiero." },
-        { t: "read", p: "شقة أ: ٦٠ مترا مربعا، ٥٠٠ دولار في الشهر، في وسط المدينة. شقة ب: ٧٥ مترا مربعا، ٤٥٠ دولارا في الشهر، على بعد ٢٠ دقيقة من الوسط.", q: "¿Qué es cierto?", o: ["La B es más grande y más barata", "La A es más grande", "La B está en el centro"], e: "ب: ٧٥ m², ٤٥٠ $." }
+        { tr: "shaqqa A: 60 mitran murabbaʿan, 500 dūlār fī sh-shahr, fī wasaṭ al-madīna. shaqqa B: 75 mitran murabbaʿan, 450 dūlāran fī sh-shahr, ʿalā buʿd 20 daqīqa min al-wasaṭ.", t: "read", p: "شقة أ: ٦٠ مترا مربعا، ٥٠٠ دولار في الشهر، في وسط المدينة. شقة ب: ٧٥ مترا مربعا، ٤٥٠ دولارا في الشهر، على بعد ٢٠ دقيقة من الوسط.", q: "¿Qué es cierto?", o: ["La B es más grande y más barata", "La A es más grande", "La B está en el centro"], e: "ب: ٧٥ m², ٤٥٠ $." }
       ] },
     { id: "ar-b1-1", lv: "B1", t: "Futuro, «que» y deseos",
       tip: "<p>Futuro: <b>سـ</b> / <b>سوف</b> + presente: سأسافر (viajaré).</p><p><b>أن</b> + subjuntivo tras querer, poder, deber: أريد <b>أن أتعلم</b>. يجب <b>أن</b> تدرس.</p><p><b>أنّ</b> (que, declarativo) + sustantivo/pronombre: أعتقد <b>أنّه</b> على حق.</p>",
@@ -214,15 +217,15 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "lmc", say: "يا أمي، سأرجع إلى البيت الساعة الثامنة.", q: "¿A qué hora vuelve?", o: ["A las ocho", "A las siete", "A las once"], e: "الساعة الثامنة." }
       ] },
       { name: "القراءة (lectura)", items: [
-        { t: "read", p: "مرحبا يا سلمى! يوم السبت عيد ميلادي. تعالي إلى بيتي الساعة السابعة. أحضري موسيقى من فضلك! هند", q: "¿Qué debe llevar Salma?", o: ["Música", "Un regalo", "Comida"], e: "أحضري موسيقى." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "مغلق", o: ["Cerrado", "Abierto", "Salida"], e: "مغلق = cerrado; مفتوح = abierto." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "ممنوع التدخين", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "ممنوع = prohibido." }
+        { tr: "marḥaban yā Salmā! yawm as-sabt ʿīd mīlādī. taʿālay ilā baytī as-sāʿa as-sābiʿa. aḥḍirī mūsīqā min faḍlik! Hind", t: "read", p: "مرحبا يا سلمى! يوم السبت عيد ميلادي. تعالي إلى بيتي الساعة السابعة. أحضري موسيقى من فضلك! هند", q: "¿Qué debe llevar Salma?", o: ["Música", "Un regalo", "Comida"], e: "أحضري موسيقى." },
+        { tr: "mughlaq", t: "mc", q: "¿Qué significa el cartel?", s: "مغلق", o: ["Cerrado", "Abierto", "Salida"], e: "مغلق = cerrado; مفتوح = abierto." },
+        { tr: "mamnūʿ at-tadkhīn", t: "mc", q: "¿Qué significa el cartel?", s: "ممنوع التدخين", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "ممنوع = prohibido." }
       ] },
       { name: "القواعد (gramática)", items: [
         { t: "mc", q: "«نحن نسكن في دمشق» significa…", o: ["Vivimos en Damasco", "Vivo en Damasco", "Viven en Damasco"], e: "نحن = nosotros." },
-        { t: "gap", s: "هي ___ (= ella es profesora)", o: ["معلمة", "معلم", "معلمون"], e: "Femenino: معلمة." },
+        { tr: "hiya ___", t: "gap", s: "هي ___ (= ella es profesora)", o: ["معلمة", "معلم", "معلمون"], e: "Femenino: معلمة." },
         { t: "mc", q: "¿Cómo se dice «tu libro» (a un hombre)?", o: ["كتابك", "كتابي", "كتابه"], e: "-ك = tu." },
-        { t: "gap", s: "أنا ___ القهوة. = No bebo café.", o: ["لا أشرب", "ليس أشرب", "لم أشربُ"], e: "لا + presente." }
+        { tr: "anā ___ al-qahwa.", t: "gap", s: "أنا ___ القهوة. = No bebo café.", o: ["لا أشرب", "ليس أشرب", "لم أشربُ"], e: "لا + presente." }
       ] }
     ] },
     A2: { time: 30, pass: 60, model: "Prueba de nivel A2 de MioLingo (árabe estándar moderno). Aprobado orientativo: 60 %.", parts: [
@@ -232,8 +235,8 @@ ML.courses.ar = { id: "ar", name: "Árabe", native: "العربية", voice: "ar
         { t: "lmc", say: "جربتُ القميص الأزرق لكنه كان صغيرا، لذلك اشتريتُ القميص الأسود.", q: "¿Qué camisa compró?", o: ["La negra", "La azul", "Ninguna"], e: "اشتريت القميص الأسود." }
       ] },
       { name: "القراءة (lectura)", items: [
-        { t: "read", p: "نادي المحادثة كل يوم أربعاء الساعة السادسة مساء في مكتبة المدينة. الدخول مجاني، ولا حاجة إلى التسجيل.", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "لا حاجة إلى التسجيل." },
-        { t: "read", p: "عزيزتي ريم، شكرا على الدعوة! للأسف لا أستطيع يوم الجمعة لأنني أعمل. هل أنتِ متفرغة يوم الأحد؟ نور", q: "¿Por qué no puede ir Nur el viernes?", o: ["Porque trabaja", "Porque está enferma", "Porque está de viaje"], e: "لأنني أعمل." },
+        { tr: "nādī al-muḥādatha kulla yawm arbiʿāʾ as-sāʿa as-sādisa masāʾan fī maktabat al-madīna. ad-dukhūl majjānī, wa-lā ḥāja ilā t-tasjīl.", t: "read", p: "نادي المحادثة كل يوم أربعاء الساعة السادسة مساء في مكتبة المدينة. الدخول مجاني، ولا حاجة إلى التسجيل.", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "لا حاجة إلى التسجيل." },
+        { tr: "ʿazīzatī Rīm, shukran ʿalā d-daʿwa! lil-asaf lā astaṭīʿ yawm al-jumʿa li-annanī aʿmal. hal anti mutafarrigha yawm al-aḥad? Nūr", t: "read", p: "عزيزتي ريم، شكرا على الدعوة! للأسف لا أستطيع يوم الجمعة لأنني أعمل. هل أنتِ متفرغة يوم الأحد؟ نور", q: "¿Por qué no puede ir Nur el viernes?", o: ["Porque trabaja", "Porque está enferma", "Porque está de viaje"], e: "لأنني أعمل." },
         { t: "mc", q: "¿Qué significa «نفدت الكمية»?", o: ["Agotado", "En oferta", "Cerrado"], e: "نفد = agotarse." }
       ] },
       { name: "القواعد (gramática)", items: [

@@ -10,7 +10,8 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
     levels: ["A1", "A2", "B1", "B2"],
     grade: { max: 300, maxBy: { A1: 200 }, pct: false, pass: { A1: 120, A2: 180, B1: 180, B2: 180 }, src: "HSK, en puntos: A1 ≈ HSK 2 sobre 200, el resto sobre 300" },
     units: [
-    { id: "zh-a1-1", lv: "A1", t: "Saludos y presentarse",
+    { id: "zh-a1-1", voc: [["叫","jiào","llamarse"], ["名字","míngzi","nombre"], ["老师","lǎoshī","profesor/a"], ["学生","xuésheng","estudiante"], ["西班牙人","Xībānyá rén","español/a (persona)"], ["哪国人","nǎ guó rén","¿de qué país?"]],
+      lv: "A1", t: "Saludos y presentarse",
       tip: "<p>El chino se escribe con caracteres (汉字) y se aprende con <b>pinyin</b>, la transcripción con letras.</p><p>Tiene <b>4 tonos</b>: mā (madre), má (cáñamo), mǎ (caballo), mà (regañar). Cambiar el tono cambia la palabra.</p><p>Presentarse: <b>我叫</b> Ana (wǒ jiào…). Nacionalidad: país + <b>人</b> (rén, persona): 西班牙人 = español/a.</p><p>Negación: <b>不</b> delante del verbo. Pregunta: añade <b>吗</b> (ma) al final.</p>",
       ex: [
         { t: "pairs", p: [["你好 (nǐ hǎo)", "hola"], ["谢谢 (xièxie)", "gracias"], ["再见 (zàijiàn)", "adiós"], ["是 (shì)", "ser"], ["不 (bù)", "no"]] },
@@ -22,7 +23,8 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "mc", q: "mā, má, mǎ, mà son…", o: ["Cuatro palabras distintas por el tono", "La misma palabra escrita de cuatro formas", "Cuatro formas de decir «mamá»"], e: "妈 madre · 麻 cáñamo · 马 caballo · 骂 regañar." },
         { t: "mc", q: "Te dicen «谢谢» (xièxie). Respondes:", o: ["不客气 (bú kèqi) – de nada", "对不起 (duìbuqǐ) – perdón", "再见 (zàijiàn) – adiós"], e: "不客气 = de nada." }
       ] },
-    { id: "zh-a1-2", lv: "A1", t: "Familia, 有 y números",
+    { id: "zh-a1-2", voc: [["弟弟","dìdi","hermano menor"], ["和","hé","y"], ["今年","jīnnián","este año"], ["岁","suì","años (de edad)"], ["口","kǒu","miembros (de una familia)"], ["个","gè","clasificador general"], ["两","liǎng","dos (delante de clasificador)"], ["没有","méiyǒu","no tener, no haber"], ["医生","yīshēng","médico/a"], ["这","zhè","este, esta"], ["书","shū","libro"]],
+      lv: "A1", t: "Familia, 有 y números",
       tip: "<p><b>有</b> (yǒu) = tener. Su negación es <b>没有</b> (méiyǒu), nunca 不有.</p><p>Clasificador general <b>个</b> (gè): 两<b>个</b>哥哥 (dos hermanos mayores). «Dos» delante de clasificador es <b>两</b> (liǎng), no 二.</p><p>Posesión con <b>的</b> (de): 我<b>的</b>书. Con familia se omite: 我妈妈.</p>",
       ex: [
         { t: "pairs", p: [["爸爸 (bàba)", "papá"], ["妈妈 (māma)", "mamá"], ["哥哥 (gēge)", "hermano mayor"], ["妹妹 (mèimei)", "hermana menor"], ["孩子 (háizi)", "niño/a, hijo/a"]] },
@@ -34,9 +36,10 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "build", es: "Mi madre es médica.", w: ["我", "妈妈", "是", "医生"], x: ["的", "有"], e: "医生 (yīshēng) = médico/a." },
         { t: "listen", say: "我有一个哥哥。", w: ["我", "有", "一个", "哥哥"], x: ["是", "两个"], e: "Wǒ yǒu yí ge gēge." },
         { t: "build", es: "Este es mi libro.", w: ["这", "是", "我", "的", "书"], x: ["那", "有"], e: "这 (zhè) = este; 的 marca posesión." },
-        { t: "read", p: "我叫小丽。我今年十六岁。我家有四口人：爸爸、妈妈、弟弟和我。弟弟十岁。", q: "¿Cuántos años tiene el hermano?", o: ["10", "16", "4"], e: "弟弟十岁 (dìdi shí suì)." }
+        { tr: "Wǒ jiào Xiǎo Lì. Wǒ jīnnián shíliù suì. Wǒ jiā yǒu sì kǒu rén: bàba, māma, dìdi hé wǒ. Dìdi shí suì.", t: "read", p: "我叫小丽。我今年十六岁。我家有四口人：爸爸、妈妈、弟弟和我。弟弟十岁。", q: "¿Cuántos años tiene el hermano?", o: ["10", "16", "4"], e: "弟弟十岁 (dìdi shí suì)." }
       ] },
-    { id: "zh-a1-3", lv: "A1", t: "Horas, rutina y comida",
+    { id: "zh-a1-3", voc: [["现在","xiànzài","ahora"], ["点","diǎn","en punto (hora)"], ["半","bàn","y media"], ["要","yào","querer, pedir"], ["杯","bēi","vaso, taza"], ["每天","měitiān","cada día"], ["起床","qǐchuáng","levantarse"], ["肉","ròu","carne"], ["早上","zǎoshang","por la mañana"], ["药店","yàodiàn","farmacia"], ["营业时间","yíngyè shíjiān","horario de apertura"], ["星期一","xīngqīyī","lunes"], ["星期六","xīngqīliù","sábado"], ["星期天","xīngqītiān","domingo"], ["休息","xiūxi","descansar, cerrado"]],
+      lv: "A1", t: "Horas, rutina y comida",
       tip: "<p>Orden: <b>sujeto + tiempo + lugar + verbo</b>: 我<b>八点</b><b>在家</b>吃早饭.</p><p>Horas: <b>点</b> (diǎn) = en punto; <b>半</b> (bàn) = y media: 七点半.</p><p>Querer/pedir: <b>要</b> (yào) / <b>想</b> (xiǎng): 我要一杯咖啡.</p>",
       ex: [
         { t: "pairs", p: [["米饭 (mǐfàn)", "arroz cocido"], ["水 (shuǐ)", "agua"], ["茶 (chá)", "té"], ["咖啡 (kāfēi)", "café"], ["面条 (miàntiáo)", "fideos"]] },
@@ -48,7 +51,7 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "build", es: "No como carne.", w: ["我", "不", "吃", "肉"], x: ["没", "喝"], e: "肉 (ròu) = carne; 不 + verbo para costumbres." },
         { t: "listen", say: "你喝茶吗？", w: ["你", "喝", "茶", "吗"], x: ["吃", "咖啡"], e: "Nǐ hē chá ma? = ¿Bebes té?" },
         { t: "build", es: "Por la mañana bebo café.", w: ["我", "早上", "喝", "咖啡"], x: ["吃", "晚上"], e: "早上 (zǎoshang) = por la mañana." },
-        { t: "read", p: "药店营业时间：星期一到星期五 8:00–20:00，星期六 9:00–14:00，星期天休息。", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "星期天休息 = el domingo descansa (cerrado)." }
+        { tr: "Yàodiàn yíngyè shíjiān: xīngqīyī dào xīngqīwǔ 8:00–20:00, xīngqīliù 9:00–14:00, xīngqītiān xiūxi.", t: "read", p: "药店营业时间：星期一到星期五 8:00–20:00，星期六 9:00–14:00，星期天休息。", q: "¿Cuándo está cerrada la farmacia?", o: ["El domingo", "El sábado", "El lunes"], e: "星期天休息 = el domingo descansa (cerrado)." }
       ] },
     { id: "zh-a2-1", lv: "A2", t: "Pasado con 了 y 过",
       tip: "<p><b>了</b> (le) tras el verbo = acción completada: 我买<b>了</b>一本书.</p><p>Negación del pasado: <b>没</b> + verbo (sin 了): 我<b>没</b>去.</p><p><b>过</b> (guo) = experiencia: 我去<b>过</b>中国 (he estado en China alguna vez).</p>",
@@ -62,7 +65,7 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "build", es: "Ayer vimos una película.", w: ["昨天", "我们", "看", "了", "一个", "电影"], x: ["过", "明天"], e: "看了 = vimos." },
         { t: "listen", say: "上个星期我去了上海。", w: ["上个", "星期", "我", "去", "了", "上海"], x: ["下个", "过"], e: "上个星期 = la semana pasada." },
         { t: "mc", q: "«你吃饭了吗？» se responde «Ya he comido» con…", o: ["吃了。", "不吃。", "吃过了没有。"], e: "吃了 (chī le) = he comido." },
-        { t: "read", p: "安娜：上个月我和朋友去了西安。我们参观了兵马俑，也吃了很多好吃的东西。只是星期三下雨了。", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Visitaron los guerreros de terracota", "Comieron mucho"], e: "星期三下雨了." }
+        { tr: "Ānnà: Shàng ge yuè wǒ hé péngyou qùle Xī'ān. Wǒmen cānguānle bīngmǎyǒng, yě chīle hěn duō hǎochī de dōngxi. Zhǐshì xīngqīsān xià yǔ le.", t: "read", p: "安娜：上个月我和朋友去了西安。我们参观了兵马俑，也吃了很多好吃的东西。只是星期三下雨了。", q: "¿Qué pasó el miércoles?", o: ["Llovió", "Visitaron los guerreros de terracota", "Comieron mucho"], e: "星期三下雨了." }
       ] },
     { id: "zh-a2-2", lv: "A2", t: "Ciudad, transporte y 在",
       tip: "<p>Lugar: <b>在</b> + sitio: 银行<b>在</b>邮局旁边 (el banco está al lado de correos).</p><p>Posiciones: <b>旁边</b> (al lado), <b>对面</b> (enfrente), <b>前面</b> (delante), <b>后面</b> (detrás).</p><p>Transporte: <b>坐</b>公共汽车 / 地铁; <b>骑</b>自行车. Direcciones: 往左拐 (gira a la izquierda), 一直走 (todo recto).</p>",
@@ -76,7 +79,7 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "build", es: "La farmacia está al lado del banco.", w: ["药店", "在", "银行", "旁边"], x: ["是", "对面"], e: "A + 在 + B + 旁边." },
         { t: "listen", say: "我坐公共汽车去机场。", w: ["我", "坐", "公共汽车", "去", "机场"], x: ["骑", "来"], e: "公共汽车 = autobús; 机场 = aeropuerto." },
         { t: "mc", q: "«离这儿远吗？» significa…", o: ["¿Está lejos de aquí?", "¿Se va por aquí?", "¿Hay mucha gente aquí?"], e: "离 = distancia de; 远 = lejos." },
-        { t: "read", p: "通知：五月三日到十日，因为修路，5路公共汽车不在人民广场停车。请在公园站上车。", q: "¿Qué deben hacer los pasajeros?", o: ["Subir en la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "请在公园站上车." }
+        { tr: "Tōngzhī: wǔ yuè sān rì dào shí rì, yīnwèi xiū lù, wǔ lù gōnggòng qìchē bú zài Rénmín Guǎngchǎng tíng chē. Qǐng zài Gōngyuán zhàn shàng chē.", t: "read", p: "通知：五月三日到十日，因为修路，5路公共汽车不在人民广场停车。请在公园站上车。", q: "¿Qué deben hacer los pasajeros?", o: ["Subir en la parada del parque", "Coger el autobús 3", "Esperar hasta el 10 de mayo"], e: "请在公园站上车." }
       ] },
     { id: "zh-a2-3", lv: "A2", t: "Comparar y gustos",
       tip: "<p>Comparativo con <b>比</b> (bǐ): A <b>比</b> B + adjetivo: 火车<b>比</b>汽车快. ¡Sin 很!</p><p>Igualdad: A <b>跟</b> B <b>一样</b> + adj. Negación: A <b>没有</b> B + adj.</p><p>Gustar: <b>喜欢</b> (xǐhuan) + sustantivo o verbo.</p>",
@@ -90,7 +93,7 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "build", es: "Este piso es más barato que aquel.", w: ["这个", "房子", "比", "那个", "便宜"], x: ["很", "跟"], e: "比 + adjetivo sin 很." },
         { t: "listen", say: "我更喜欢喝茶。", w: ["我", "更", "喜欢", "喝", "茶"], x: ["比", "最"], e: "更 = más (preferencia)." },
         { t: "mc", q: "«我哥哥比我大三岁» significa…", o: ["Mi hermano es tres años mayor que yo", "Mi hermano tiene tres años", "Tengo tres hermanos mayores"], e: "比 … 大三岁." },
-        { t: "read", p: "A房子：五十平方米，每月三千块，在市中心。B房子：七十平方米，每月两千五百块，离市中心二十分钟。", q: "¿Qué es cierto?", o: ["La B es más grande y más barata", "La A es más grande", "La B está en el centro"], e: "B: 70 m², 2500." }
+        { tr: "A fángzi: wǔshí píngfāngmǐ, měi yuè sānqiān kuài, zài shì zhōngxīn. B fángzi: qīshí píngfāngmǐ, měi yuè liǎngqiān wǔbǎi kuài, lí shì zhōngxīn èrshí fēnzhōng.", t: "read", p: "A房子：五十平方米，每月三千块，在市中心。B房子：七十平方米，每月两千五百块，离市中心二十分钟。", q: "¿Qué es cierto?", o: ["La B es más grande y más barata", "La A es más grande", "La B está en el centro"], e: "B: 70 m², 2500." }
       ] },
     { id: "zh-b1-1", lv: "B1", t: "Complementos de resultado y potencial",
       tip: "<p>Resultado: verbo + <b>完</b> (terminar), <b>到</b> (lograr), <b>懂</b> (entender), <b>好</b> (bien hecho): 我看<b>完</b>了.</p><p>Potencial: verbo + <b>得</b>/<b>不</b> + resultado: 听<b>得懂</b> (puedo entender) / 听<b>不懂</b> (no logro entender).</p><p>Grado con <b>得</b>: 他说<b>得</b>很快.</p>",
@@ -215,12 +218,12 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "lmc", say: "妈妈，我晚上八点回家。", q: "¿A qué hora llega?", o: ["A las ocho", "A las siete", "A las once"], e: "八点." }
       ] },
       { name: "阅读 (lectura)", items: [
-        { t: "read", p: "小王：星期六是我的生日，晚上七点来我家吧！请带一些音乐来。小李", q: "¿Qué debe llevar Xiao Wang?", o: ["Música", "Un regalo", "Comida"], e: "带一些音乐来." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "禁止吸烟", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "禁止 = prohibido; 吸烟 = fumar." },
-        { t: "mc", q: "¿Qué significa el cartel?", s: "出口", o: ["Salida", "Entrada", "Cerrado"], e: "出口 = salida; 入口 = entrada." },
-        { t: "gap", s: "我们___北京。", o: ["住在", "是在了", "有"], e: "住在 = vivir en." },
-        { t: "gap", s: "他___一个妹妹。", o: ["有", "是", "在"], e: "有." },
-        { t: "gap", s: "我不___咖啡。", o: ["喝", "吃", "看"], e: "喝 = beber." }
+        { tr: "Xiǎo Wáng: xīngqīliù shì wǒ de shēngrì, wǎnshang qī diǎn lái wǒ jiā ba! Qǐng dài yìxiē yīnyuè lái. Xiǎo Lǐ", t: "read", p: "小王：星期六是我的生日，晚上七点来我家吧！请带一些音乐来。小李", q: "¿Qué debe llevar Xiao Wang?", o: ["Música", "Un regalo", "Comida"], e: "带一些音乐来." },
+        { tr: "jìnzhǐ xīyān", t: "mc", q: "¿Qué significa el cartel?", s: "禁止吸烟", o: ["Prohibido fumar", "Zona de fumadores", "Prohibido el paso"], e: "禁止 = prohibido; 吸烟 = fumar." },
+        { tr: "chūkǒu", t: "mc", q: "¿Qué significa el cartel?", s: "出口", o: ["Salida", "Entrada", "Cerrado"], e: "出口 = salida; 入口 = entrada." },
+        { tr: "Wǒmen ___ Běijīng.", t: "gap", s: "我们___北京。", o: ["住在", "是在了", "有"], e: "住在 = vivir en." },
+        { tr: "Tā ___ yí ge mèimei.", t: "gap", s: "他___一个妹妹。", o: ["有", "是", "在"], e: "有." },
+        { tr: "Wǒ bù ___ kāfēi.", t: "gap", s: "我不___咖啡。", o: ["喝", "吃", "看"], e: "喝 = beber." }
       ] }
     ] },
     A2: { time: 30, pass: 60, model: "Formato tipo HSK 3 (听力, 阅读 y 书写). Aprobado oficial: 180 de 300.", parts: [
@@ -230,8 +233,8 @@ ML.courses.zh = { id: "zh", name: "Chino mandarín", native: "中文", voice: "z
         { t: "lmc", say: "我试了那件蓝色的衣服，但是太小了，所以买了黑色的。", q: "¿Qué ropa compró?", o: ["La negra", "La azul", "Ninguna"], e: "买了黑色的." }
       ] },
       { name: "阅读 (lectura)", items: [
-        { t: "read", p: "汉语角每个星期三晚上六点在图书馆举行。免费参加，不用报名。", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "免费参加，不用报名." },
-        { t: "read", p: "小美：谢谢你的邀请！可是星期五我要工作，去不了。星期天你有空吗？安安", q: "¿Por qué no puede ir An An el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "星期五我要工作." },
+        { tr: "Hànyǔ jiǎo měi ge xīngqīsān wǎnshang liù diǎn zài túshūguǎn jǔxíng. Miǎnfèi cānjiā, búyòng bàomíng.", t: "read", p: "汉语角每个星期三晚上六点在图书馆举行。免费参加，不用报名。", q: "¿Qué es cierto?", o: ["No hace falta inscribirse", "Hay que pagar", "Es los martes"], e: "免费参加，不用报名." },
+        { tr: "Xiǎo Měi: xièxie nǐ de yāoqǐng! Kěshì xīngqīwǔ wǒ yào gōngzuò, qù bù liǎo. Xīngqītiān nǐ yǒu kòng ma? Ān'ān", t: "read", p: "小美：谢谢你的邀请！可是星期五我要工作，去不了。星期天你有空吗？安安", q: "¿Por qué no puede ir An An el viernes?", o: ["Porque tiene que trabajar", "Porque está enferma", "Porque está de viaje"], e: "星期五我要工作." },
         { t: "mc", q: "¿Qué significa «售完»?", o: ["Agotado", "En oferta", "Cerrado"], e: "售完 = vendido todo." }
       ] },
       { name: "书写 (escritura / gramática)", items: [
